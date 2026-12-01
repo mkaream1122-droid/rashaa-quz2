@@ -1,0 +1,4079 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>رَشّة 14 — اكتشف عطرك المثالي بـ 5 أسئلة</title>
+    <meta name="description" content="جاوب على 5 أسئلة سهلة وسريعة واكتشف أفضل 3 عطور تلوك لذوقك وشخصيتك من رَشّة، واطلبها مباشرة مع الدفع عند الاستلام.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-silk: #FAF7F0;
+            --bg-alabaster: #FDFBF7;
+            --text-primary: #1E262B;
+            --text-secondary: #58646C;
+            --text-muted: #84919A;
+            --accent-teal: #06B6C4;
+            --accent-teal-dark: #0494A1;
+            --accent-teal-soft: #E9FAFC;
+            --accent-gold: #E5A91A;
+            --accent-gold-dark: #C88F0A;
+            --accent-gold-soft: #FEF8E8;
+            --card-surface: rgba(255, 255, 255, 0.96);
+            --card-border-teal: rgba(6, 182, 196, 0.28);
+            --card-border-gold: rgba(229, 169, 26, 0.34);
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 14px);
+            --safe-bottom-netlify: calc(env(safe-area-inset-bottom, 16px) + 84px);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            background: linear-gradient(145deg, var(--bg-alabaster) 0%, var(--bg-silk) 100%);
+            color: var(--text-primary);
+            font-family: 'Cairo', 'Tajawal', 'SF Arabic', system-ui, -apple-system, sans-serif;
+            direction: rtl;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        button, a {
+            touch-action: manipulation;
+        }
+
+        .app-shell {
+            position: relative;
+            width: 100%;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(145deg, var(--bg-alabaster) 0%, var(--bg-silk) 100%);
+            overflow-x: hidden;
+        }
+
+        /* هالات ضوئية ناعمة في الخلفية */
+        .bg-aura {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-aura::before,
+        .bg-aura::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.6;
+            animation: floatAura 14s ease-in-out infinite alternate;
+        }
+        .bg-aura::before {
+            width: 48vw;
+            height: 48vw;
+            max-width: 620px;
+            max-height: 620px;
+            top: -10%;
+            left: -8%;
+            background: radial-gradient(circle, rgba(6, 182, 196, 0.16) 0%, rgba(6, 182, 196, 0.03) 65%, transparent 100%);
+        }
+        .bg-aura::after {
+            width: 52vw;
+            height: 52vw;
+            max-width: 680px;
+            max-height: 680px;
+            bottom: -12%;
+            right: -8%;
+            background: radial-gradient(circle, rgba(229, 169, 26, 0.17) 0%, rgba(229, 169, 26, 0.03) 65%, transparent 100%);
+            animation-delay: -7s;
+        }
+
+        @keyframes floatAura {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, -24px) scale(1.08); }
+        }
+
+        /* 2. الميني لوغو الفيكتور */
+        .rasha-mini-svg {
+            display: inline-block;
+            flex-shrink: 0;
+            overflow: visible;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+        }
+        .rasha-mini-svg .svg-ring {
+            fill: currentColor;
+            opacity: 0.28;
+            transition: fill 0.25s ease, opacity 0.25s ease;
+        }
+        .rasha-mini-svg .svg-calligraphy {
+            fill: currentColor;
+            transition: fill 0.25s ease;
+        }
+
+        /* 3. طبقات الشاشات المرنة والمتجاوبة */
+        .screen-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100dvh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: calc(var(--safe-top) + clamp(18px, 3vh, 34px));
+            padding-left: clamp(12px, 3.5vw, 44px);
+            padding-right: clamp(12px, 3.5vw, 44px);
+            padding-bottom: var(--safe-bottom-netlify);
+        }
+        .screen-layer.active {
+            display: flex;
+            animation: screenFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes screenFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 4. بطاقة الترحيب واختيار الجنس */
+        .welcome-hero-card {
+            max-width: 780px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 26px;
+            padding: clamp(22px, 4vh, 44px) clamp(18px, 4vw, 48px);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1.5px solid rgba(229, 169, 26, 0.28);
+            box-shadow: 0 22px 54px -14px rgba(30, 38, 43, 0.09), 0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold), var(--accent-teal));
+            background-size: 200% 100%;
+            animation: gradientFlow 6s linear infinite;
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(6, 182, 196, 0.09) 0%, rgba(229, 169, 26, 0.10) 100%);
+            border: 1px solid rgba(6, 182, 196, 0.22);
+            margin-bottom: clamp(12px, 2vh, 20px);
+        }
+
+        .quiz-quick-meta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent-teal-soft) 0%, var(--accent-gold-soft) 100%);
+            border: 1.5px solid rgba(6, 182, 196, 0.28);
+            font-size: clamp(0.86rem, 1.3vw, 0.98rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: clamp(20px, 3vh, 28px);
+            box-shadow: 0 6px 18px -8px rgba(6, 182, 196, 0.25);
+        }
+        .quiz-quick-meta .meta-sep {
+            color: var(--accent-gold-dark);
+            font-weight: 900;
+        }
+
+        .welcome-cta-stack {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .welcome-cta-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin: 2px 0;
+        }
+        .welcome-cta-divider::before,
+        .welcome-cta-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(30, 38, 43, 0.14), transparent);
+        }
+
+        .btn-store-luxury {
+            position: relative;
+            width: 100%;
+            min-height: 60px;
+            padding: 12px 20px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #1E262B 0%, #2B363D 100%);
+            color: #FFFFFF;
+            border: 1.5px solid rgba(229, 169, 26, 0.72);
+            box-shadow: 0 12px 28px -8px rgba(30, 38, 43, 0.34), 0 0 0 1px rgba(229, 169, 26, 0.16) inset;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .btn-store-luxury:hover {
+            transform: translateY(-2px);
+            border-color: #E5A91A;
+            box-shadow: 0 16px 34px -8px rgba(30, 38, 43, 0.44), 0 0 18px -4px rgba(229, 169, 26, 0.34);
+        }
+        .btn-store-luxury:active {
+            transform: scale(0.97);
+        }
+        .btn-store-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, rgba(229, 169, 26, 0.24) 0%, rgba(229, 169, 26, 0.10) 100%);
+            border: 1px solid rgba(229, 169, 26, 0.45);
+            color: #F4C44E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .btn-store-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #F4C44E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, background 0.22s ease;
+        }
+        .btn-store-luxury:hover .btn-store-arrow {
+            transform: translateX(-3px);
+            background: rgba(229, 169, 26, 0.22);
+        }
+
+        /* 5. خانة السؤال وشبكة الإجابات المتعددة */
+        .quiz-top-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .question-card-box {
+            width: 100%;
+            background: var(--card-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: clamp(14px, 2.2vh, 24px) clamp(14px, 2.8vw, 30px);
+            text-align: center;
+            border: 1.5px solid rgba(229, 169, 26, 0.34);
+            box-shadow: 0 12px 30px -10px rgba(30, 38, 43, 0.07), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .question-card-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 15%;
+            left: 15%;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, rgba(229, 169, 26, 0.45), rgba(6, 182, 196, 0.45), transparent);
+        }
+
+        .question-subtitle-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 9px;
+            background: var(--accent-teal-soft);
+            color: var(--accent-teal-dark);
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            border: 1px solid rgba(6, 182, 196, 0.22);
+        }
+
+        .multi-hint-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 7px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-gold-dark);
+            background: var(--accent-gold-soft);
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(229, 169, 26, 0.32);
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        @keyframes cardCascadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .answer-option-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 16px;
+            padding: clamp(11px, 1.6vh, 16px) clamp(12px, 1.8vw, 18px);
+            text-align: right;
+            border: 1.5px solid transparent;
+            box-shadow: 0 6px 18px -6px rgba(30, 38, 43, 0.06);
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            min-height: 68px;
+            color: var(--text-primary);
+            overflow: hidden;
+            opacity: 0;
+            animation: cardCascadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .answer-option-btn.accent-teal { border-color: var(--card-border-teal); }
+        .answer-option-btn.accent-gold { border-color: var(--card-border-gold); }
+
+        .answer-option-btn.accent-teal:hover {
+            border-color: var(--accent-teal);
+            background: #FFFFFF;
+            box-shadow: 0 10px 24px -8px rgba(6, 182, 196, 0.18);
+        }
+        .answer-option-btn.accent-gold:hover {
+            border-color: var(--accent-gold);
+            background: #FFFFFF;
+            box-shadow: 0 10px 24px -8px rgba(229, 169, 26, 0.20);
+        }
+
+        .answer-option-btn.accent-teal.selected {
+            background: linear-gradient(135deg, #06B6C4 0%, #0496A3 100%);
+            color: #FFFFFF;
+            border-color: #06B6C4;
+            box-shadow: 0 10px 24px -6px rgba(6, 182, 196, 0.42);
+        }
+        .answer-option-btn.accent-gold.selected {
+            background: linear-gradient(135deg, #E5A91A 0%, #CC9108 100%);
+            color: #FFFFFF;
+            border-color: #E5A91A;
+            box-shadow: 0 10px 24px -6px rgba(229, 169, 26, 0.42);
+        }
+        .answer-option-btn:active {
+            transform: scale(0.98);
+        }
+
+        .option-icon-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.25rem;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .answer-option-btn.accent-teal .option-icon-badge {
+            background: linear-gradient(135deg, rgba(6, 182, 196, 0.14) 0%, rgba(6, 182, 196, 0.05) 100%);
+            color: var(--accent-teal-dark);
+            border: 1px solid rgba(6, 182, 196, 0.24);
+        }
+        .answer-option-btn.accent-gold .option-icon-badge {
+            background: linear-gradient(135deg, rgba(229, 169, 26, 0.16) 0%, rgba(229, 169, 26, 0.05) 100%);
+            color: var(--accent-gold-dark);
+            border: 1px solid rgba(229, 169, 26, 0.28);
+        }
+        .answer-option-btn.selected .option-icon-badge {
+            background: rgba(255, 255, 255, 0.24) !important;
+            color: #FFFFFF !important;
+            border-color: rgba(255, 255, 255, 0.45) !important;
+        }
+
+        .answer-text-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+        .answer-title {
+            font-size: clamp(0.92rem, 1.3vw, 1.08rem);
+            font-weight: 800;
+            line-height: 1.35;
+            color: inherit;
+        }
+        .answer-sub {
+            font-size: clamp(0.74rem, 1vw, 0.84rem);
+            font-weight: 600;
+            opacity: 0.78;
+            margin-top: 2px;
+            line-height: 1.35;
+        }
+        .answer-option-btn.selected .answer-sub {
+            opacity: 0.94;
+        }
+
+        .answer-check-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            border: 1.5px solid rgba(30, 38, 43, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            color: transparent;
+            background: rgba(250, 247, 240, 0.75);
+        }
+        .answer-option-btn.selected .answer-check-indicator {
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+            color: var(--text-primary);
+            transform: scale(1.06);
+        }
+
+        /* 6. الأزرار الأساسية والتنقل */
+        .btn-primary-teal {
+            position: relative;
+            background: linear-gradient(135deg, #06B6C4 0%, #0499A6 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: clamp(1rem, 1.55vw, 1.24rem);
+            padding: clamp(13px, 1.9vh, 16px) clamp(26px, 3.8vw, 42px);
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 12px 28px -6px rgba(6, 182, 196, 0.40), 0 2px 6px rgba(0, 0, 0, 0.06);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.22s ease;
+            text-decoration: none;
+            min-height: 48px;
+        }
+        .btn-primary-teal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+            transform: skewX(-20deg);
+            animation: btnShimmer 4s infinite;
+        }
+        @keyframes btnShimmer {
+            0%, 70% { left: -100%; }
+            100% { left: 160%; }
+        }
+        .btn-primary-teal:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px -6px rgba(6, 182, 196, 0.48);
+            background: linear-gradient(135deg, #07C2D1 0%, #04A0AE 100%);
+        }
+        .btn-primary-teal:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        .btn-primary-teal:disabled {
+            opacity: 0.44;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .btn-primary-teal:disabled::after {
+            display: none;
+        }
+
+        .btn-outline-nav {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.86rem;
+            padding: 8px 13px;
+            border-radius: 11px;
+            border: 1.5px solid rgba(30, 38, 43, 0.13);
+            box-shadow: 0 4px 10px rgba(30, 38, 43, 0.04);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            min-height: 38px;
+        }
+        .btn-outline-nav:hover {
+            background: #FFFFFF;
+            border-color: var(--accent-teal);
+            color: var(--accent-teal-dark);
+        }
+        .btn-outline-nav.btn-restart-rect {
+            border-color: rgba(229, 169, 26, 0.38);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(254, 248, 232, 0.92) 100%);
+        }
+
+        /* شريط التقدم العطري */
+        .question-counter-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 6px 12px;
+            border-radius: 11px;
+            border: 1.5px solid rgba(6, 182, 196, 0.32);
+            font-weight: 800;
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        .progress-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 150px;
+        }
+        .progress-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(30, 38, 43, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 2px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-gold) 0%, var(--accent-teal) 100%);
+            border-radius: 6px;
+            transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 10px rgba(6, 182, 196, 0.32);
+        }
+
+        /* شريط التحكم السفلي للسؤال */
+        .quiz-footer-bar {
+            width: 100%;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(30, 38, 43, 0.09);
+            border-radius: 18px;
+            padding: 12px 16px;
+            box-shadow: 0 10px 26px -8px rgba(30, 38, 43, 0.09);
+        }
+
+        /* 7. شاشة التحليل التشويقية */
+        .analysis-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 26px;
+            padding: 36px 26px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            border: 1.5px solid rgba(6, 182, 196, 0.30);
+            box-shadow: 0 24px 60px -12px rgba(30, 38, 43, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .analysis-orb {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        .analysis-orb::before,
+        .analysis-orb::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            border: 2px solid var(--accent-teal);
+            animation: pulseRing 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+        .analysis-orb::after {
+            border-color: var(--accent-gold);
+            animation-delay: 0.4s;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.85) rotate(0deg); opacity: 0.9; }
+            100% { transform: scale(1.35) rotate(12deg); opacity: 0; }
+        }
+
+        /* 8. شاشة النتيجة النهائية (تصميم فاخر جديد مركّز على البيع والموبايل) */
+        .result-photo-backdrop {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 2;
+            transition: opacity 0.4s ease;
+        }
+        .result-dark-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 3;
+            background: linear-gradient(180deg, rgba(14, 19, 24, 0.62) 0%, rgba(14, 19, 24, 0.84) 100%);
+        }
+
+        .result-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .result-hero-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(253, 251, 247, 0.97);
+            color: var(--text-primary);
+            border-radius: 24px;
+            padding: clamp(16px, 2.2vh, 24px) clamp(14px, 2.6vw, 26px);
+            text-align: center;
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+            border: 1.5px solid rgba(229, 169, 26, 0.38);
+        }
+        .result-hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #06B6C4 0%, #E5A91A 50%, #06B6C4 100%);
+        }
+
+        /* العوائل الثلاث بتصميم ميداليات فاخرة بألوان رَشّة (فحمي + ذهبي + تركوازي) وبدون أي شريط ممتلئ */
+        .top3-families-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        .family-rank-pill-card {
+            position: relative;
+            border-radius: 18px;
+            padding: 11px 8px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+            min-width: 0;
+        }
+        .family-rank-pill-card:hover {
+            transform: translateY(-2px);
+        }
+        .family-rank-pill-card:active {
+            transform: scale(0.97);
+        }
+
+        /* العائلة الأولى — فحمي فاخر مع ذهبي رَشّة */
+        .family-rank-pill-card.pill-rank-1 {
+            background: linear-gradient(155deg, #1E262B 0%, #12181C 100%);
+            border: 1.5px solid #E5A91A;
+            box-shadow: 0 10px 24px -6px rgba(18, 24, 28, 0.35);
+            color: #FFFFFF;
+        }
+        .family-rank-pill-card.pill-rank-1 .fam-rank-tag {
+            background: rgba(229, 169, 26, 0.20);
+            color: #FCD364;
+            border: 1px solid rgba(229, 169, 26, 0.48);
+        }
+        .family-rank-pill-card.pill-rank-1 .fam-pct-big {
+            color: #FCD364;
+        }
+        .family-rank-pill-card.pill-rank-1 .fam-label-text {
+            color: #FFFFFF;
+        }
+        .family-rank-pill-card.pill-rank-1.is-active {
+            box-shadow: 0 0 0 2.5px rgba(229, 169, 26, 0.42), 0 12px 26px -6px rgba(18, 24, 28, 0.45);
+        }
+
+        /* العائلة الثانية — تركوازي رَشّة صافي */
+        .family-rank-pill-card.pill-rank-2 {
+            background: linear-gradient(155deg, #F1FCFD 0%, #DFF8FB 100%);
+            border: 1.5px solid rgba(6, 182, 196, 0.58);
+            box-shadow: 0 8px 20px -8px rgba(6, 182, 196, 0.25);
+            color: #1E262B;
+        }
+        .family-rank-pill-card.pill-rank-2 .fam-rank-tag {
+            background: rgba(6, 182, 196, 0.14);
+            color: #0494A1;
+            border: 1px solid rgba(6, 182, 196, 0.32);
+        }
+        .family-rank-pill-card.pill-rank-2 .fam-pct-big {
+            color: #0494A1;
+        }
+        .family-rank-pill-card.pill-rank-2 .fam-label-text {
+            color: #1E262B;
+        }
+        .family-rank-pill-card.pill-rank-2.is-active {
+            border-color: #0494A1;
+            box-shadow: 0 0 0 2.5px rgba(6, 182, 196, 0.34), 0 10px 22px -6px rgba(6, 182, 196, 0.28);
+        }
+
+        /* العائلة الثالثة — حرير دافئ مع لمسة ذهبية ناعمة */
+        .family-rank-pill-card.pill-rank-3 {
+            background: linear-gradient(155deg, #FFFFFF 0%, #FAF3E3 100%);
+            border: 1.5px solid rgba(229, 169, 26, 0.45);
+            box-shadow: 0 8px 20px -8px rgba(200, 143, 10, 0.18);
+            color: #1E262B;
+        }
+        .family-rank-pill-card.pill-rank-3 .fam-rank-tag {
+            background: rgba(229, 169, 26, 0.14);
+            color: #A87606;
+            border: 1px solid rgba(229, 169, 26, 0.34);
+        }
+        .family-rank-pill-card.pill-rank-3 .fam-pct-big {
+            color: #C88F0A;
+        }
+        .family-rank-pill-card.pill-rank-3 .fam-label-text {
+            color: #1E262B;
+        }
+        .family-rank-pill-card.pill-rank-3.is-active {
+            border-color: #C88F0A;
+            box-shadow: 0 0 0 2.5px rgba(229, 169, 26, 0.34), 0 10px 22px -6px rgba(200, 143, 10, 0.22);
+        }
+
+        .fam-rank-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+            line-height: 1.3;
+        }
+        .fam-pct-big {
+            font-size: clamp(1.22rem, 3.6vw, 1.62rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-top: 2px;
+        }
+        .fam-label-text {
+            font-size: clamp(0.74rem, 1.3vw, 0.92rem);
+            font-weight: 800;
+            line-height: 1.3;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .result-editorial-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(229, 169, 26, 0.38), rgba(6, 182, 196, 0.38), transparent);
+            margin: 2px 0 10px 0;
+        }
+
+        .taste-story-clean {
+            margin: 0 auto 10px auto;
+            max-width: 720px;
+            padding: 0 4px;
+            text-align: center;
+        }
+
+        .result-notes-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .result-notes-label {
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: var(--accent-teal-dark);
+            letter-spacing: 0.01em;
+        }
+        .result-notes-chips {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .scent-note-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1px solid rgba(6, 182, 196, 0.28);
+            color: #1E262B;
+            font-size: 0.74rem;
+            font-weight: 800;
+            box-shadow: 0 2px 8px -3px rgba(30, 38, 43, 0.08);
+        }
+        .scent-note-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        /* شريط الضمان والثقة البارز جداً (دفع عند الاستلام + فحص أمام المندوب + ضمان 48 ساعة) */
+        .trust-highlight-card {
+            background: linear-gradient(135deg, #0E2A2F 0%, #152229 55%, #1E2429 100%);
+            border: 2px solid rgba(229, 169, 26, 0.78);
+            border-radius: 20px;
+            padding: 12px 14px;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(6, 182, 196, 0.22) inset;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .trust-pillar-item {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px 10px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            text-align: right;
+        }
+        .trust-pillar-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, rgba(229, 169, 26, 0.26) 0%, rgba(6, 182, 196, 0.18) 100%);
+            border: 1px solid rgba(229, 169, 26, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.18rem;
+            flex-shrink: 0;
+        }
+        .trust-pillar-title {
+            font-size: 0.84rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            line-height: 1.28;
+        }
+        .trust-pillar-sub {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #F4C44E;
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+
+        /* شريط توضيح هوية عطور رَشّة (مستوحاة ونقية حتى 90% بسعر مناسب للجميع) */
+        .rasha-welcome-clarity {
+            margin-top: 14px;
+            width: 100%;
+            max-width: 520px;
+            background: linear-gradient(135deg, rgba(6, 182, 196, 0.09) 0%, rgba(229, 169, 26, 0.11) 100%);
+            border: 1.5px solid rgba(229, 169, 26, 0.42);
+            border-radius: 14px;
+            padding: 10px 14px;
+            text-align: center;
+            color: var(--text-primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            line-height: 1.6;
+        }
+        .rasha-welcome-clarity strong {
+            color: var(--accent-teal-dark);
+            font-weight: 900;
+        }
+        .rasha-authenticity-banner {
+            background: linear-gradient(135deg, rgba(255, 253, 246, 0.98) 0%, rgba(240, 252, 253, 0.98) 100%);
+            border: 1.8px solid rgba(229, 169, 26, 0.72);
+            border-right: 5px solid #06B6C4;
+            border-radius: 18px;
+            padding: 13px 16px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-align: right;
+        }
+        .rasha-authenticity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0E2A2F 0%, #152229 100%);
+            border: 1.5px solid rgba(229, 169, 26, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .rasha-authenticity-title {
+            font-size: 0.88rem;
+            font-weight: 900;
+            color: #0E2A2F;
+            line-height: 1.4;
+            margin-bottom: 3px;
+        }
+        .rasha-authenticity-title span {
+            color: #0494A1;
+        }
+        .rasha-authenticity-desc {
+            font-size: 0.77rem;
+            font-weight: 700;
+            color: #36454E;
+            line-height: 1.62;
+            margin: 0;
+        }
+
+        /* شبكة العطور الثلاثة: الأول بطاقة بطل بعرض كامل، والثاني والثالث تحتها بعمودين */
+        .top3-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            width: 100%;
+        }
+
+
+
+        /* بطاقتا اختيار الجنس السريعة (رجالي / نسائي فقط) */
+        .gender-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            width: 100%;
+            max-width: 560px;
+            margin: 10px auto 0 auto;
+        }
+        .gender-card-btn {
+            background: rgba(255, 255, 255, 0.97);
+            border: 2px solid rgba(6, 182, 196, 0.28);
+            border-radius: 20px;
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 10px 26px -8px rgba(30, 38, 43, 0.09);
+            transition: all 0.22s ease;
+            min-height: 136px;
+        }
+        .gender-card-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-teal);
+            box-shadow: 0 16px 32px -8px rgba(6, 182, 196, 0.24);
+        }
+        .gender-card-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* بطاقات العطور المرشّحة بألوان خلفية مختلفة بوضوح للأول والثاني والثالث */
+        .perfume-pick-card {
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: right;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            position: relative;
+        }
+        .perfume-pick-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* المركز الأول — بطاقة البطل الذهبية (الأبرز والأفخم) */
+        .perfume-pick-card.is-rank-1 {
+            grid-column: 1 / -1;
+            background: linear-gradient(150deg, #FFFDF5 0%, #FEF3D0 55%, #FCE6A2 100%);
+            border: 2.5px solid #E5A91A;
+            box-shadow: 0 0 0 3px rgba(229, 169, 26, 0.30), 0 22px 46px rgba(0, 0, 0, 0.38);
+        }
+        .perfume-pick-card.is-rank-1 .rank-ribbon {
+            background: linear-gradient(90deg, #D99B0E 0%, #F1BE3A 55%, #C88F0A 100%);
+            color: #1E262B;
+        }
+        .perfume-pick-card.is-rank-1 .hero-card-body {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 18px;
+            padding: 16px 18px 18px;
+            align-items: center;
+        }
+
+        /* المركز الثاني — خلفية تركوازية لؤلؤية ناعمة */
+        .perfume-pick-card.is-rank-2 {
+            background: linear-gradient(155deg, #FFFFFF 0%, #E7F9FC 55%, #D3F3F8 100%);
+            border: 2px solid #06B6C4;
+            box-shadow: 0 0 0 2px rgba(6, 182, 196, 0.20), 0 16px 34px rgba(0, 0, 0, 0.28);
+        }
+        .perfume-pick-card.is-rank-2 .rank-ribbon {
+            background: linear-gradient(90deg, #0494A1 0%, #06B6C4 100%);
+            color: #FFFFFF;
+        }
+
+        /* المركز الثالث — خلفية دافئة برونزية/رملية فاخرة */
+        .perfume-pick-card.is-rank-3 {
+            background: linear-gradient(155deg, #FFFFFF 0%, #F8F0E8 55%, #EFE0D1 100%);
+            border: 2px solid #C28A5B;
+            box-shadow: 0 0 0 2px rgba(194, 138, 91, 0.22), 0 16px 34px rgba(0, 0, 0, 0.28);
+        }
+        .perfume-pick-card.is-rank-3 .rank-ribbon {
+            background: linear-gradient(90deg, #8F5E38 0%, #B77E50 100%);
+            color: #FFFFFF;
+        }
+
+        .rank-ribbon {
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 900;
+        }
+
+        /* شريط اختيار الأحجام والأسعار والتخفيضات داخل بطاقة العطر (مطابق لهوية متجر رَشّة) */
+        .size-variants-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            width: 100%;
+        }
+        .size-variants-strip.cols-1 { grid-template-columns: 1fr; }
+        .size-variants-strip.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .size-variants-strip.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        .size-variant-btn {
+            background: #FFFFFF;
+            border: 1.5px solid rgba(30, 38, 43, 0.14);
+            border-radius: 13px;
+            padding: 8px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            min-height: 68px;
+            min-width: 0;
+            box-shadow: 0 2px 8px -3px rgba(30, 38, 43, 0.08);
+        }
+        .size-variant-btn:hover {
+            border-color: #0494A1;
+            transform: translateY(-1px);
+        }
+        .size-variant-btn:active {
+            transform: scale(0.97);
+        }
+        .size-variant-btn.is-selected {
+            background: linear-gradient(155deg, #007A86 0%, #005E68 100%);
+            border: 2px solid #E5A91A;
+            box-shadow: 0 8px 18px -5px rgba(0, 107, 118, 0.45), 0 0 0 1px rgba(229, 169, 26, 0.28) inset;
+        }
+        .size-variant-label {
+            font-size: clamp(0.68rem, 2.3vw, 0.78rem);
+            font-weight: 800;
+            color: #334155;
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+        .size-variant-price {
+            font-size: clamp(0.72rem, 2.5vw, 0.86rem);
+            font-weight: 900;
+            color: #006B76;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+        .size-variant-old {
+            font-size: clamp(0.6rem, 2vw, 0.7rem);
+            font-weight: 700;
+            color: #84919A;
+            line-height: 1.15;
+            white-space: nowrap;
+            text-decoration: line-through;
+            text-decoration-color: #E5A91A;
+            text-decoration-thickness: 1.8px;
+        }
+        .size-variant-btn.is-selected .size-variant-label,
+        .size-variant-btn.is-selected .size-variant-price {
+            color: #FFFFFF;
+        }
+        .size-variant-btn.is-selected .size-variant-old {
+            color: rgba(255, 255, 255, 0.74);
+            text-decoration-color: #F4C44E;
+        }
+
+        /* زر تصفح العطور المشابهة لهذا الذوق */
+        .btn-similar-family {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 14px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #1E262B;
+            border: 1.5px solid rgba(30, 38, 43, 0.18);
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+        .btn-similar-family:hover {
+            background: #FFFFFF;
+            border-color: var(--accent-teal-dark);
+            color: var(--accent-teal-dark);
+        }
+        .btn-similar-family:active {
+            transform: scale(0.97);
+        }
+
+        /* بطاقة عرض الـ 3 عطور معاً — تصميم داكن فاخر مع إطار ذهبي */
+        .quiz-bundle-solid-card {
+            background: linear-gradient(145deg, #171E24 0%, #202A33 55%, #161D22 100%) !important;
+            color: #FFFFFF;
+            border-radius: 24px;
+            border: 2px solid #E5A91A;
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(229, 169, 26, 0.25) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        .quiz-bundle-solid-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E5A91A, #06B6C4, #E5A91A);
+        }
+        .bundle-size-toggle {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            width: 100%;
+            max-width: 340px;
+        }
+        .bundle-size-btn {
+            padding: 9px 10px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            font-weight: 900;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .bundle-size-btn:active {
+            transform: scale(0.97);
+        }
+        .btn-advisor-gold {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 18px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(229, 169, 26, 0.22) 0%, rgba(229, 169, 26, 0.10) 100%);
+            color: #FCD364;
+            border: 1.5px solid rgba(229, 169, 26, 0.85);
+            font-size: 0.9rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-advisor-gold:hover {
+            background: linear-gradient(135deg, rgba(229, 169, 26, 0.34) 0%, rgba(229, 169, 26, 0.16) 100%);
+            box-shadow: 0 10px 24px -6px rgba(229, 169, 26, 0.32);
+        }
+        .btn-advisor-gold:active {
+            transform: scale(0.97);
+        }
+
+        /* مركز التحويل والتواصل السفلي (المتجر + إنستغرام + واتساب مباشر) */
+        .result-hub-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 22px;
+            padding: 16px;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.30);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn-result-store-featured {
+            width: 100%;
+            min-height: 64px;
+            padding: 13px 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0494A1 0%, #06B6C4 52%, #058E9B 100%);
+            color: #FFFFFF;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 14px 30px -6px rgba(6, 182, 196, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-result-store-featured:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 36px -6px rgba(6, 182, 196, 0.56);
+        }
+        .btn-result-store-featured:active {
+            transform: scale(0.98);
+        }
+
+        .social-cta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .btn-instagram-rasha {
+            min-height: 56px;
+            padding: 11px 16px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #833AB4 0%, #E1306C 52%, #F77737 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px -6px rgba(225, 48, 108, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-instagram-rasha:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -6px rgba(225, 48, 108, 0.52);
+        }
+        .btn-instagram-rasha:active {
+            transform: scale(0.97);
+        }
+        .btn-whatsapp-direct-chat {
+            min-height: 56px;
+            padding: 11px 16px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px -6px rgba(22, 163, 74, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-whatsapp-direct-chat:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -6px rgba(22, 163, 74, 0.52);
+        }
+        .btn-whatsapp-direct-chat:active {
+            transform: scale(0.97);
+        }
+
+        .btn-retake-bottom {
+            width: 100%;
+            max-width: 340px;
+            min-height: 46px;
+            margin: 4px auto 0 auto;
+            padding: 11px 22px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: 1.5px solid rgba(255, 255, 255, 0.34);
+            font-size: 0.9rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.18s ease;
+        }
+        .btn-retake-bottom:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+        .btn-retake-bottom:active {
+            transform: scale(0.97);
+        }
+
+        /* تحسين 1: وميض إبراز أنيق عند الانتقال السلس لبطاقة العطر أو عرض التسترات */
+        @keyframes cardFocusPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6, 182, 196, 0.55), 0 18px 36px rgba(0, 0, 0, 0.30); }
+            45% { transform: scale(1.018); box-shadow: 0 0 0 6px rgba(229, 169, 26, 0.55), 0 22px 46px rgba(0, 0, 0, 0.38); }
+            100% { transform: scale(1); }
+        }
+        .card-scroll-highlight {
+            animation: cardFocusPulse 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* تحسين 2: سطر "ليش رشّحنا إلك هذا العطر؟" داخل بطاقة العطر الأول */
+        .pick-reason-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(233, 250, 252, 0.92) 100%);
+            border: 1px solid rgba(6, 182, 196, 0.36);
+            border-right: 3.5px solid #0494A1;
+            border-radius: 12px;
+            padding: 8px 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #1E262B;
+            line-height: 1.55;
+            text-align: right;
+        }
+        .pick-reason-label {
+            color: #0494A1;
+            font-weight: 900;
+            margin-left: 4px;
+        }
+
+        /* تحسين 4: تنبيه عرض التسترات (10 مل) أسفل بطاقة العطر الأول */
+        .tester-nudge-btn {
+            width: 100%;
+            margin-top: 2px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1E262B 0%, #28333A 100%);
+            border: 1.5px solid rgba(229, 169, 26, 0.72);
+            color: #FCD364;
+            font-size: 0.76rem;
+            font-weight: 800;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .tester-nudge-btn:hover {
+            border-color: #E5A91A;
+            box-shadow: 0 8px 20px -6px rgba(30, 38, 43, 0.40);
+        }
+        .tester-nudge-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* تحسين 3: زر مشاركة النتيجة مع صديق عبر واتساب (Viral Loop) */
+        .btn-share-friend {
+            width: 100%;
+            min-height: 52px;
+            padding: 11px 16px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #FEF8E8 0%, #FAF0D4 100%);
+            color: #1E262B;
+            border: 1.5px solid rgba(229, 169, 26, 0.65);
+            box-shadow: 0 6px 16px -6px rgba(200, 143, 10, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .btn-share-friend:hover {
+            transform: translateY(-2px);
+            border-color: #E5A91A;
+            box-shadow: 0 10px 22px -6px rgba(200, 143, 10, 0.34);
+        }
+        .btn-share-friend:active {
+            transform: scale(0.97);
+        }
+
+        /* 9. نافذة المعاينة السرية */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(18, 24, 28, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-window {
+            background: var(--bg-alabaster);
+            color: var(--text-primary);
+            width: 100%;
+            max-width: 960px;
+            max-height: 86dvh;
+            border-radius: 22px;
+            padding: 18px;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--accent-teal);
+        }
+
+        /* تحسينات متصفح إنستغرام وسفاري وأندرويد (الموبايل أولاً) */
+        @media (max-width: 760px) {
+            .bg-aura::before,
+            .bg-aura::after {
+                filter: blur(42px);
+                opacity: 0.42;
+                animation: none;
+            }
+            .welcome-hero-card,
+            .question-card-box,
+            .quiz-footer-bar {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .screen-layer {
+                justify-content: flex-start;
+                padding-top: calc(var(--safe-top) + 14px);
+                padding-left: 12px;
+                padding-right: 12px;
+                padding-bottom: calc(var(--safe-bottom) + 84px);
+            }
+            #quizScreen {
+                padding-bottom: calc(var(--safe-bottom) + 196px);
+            }
+            #welcomeScreen,
+            #genderScreen {
+                justify-content: center;
+                padding-top: calc(var(--safe-top) + 20px);
+                padding-bottom: calc(var(--safe-bottom) + 84px);
+            }
+            .welcome-hero-card {
+                padding: 24px 16px;
+                border-radius: 22px;
+            }
+            .gender-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .gender-card-btn {
+                flex-direction: row;
+                justify-content: flex-start;
+                text-align: right;
+                padding: 15px 16px;
+                min-height: 78px;
+                border-radius: 18px;
+            }
+            .quiz-top-bar {
+                gap: 8px;
+                margin-bottom: 10px;
+            }
+            .question-counter-badge {
+                padding: 5px 10px;
+                font-size: 0.82rem;
+            }
+            .question-card-box {
+                padding: 13px 13px 14px;
+                border-radius: 18px;
+                margin-bottom: 10px;
+            }
+            .answers-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .answer-option-btn {
+                padding: 11px 12px;
+                min-height: 60px;
+                border-radius: 15px;
+            }
+            .option-icon-badge {
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+                font-size: 1.15rem;
+            }
+            /* شريط المتابعة المثبّت أسفل الشاشة مع فراغ سفلي 68px تطفو فيه علامة Powered by Netlify دون أي تداخل */
+            .quiz-footer-bar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 65;
+                margin-top: 0;
+                border-radius: 18px 18px 0 0;
+                border-left: none;
+                border-right: none;
+                border-bottom: none;
+                border-top: 1.5px solid rgba(6, 182, 196, 0.24);
+                padding: 10px 14px calc(var(--safe-bottom) + 68px);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                background: rgba(255, 255, 255, 0.99);
+                box-shadow: 0 -8px 26px rgba(18, 24, 28, 0.14);
+            }
+            .quiz-footer-bar .btn-primary-teal {
+                width: 100%;
+                padding: 12px 18px;
+                font-size: 0.98rem;
+            }
+            .result-hero-card {
+                padding: 15px 12px 14px;
+                border-radius: 20px;
+            }
+            .top3-families-strip {
+                gap: 7px;
+                margin-bottom: 10px;
+            }
+            .family-rank-pill-card {
+                padding: 9px 6px 8px;
+                border-radius: 15px;
+                gap: 3px;
+            }
+            .fam-rank-tag {
+                font-size: 0.62rem;
+                padding: 1.5px 7px;
+            }
+            .scent-note-chip {
+                padding: 3.5px 9px;
+                font-size: 0.7rem;
+            }
+            .trust-highlight-card {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                padding: 10px 8px;
+                border-radius: 18px;
+            }
+            .trust-pillar-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 5px;
+                padding: 8px 5px;
+                border-radius: 12px;
+            }
+            .trust-pillar-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 1rem;
+                border-radius: 9px;
+            }
+            .trust-pillar-title {
+                font-size: 0.72rem;
+            }
+            .trust-pillar-sub {
+                font-size: 0.64rem;
+            }
+            .rasha-welcome-clarity {
+                font-size: 0.72rem;
+                padding: 9px 11px;
+            }
+            .rasha-authenticity-banner {
+                padding: 11px 12px;
+                gap: 10px;
+                border-radius: 15px;
+            }
+            .rasha-authenticity-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 1.05rem;
+                border-radius: 10px;
+            }
+            .rasha-authenticity-title {
+                font-size: 0.8rem;
+            }
+            .rasha-authenticity-desc {
+                font-size: 0.72rem;
+            }
+            .top3-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .perfume-pick-card.is-rank-1 .hero-card-body {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 14px;
+            }
+            .size-variants-strip {
+                gap: 5px;
+            }
+            .size-variant-btn {
+                padding: 7px 2px;
+                min-height: 62px;
+                border-radius: 11px;
+            }
+            .bundle-size-toggle {
+                max-width: 100%;
+            }
+            .social-cta-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .result-hub-card {
+                padding: 13px;
+                border-radius: 19px;
+            }
+        }
+    </style>
+    <!-- Meta Pixel + Conversions API Deduplication Base Code (Rasha - رشة | ID: 1372682687625290) -->
+    <script>
+        window.__rashaPageViewEventId = 'rasha_pv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1372682687625290');
+        fbq('track', 'PageView', {}, { eventID: window.__rashaPageViewEventId });
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1372682687625290&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<!-- تعريف الفيكتور الأصلي للميني لوغو (رَشّة) -->
+<svg width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
+    <defs>
+        <symbol id="rasha-mini-emblem" viewBox="-20 -20 1146 1192">
+            <path class="svg-ring" fill-rule="evenodd" d="M552.5,0.0 Q531.0,0.0 503.5,2.5 Q476.0,5.0 454.5,9.0 Q433.0,13.0 401.0,22.5 Q369.0,32.0 348.5,40.5 Q328.0,49.0 305.0,61.0 Q282.0,73.0 257.0,89.5 Q232.0,106.0 208.0,126.0 Q184.0,146.0 165.0,165.5 Q146.0,185.0 128.0,207.5 Q110.0,230.0 95.0,253.0 Q80.0,276.0 66.5,302.0 Q53.0,328.0 44.0,350.0 Q35.0,372.0 28.0,394.0 Q21.0,416.0 13.5,451.5 Q6.0,487.0 3.0,519.5 Q0.0,552.0 0.0,575.0 Q0.0,598.0 2.5,627.0 Q5.0,656.0 10.0,683.5 Q15.0,711.0 23.5,740.5 Q32.0,770.0 41.5,794.0 Q51.0,818.0 64.5,844.5 Q78.0,871.0 94.5,896.5 Q111.0,922.0 131.0,946.5 Q151.0,971.0 170.0,990.0 Q189.0,1009.0 213.0,1028.5 Q237.0,1048.0 260.0,1063.0 Q283.0,1078.0 306.0,1090.0 Q329.0,1102.0 352.5,1111.5 Q376.0,1121.0 403.5,1129.0 Q431.0,1137.0 455.5,1141.5 Q480.0,1146.0 501.0,1148.0 Q522.0,1150.0 552.5,1150.0 Q583.0,1150.0 607.5,1147.5 Q632.0,1145.0 664.5,1138.0 Q697.0,1131.0 723.5,1122.0 Q750.0,1113.0 775.0,1101.5 Q800.0,1090.0 821.5,1077.5 Q843.0,1065.0 869.0,1046.0 Q895.0,1027.0 907.0,1016.5 Q919.0,1006.0 942.5,981.5 Q966.0,957.0 983.0,935.0 Q1000.0,913.0 1017.5,884.5 Q1035.0,856.0 1048.0,828.5 Q1061.0,801.0 1069.0,779.0 Q1077.0,757.0 1084.0,731.0 Q1091.0,705.0 1095.5,679.5 Q1100.0,654.0 1102.5,620.5 Q1105.0,587.0 1104.5,563.0 Q1104.0,539.0 1102.0,518.0 Q1100.0,497.0 1095.0,469.0 Q1090.0,441.0 1080.0,407.0 Q1070.0,373.0 1061.5,352.0 Q1053.0,331.0 1042.5,310.0 Q1032.0,289.0 1015.5,262.5 Q999.0,236.0 984.0,216.5 Q969.0,197.0 948.0,174.5 Q927.0,152.0 905.0,133.0 Q883.0,114.0 861.0,98.5 Q839.0,83.0 821.0,72.5 Q803.0,62.0 772.0,48.0 Q741.0,34.0 714.5,25.5 Q688.0,17.0 661.5,11.5 Q635.0,6.0 604.5,3.0 Q574.0,0.0 552.5,0.0 Z M512.5,24.0 Q538.0,22.0 562.5,22.5 Q587.0,23.0 612.5,26.0 Q638.0,29.0 661.0,34.0 Q684.0,39.0 714.0,49.0 Q744.0,59.0 770.5,71.5 Q797.0,84.0 817.0,96.0 Q837.0,108.0 858.0,123.5 Q879.0,139.0 897.5,155.5 Q916.0,172.0 934.5,192.0 Q953.0,212.0 966.5,229.5 Q980.0,247.0 995.0,270.5 Q1010.0,294.0 1021.5,316.5 Q1033.0,339.0 1041.0,358.5 Q1049.0,378.0 1058.5,409.5 Q1068.0,441.0 1072.5,464.0 Q1077.0,487.0 1080.0,516.0 Q1083.0,545.0 1083.0,575.5 Q1083.0,606.0 1080.5,631.5 Q1078.0,657.0 1073.5,681.0 Q1069.0,705.0 1061.0,733.0 Q1053.0,761.0 1043.5,785.0 Q1034.0,809.0 1019.5,837.0 Q1005.0,865.0 990.5,887.0 Q976.0,909.0 960.0,929.0 Q944.0,949.0 925.0,968.5 Q906.0,988.0 882.5,1007.5 Q859.0,1027.0 835.5,1042.5 Q812.0,1058.0 789.0,1070.0 Q766.0,1082.0 746.5,1090.0 Q727.0,1098.0 700.5,1106.0 Q674.0,1114.0 651.0,1118.5 Q628.0,1123.0 603.0,1125.5 Q578.0,1128.0 552.0,1128.0 Q526.0,1128.0 498.0,1125.0 Q470.0,1122.0 444.5,1116.5 Q419.0,1111.0 398.5,1104.5 Q378.0,1098.0 359.5,1090.5 Q341.0,1083.0 311.0,1067.0 Q281.0,1051.0 260.0,1036.5 Q239.0,1022.0 221.0,1007.0 Q203.0,992.0 185.0,974.0 Q167.0,956.0 147.5,932.0 Q128.0,908.0 111.5,882.5 Q95.0,857.0 83.0,833.5 Q71.0,810.0 62.0,787.5 Q53.0,765.0 44.0,733.5 Q35.0,702.0 30.0,673.0 Q25.0,644.0 23.0,616.0 Q21.0,588.0 21.5,563.5 Q22.0,539.0 25.0,512.0 Q28.0,485.0 34.0,456.5 Q40.0,428.0 47.5,404.0 Q55.0,380.0 65.0,356.0 Q75.0,332.0 86.0,311.0 Q97.0,290.0 113.0,265.5 Q129.0,241.0 145.5,220.5 Q162.0,200.0 179.0,182.5 Q196.0,165.0 216.5,147.5 Q237.0,130.0 261.0,113.5 Q285.0,97.0 308.0,84.5 Q331.0,72.0 355.0,62.0 Q379.0,52.0 408.0,43.5 Q437.0,35.0 462.0,30.5 Q487.0,26.0 512.5,24.0 Z" />
+            <path class="svg-calligraphy" fill-rule="evenodd" d="M731.0,446.5 Q726.0,447.0 720.5,449.5 Q715.0,452.0 710.5,456.5 Q706.0,461.0 703.5,466.5 Q701.0,472.0 701.0,480.0 Q701.0,488.0 703.0,493.0 Q705.0,498.0 709.0,502.5 Q713.0,507.0 719.0,510.0 Q725.0,513.0 732.5,513.5 Q740.0,514.0 746.5,511.5 Q753.0,509.0 758.0,504.0 Q763.0,499.0 765.5,492.5 Q768.0,486.0 768.0,480.0 Q768.0,474.0 765.0,467.0 Q762.0,460.0 757.0,455.5 Q752.0,451.0 749.0,449.5 Q746.0,448.0 741.0,447.0 Q736.0,446.0 731.0,446.5 Z M649.5,447.0 Q641.0,447.0 635.0,450.0 Q629.0,453.0 624.5,458.0 Q620.0,463.0 618.0,468.5 Q616.0,474.0 616.0,480.5 Q616.0,487.0 618.5,493.0 Q621.0,499.0 626.0,504.0 Q631.0,509.0 637.5,511.5 Q644.0,514.0 649.5,514.0 Q655.0,514.0 661.5,511.5 Q668.0,509.0 672.0,505.5 Q676.0,502.0 679.5,495.0 Q683.0,488.0 683.0,480.5 Q683.0,473.0 680.5,467.0 Q678.0,461.0 673.5,456.5 Q669.0,452.0 663.5,449.5 Q658.0,447.0 649.5,447.0 Z M382.5,375.5 Q379.0,376.0 376.0,377.5 Q373.0,379.0 370.0,382.0 Q367.0,385.0 365.5,389.0 Q364.0,393.0 364.0,397.0 Q364.0,401.0 367.5,407.0 Q371.0,413.0 374.5,415.0 Q378.0,417.0 383.5,417.5 Q389.0,418.0 392.0,417.0 Q395.0,416.0 399.0,412.5 Q403.0,409.0 404.5,406.0 Q406.0,403.0 406.0,397.0 Q406.0,391.0 404.0,387.0 Q402.0,383.0 399.0,380.5 Q396.0,378.0 391.0,376.5 Q386.0,375.0 382.5,375.5 Z M695.5,373.5 Q689.0,373.0 682.0,375.5 Q675.0,378.0 671.0,381.5 Q667.0,385.0 663.5,391.5 Q660.0,398.0 659.5,404.0 Q659.0,410.0 661.5,417.5 Q664.0,425.0 667.5,429.0 Q671.0,433.0 677.5,436.5 Q684.0,440.0 690.5,440.5 Q697.0,441.0 704.0,438.5 Q711.0,436.0 715.5,432.0 Q720.0,428.0 723.0,422.0 Q726.0,416.0 726.5,409.0 Q727.0,402.0 724.0,394.5 Q721.0,387.0 717.5,383.5 Q714.0,380.0 708.0,377.0 Q702.0,374.0 695.5,373.5 Z M428.0,294.0 Q420.0,297.0 415.0,301.5 Q410.0,306.0 407.0,312.5 Q404.0,319.0 403.5,329.5 Q403.0,340.0 405.5,346.0 Q408.0,352.0 414.0,357.5 Q420.0,363.0 431.0,368.0 Q442.0,373.0 453.5,381.0 Q465.0,389.0 473.5,397.5 Q482.0,406.0 485.0,411.5 Q488.0,417.0 490.0,400.5 Q492.0,384.0 492.0,370.0 Q492.0,356.0 490.0,341.5 Q488.0,327.0 484.0,316.5 Q480.0,306.0 475.0,300.5 Q470.0,295.0 465.0,293.0 Q460.0,291.0 448.0,291.0 Q436.0,291.0 428.0,294.0 Z M677.0,288.5 Q673.0,285.0 669.5,283.5 Q666.0,282.0 656.0,282.5 Q646.0,283.0 640.0,286.0 Q634.0,289.0 630.5,293.0 Q627.0,297.0 625.5,301.0 Q624.0,305.0 624.5,325.5 Q625.0,346.0 624.0,357.0 Q623.0,368.0 626.0,365.5 Q629.0,363.0 646.5,354.5 Q664.0,346.0 669.0,342.5 Q674.0,339.0 679.0,333.5 Q684.0,328.0 685.5,324.5 Q687.0,321.0 687.0,313.0 Q687.0,305.0 684.0,298.5 Q681.0,292.0 677.0,288.5 Z M548.5,254.0 Q543.0,254.0 537.0,255.5 Q531.0,257.0 527.5,259.0 Q524.0,261.0 520.0,265.5 Q516.0,270.0 514.0,276.5 Q512.0,283.0 512.5,291.5 Q513.0,300.0 517.5,313.0 Q522.0,326.0 525.0,340.0 Q528.0,354.0 529.0,363.0 Q530.0,372.0 530.0,383.5 Q530.0,395.0 528.5,406.5 Q527.0,418.0 523.0,431.5 Q519.0,445.0 513.0,457.5 Q507.0,470.0 503.5,475.5 Q500.0,481.0 493.0,490.0 Q486.0,499.0 475.5,509.5 Q465.0,520.0 463.5,519.0 Q462.0,518.0 467.5,491.0 Q473.0,464.0 473.0,459.5 Q473.0,455.0 471.5,451.5 Q470.0,448.0 466.0,444.0 Q462.0,440.0 456.0,437.5 Q450.0,435.0 444.5,435.0 Q439.0,435.0 432.5,437.5 Q426.0,440.0 423.0,443.0 Q420.0,446.0 418.0,451.0 Q416.0,456.0 416.0,461.5 Q416.0,467.0 421.5,488.0 Q427.0,509.0 426.0,511.5 Q425.0,514.0 425.0,520.0 Q425.0,526.0 411.5,540.0 Q398.0,554.0 379.0,569.5 Q360.0,585.0 349.5,595.5 Q339.0,606.0 328.5,620.0 Q318.0,634.0 307.0,656.0 Q296.0,678.0 291.0,694.5 Q286.0,711.0 284.0,722.0 Q282.0,733.0 282.0,737.0 Q282.0,741.0 281.0,743.5 Q280.0,746.0 275.0,731.5 Q270.0,717.0 270.0,701.0 Q270.0,685.0 272.0,669.0 Q274.0,653.0 278.0,639.5 Q282.0,626.0 289.0,612.0 Q296.0,598.0 327.0,559.0 Q358.0,520.0 363.5,511.5 Q369.0,503.0 372.0,495.0 Q375.0,487.0 374.5,479.5 Q374.0,472.0 370.5,466.5 Q367.0,461.0 363.0,457.5 Q359.0,454.0 353.5,452.0 Q348.0,450.0 341.5,450.0 Q335.0,450.0 330.0,452.5 Q325.0,455.0 319.5,460.5 Q314.0,466.0 301.5,484.0 Q289.0,502.0 282.5,514.0 Q276.0,526.0 270.0,540.0 Q264.0,554.0 258.5,571.0 Q253.0,588.0 248.5,608.0 Q244.0,628.0 242.0,641.5 Q240.0,655.0 239.5,664.5 Q239.0,674.0 238.0,677.5 Q237.0,681.0 236.5,691.0 Q236.0,701.0 237.0,714.0 Q238.0,727.0 240.5,741.0 Q243.0,755.0 249.5,776.5 Q256.0,798.0 265.5,818.0 Q275.0,838.0 286.0,856.5 Q297.0,875.0 302.5,882.0 Q308.0,889.0 315.0,896.0 Q322.0,903.0 335.0,914.5 Q348.0,926.0 365.0,939.5 Q382.0,953.0 391.5,959.5 Q401.0,966.0 418.0,975.5 Q435.0,985.0 447.0,989.5 Q459.0,994.0 476.0,998.0 Q493.0,1002.0 509.5,1004.0 Q526.0,1006.0 545.0,1006.5 Q564.0,1007.0 591.5,1004.5 Q619.0,1002.0 631.0,1000.0 Q643.0,998.0 655.5,994.0 Q668.0,990.0 686.5,980.5 Q705.0,971.0 718.5,961.5 Q732.0,952.0 741.0,944.5 Q750.0,937.0 771.0,915.0 Q792.0,893.0 803.5,878.0 Q815.0,863.0 823.0,850.5 Q831.0,838.0 837.5,825.0 Q844.0,812.0 849.5,797.5 Q855.0,783.0 857.5,771.5 Q860.0,760.0 859.5,751.0 Q859.0,742.0 849.0,759.5 Q839.0,777.0 829.5,790.5 Q820.0,804.0 798.0,830.0 Q776.0,856.0 761.5,870.5 Q747.0,885.0 731.5,894.5 Q716.0,904.0 699.5,911.0 Q683.0,918.0 653.0,926.0 Q623.0,934.0 610.0,935.5 Q597.0,937.0 566.5,935.5 Q536.0,934.0 500.5,919.5 Q465.0,905.0 453.5,896.5 Q442.0,888.0 427.0,872.0 Q412.0,856.0 407.5,842.0 Q403.0,828.0 402.0,823.0 Q401.0,818.0 401.0,806.0 Q401.0,794.0 408.5,781.0 Q416.0,768.0 419.5,764.5 Q423.0,761.0 432.0,773.0 Q441.0,785.0 452.5,798.0 Q464.0,811.0 478.0,824.5 Q492.0,838.0 503.0,845.5 Q514.0,853.0 526.0,855.5 Q538.0,858.0 552.0,858.0 Q566.0,858.0 588.0,855.5 Q610.0,853.0 616.5,850.0 Q623.0,847.0 626.5,844.5 Q630.0,842.0 634.0,838.0 Q638.0,834.0 642.5,827.5 Q647.0,821.0 651.0,809.5 Q655.0,798.0 656.0,780.5 Q657.0,763.0 658.0,762.0 Q659.0,761.0 674.5,760.5 Q690.0,760.0 698.5,756.5 Q707.0,753.0 712.5,749.0 Q718.0,745.0 723.5,739.5 Q729.0,734.0 732.0,730.0 Q735.0,726.0 737.5,719.0 Q740.0,712.0 747.0,719.0 Q754.0,726.0 758.0,728.0 Q762.0,730.0 770.0,732.0 Q778.0,734.0 791.5,734.0 Q805.0,734.0 811.0,731.5 Q817.0,729.0 823.0,724.5 Q829.0,720.0 836.0,712.5 Q843.0,705.0 848.5,696.0 Q854.0,687.0 857.0,676.5 Q860.0,666.0 860.5,650.5 Q861.0,635.0 859.5,623.0 Q858.0,611.0 855.0,599.0 Q852.0,587.0 839.0,558.0 Q826.0,529.0 819.5,517.5 Q813.0,506.0 809.0,507.5 Q805.0,509.0 800.5,514.0 Q796.0,519.0 792.0,527.0 Q788.0,535.0 785.5,544.5 Q783.0,554.0 783.0,563.5 Q783.0,573.0 786.5,585.0 Q790.0,597.0 795.5,607.0 Q801.0,617.0 811.5,631.5 Q822.0,646.0 821.5,655.5 Q821.0,665.0 819.5,668.5 Q818.0,672.0 815.5,674.5 Q813.0,677.0 807.5,677.0 Q802.0,677.0 795.0,675.0 Q788.0,673.0 774.0,659.0 Q760.0,645.0 752.5,635.5 Q745.0,626.0 739.5,617.0 Q734.0,608.0 730.5,599.5 Q727.0,591.0 724.5,580.0 Q722.0,569.0 721.5,558.5 Q721.0,548.0 720.5,547.0 Q720.0,546.0 717.5,546.0 Q715.0,546.0 709.5,550.0 Q704.0,554.0 698.0,560.5 Q692.0,567.0 687.5,573.0 Q683.0,579.0 680.0,585.5 Q677.0,592.0 677.5,598.0 Q678.0,604.0 681.5,615.5 Q685.0,627.0 690.0,639.0 Q695.0,651.0 701.0,662.5 Q707.0,674.0 706.5,682.5 Q706.0,691.0 704.5,694.5 Q703.0,698.0 700.5,700.5 Q698.0,703.0 693.0,703.0 Q688.0,703.0 679.0,700.5 Q670.0,698.0 664.5,693.0 Q659.0,688.0 654.5,682.5 Q650.0,677.0 640.0,661.0 Q630.0,645.0 624.0,632.0 Q618.0,619.0 615.0,610.5 Q612.0,602.0 609.5,591.5 Q607.0,581.0 606.5,575.0 Q606.0,569.0 603.5,569.0 Q601.0,569.0 595.0,573.5 Q589.0,578.0 581.5,586.5 Q574.0,595.0 571.0,599.5 Q568.0,604.0 565.5,610.5 Q563.0,617.0 565.0,626.0 Q567.0,635.0 572.5,649.0 Q578.0,663.0 586.0,679.5 Q594.0,696.0 604.0,714.0 Q614.0,732.0 611.0,743.0 Q608.0,754.0 607.0,765.5 Q606.0,777.0 604.5,780.5 Q603.0,784.0 598.0,788.5 Q593.0,793.0 588.5,794.5 Q584.0,796.0 567.0,796.5 Q550.0,797.0 543.5,796.0 Q537.0,795.0 529.0,791.5 Q521.0,788.0 514.5,783.5 Q508.0,779.0 494.5,765.5 Q481.0,752.0 471.5,739.0 Q462.0,726.0 456.5,716.0 Q451.0,706.0 448.5,687.0 Q446.0,668.0 443.5,656.5 Q441.0,645.0 441.0,633.0 Q441.0,621.0 447.5,606.5 Q454.0,592.0 465.0,574.0 Q476.0,556.0 493.5,532.5 Q511.0,509.0 521.0,499.5 Q531.0,490.0 535.5,484.5 Q540.0,479.0 550.5,463.5 Q561.0,448.0 566.5,437.0 Q572.0,426.0 576.5,414.0 Q581.0,402.0 583.5,392.5 Q586.0,383.0 588.5,367.5 Q591.0,352.0 591.5,334.5 Q592.0,317.0 591.0,310.0 Q590.0,303.0 586.5,292.0 Q583.0,281.0 578.5,273.5 Q574.0,266.0 569.5,262.0 Q565.0,258.0 559.5,256.0 Q554.0,254.0 548.5,254.0 Z M391.5,634.5 Q393.0,634.0 394.0,635.0 Q395.0,636.0 395.5,639.5 Q396.0,643.0 395.5,683.0 Q395.0,723.0 392.0,734.0 Q389.0,745.0 384.5,752.0 Q380.0,759.0 374.0,764.5 Q368.0,770.0 362.5,772.0 Q357.0,774.0 351.0,773.5 Q345.0,773.0 341.0,771.0 Q337.0,769.0 333.0,765.0 Q329.0,761.0 326.5,755.5 Q324.0,750.0 323.5,743.5 Q323.0,737.0 324.5,723.0 Q326.0,709.0 328.5,703.0 Q331.0,697.0 339.5,686.5 Q348.0,676.0 358.0,665.5 Q368.0,655.0 379.0,645.0 Q390.0,635.0 391.5,634.5 Z M621.0,211.0 Q615.0,211.0 612.0,212.5 Q609.0,214.0 606.0,217.0 Q603.0,220.0 601.5,223.5 Q600.0,227.0 600.0,232.0 Q600.0,237.0 601.5,240.5 Q603.0,244.0 607.0,247.5 Q611.0,251.0 614.0,252.0 Q617.0,253.0 621.5,253.0 Q626.0,253.0 630.0,251.0 Q634.0,249.0 637.0,245.5 Q640.0,242.0 641.0,239.5 Q642.0,237.0 642.0,232.0 Q642.0,227.0 640.5,223.5 Q639.0,220.0 636.0,217.0 Q633.0,214.0 630.0,212.5 Q627.0,211.0 621.0,211.0 Z M475.5,208.5 Q471.0,208.0 466.5,209.5 Q462.0,211.0 459.0,213.5 Q456.0,216.0 453.5,221.0 Q451.0,226.0 451.0,230.5 Q451.0,235.0 453.0,239.5 Q455.0,244.0 457.5,246.5 Q460.0,249.0 464.5,251.0 Q469.0,253.0 473.5,253.0 Q478.0,253.0 482.5,251.0 Q487.0,249.0 489.0,247.0 Q491.0,245.0 493.0,241.5 Q495.0,238.0 495.5,233.0 Q496.0,228.0 495.0,224.5 Q494.0,221.0 490.0,216.5 Q486.0,212.0 483.0,210.5 Q480.0,209.0 475.5,208.5 Z M551.0,142.5 Q543.0,142.0 535.5,145.0 Q528.0,148.0 523.5,152.5 Q519.0,157.0 516.0,164.0 Q513.0,171.0 513.0,178.0 Q513.0,185.0 516.0,192.0 Q519.0,199.0 523.5,203.5 Q528.0,208.0 535.0,211.0 Q542.0,214.0 548.5,214.0 Q555.0,214.0 561.5,211.5 Q568.0,209.0 573.0,204.5 Q578.0,200.0 581.0,194.0 Q584.0,188.0 584.5,180.0 Q585.0,172.0 582.5,165.5 Q580.0,159.0 575.5,154.0 Q571.0,149.0 565.0,146.0 Q559.0,143.0 551.0,142.5 Z" />
+        </symbol>
+    </defs>
+</svg>
+
+<div class="app-shell" id="appShell">
+    <div class="bg-aura"></div>
+
+    <!-- ==========================================
+         الشاشة 1: شاشة الترحيب
+         ========================================== -->
+    <section id="welcomeScreen" class="screen-layer active">
+        <div class="welcome-hero-card" style="max-width: 680px;">
+
+            <!-- بادج الهوية (5 ضغطات متتالية تفتح المعاينة السرية للمالك) -->
+            <div class="welcome-badge" onclick="handleSecretLogoTap()" style="cursor: pointer;">
+                <svg class="rasha-mini-svg" style="width: 24px; height: 24px; color: #06B6C4;">
+                    <use href="#rasha-mini-emblem"></use>
+                </svg>
+                <span style="font-weight: 800; font-size: clamp(0.88rem, 1.3vw, 1.06rem); color: var(--text-primary);">رَشّة للعطور — RASHA 14</span>
+                <svg class="rasha-mini-svg" style="width: 24px; height: 24px; color: #E5A91A;">
+                    <use href="#rasha-mini-emblem"></use>
+                </svg>
+            </div>
+
+            <!-- 1. الهوك القوي المباشر -->
+            <h1 style="font-size: clamp(1.62rem, 3.6vw, 2.75rem); font-weight: 900; line-height: 1.34; margin: 0 0 16px 0; color: var(--text-primary);">
+                لا تشتري عطر وتندم..<br>
+                اكشف <span style="color: var(--accent-teal);">عطرك المثالي</span> اللي يخلّي الكل <span style="color: var(--accent-gold);">يسألك عليه!</span>
+            </h1>
+
+            <!-- 2. شارة المدة وعدد الأسئلة فقط -->
+            <div class="quiz-quick-meta">
+                <span>⏱️ ٣٠ ثانية فقط</span>
+                <span class="meta-sep">•</span>
+                <span>٥ أسئلة سريعة</span>
+            </div>
+
+            <!-- 3. أزرار التحويل الرئيسية (الاختبار + متجر عطور رَشّة) -->
+            <div class="welcome-cta-stack">
+                <button type="button" class="btn-primary-teal w-full" style="min-height: 58px; font-size: clamp(1.06rem, 1.5vw, 1.2rem); border-radius: 15px;" onclick="startQuiz()">
+                    <span>ابدأ الاختبار مجاناً الآن</span>
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+
+                <div class="welcome-cta-divider"><span>أو</span></div>
+
+                <a href="https://shop-rashaa.netlify.app/" class="btn-store-luxury">
+                    <div style="display: flex; align-items: center; gap: 12px; min-width: 0; text-align: right;">
+                        <span class="btn-store-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                        </span>
+                        <div style="min-width: 0;">
+                            <div style="font-size: clamp(0.98rem, 1.35vw, 1.08rem); font-weight: 900; color: #FFFFFF; line-height: 1.3;">
+                                تصفّح متجر عطور رَشّة
+                            </div>
+                            <div style="font-size: 0.76rem; font-weight: 700; color: #F4C44E; margin-top: 2px;">
+                                شاهد جميع العطور والأسعار والعروض مباشرة
+                            </div>
+                        </div>
+                    </div>
+                    <span class="btn-store-arrow" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+
+            <!-- توضيح شفافية براند رَشّة للعطور المستوحاة -->
+            <div class="rasha-welcome-clarity" role="note" aria-label="عن عطور براند رَشّة">
+                💎 <strong>عطور براند رَشّة</strong>  بدائل مستوحاة من العطور العالمية نقية ومطابقة بنسبة تصل إلى <strong>٩٠٪</strong> ، بسعر ممتاز ومناسب للجميع.
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         الشاشة 1.5: اختيار الجنس (رجالي / نسائي فقط)
+         ========================================== -->
+    <section id="genderScreen" class="screen-layer">
+        <div class="welcome-hero-card" style="max-width: 680px;">
+            <div class="welcome-badge">
+                <svg class="rasha-mini-svg" style="width: 24px; height: 24px; color: #06B6C4;">
+                    <use href="#rasha-mini-emblem"></use>
+                </svg>
+                <span style="font-weight: 800; font-size: 0.9rem; color: var(--text-primary);">خطوة سريعة قبل البداية</span>
+            </div>
+
+            <h2 style="font-size: clamp(1.4rem, 2.8vw, 2.1rem); font-weight: 900; margin: 0 0 6px 0; color: var(--text-primary); line-height: 1.35;">
+                العطر اللي تدور عليه.. <span style="color: var(--accent-teal);">رجالي</span> لو <span style="color: var(--accent-gold);">نسائي؟</span>
+            </h2>
+            <p style="font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); margin: 0 0 14px 0;">
+                حتى نرشح لك بالنهاية ٣ عطور جاهزة ومطابقة لذوقك بالضبط
+            </p>
+
+            <div class="gender-grid">
+                <button type="button" class="gender-card-btn" onclick="selectGenderAndStart('men')">
+                    <span class="w-14 h-14 rounded-2xl bg-[#E9FAFC] border border-[#06B6C4]/30 flex items-center justify-center text-3xl shrink-0">👔</span>
+                    <div>
+                        <div class="text-lg font-black text-[#1E262B]">رجالي</div>
+                        <div class="text-xs font-bold text-[#58646C] mt-0.5">أقوى العطور الرجالية</div>
+                    </div>
+                </button>
+
+                <button type="button" class="gender-card-btn" style="border-color: rgba(229, 169, 26, 0.36);" onclick="selectGenderAndStart('women')">
+                    <span class="w-14 h-14 rounded-2xl bg-[#FEF8E8] border border-[#E5A91A]/38 flex items-center justify-center text-3xl shrink-0">👗</span>
+                    <div>
+                        <div class="text-lg font-black text-[#1E262B]">نسائي</div>
+                        <div class="text-xs font-bold text-[#58646C] mt-0.5">أرقى العطور النسائية</div>
+                    </div>
+                </button>
+            </div>
+
+            <button type="button" class="btn-outline-nav mt-5" onclick="resetQuizToHome()">
+                <span>→ رجوع للرئيسية</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         الشاشة 2: شاشة الأسئلة (5 أسئلة احترافية بلهجة عراقية واضحة)
+         ========================================== -->
+    <section id="quizScreen" class="screen-layer">
+        <div style="width: 100%; max-width: 940px; display: flex; flex-direction: column; align-items: center;">
+
+            <!-- الشريط العلوي -->
+            <div class="quiz-top-bar">
+                <div class="question-counter-badge">
+                    <svg class="rasha-mini-svg" style="width: 20px; height: 20px; color: var(--accent-teal);">
+                        <use href="#rasha-mini-emblem"></use>
+                    </svg>
+                    <span id="questionCounterText">السؤال ١ من ٥</span>
+                </div>
+
+                <div class="progress-wrapper">
+                    <div class="progress-meta-row">
+                        <span id="progressMoodText">نحدد وقت ومكان العطر ✨</span>
+                        <span id="progressPercentLabel" style="color: var(--accent-teal-dark); font-weight: 800;">٢٠٪</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progressBarFill" class="progress-fill" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <button type="button" id="prevQuestionBtn" class="btn-outline-nav" onclick="goBackQuestion()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                        <span>رجوع</span>
+                    </button>
+                    <button type="button" class="btn-outline-nav btn-restart-rect" onclick="resetQuizToHome()" title="إعادة من البداية">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        <span class="hidden sm:inline">إعادة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- خانة السؤال -->
+            <div class="question-card-box">
+                <div id="questionSubtitleBadge" class="question-subtitle-pill">وقت ومكان الاستخدام</div>
+                <h2 id="questionTitleText" style="font-size: clamp(1.16rem, 2.15vw, 1.72rem); font-weight: 900; margin: 0; color: var(--text-primary); line-height: 1.38;"></h2>
+                <div id="questionHintChip" class="multi-hint-chip">
+                    <span>✓ تكدر تختار جواب واحد أو أكثر حسب اللي يعجبك</span>
+                </div>
+            </div>
+
+            <!-- شبكة الخيارات التفاعلية -->
+            <div id="answersContainer" class="answers-grid"></div>
+
+            <!-- شريط التأكيد والانتقال للسؤال التالي (مثبّت أسفل الشاشة على الموبايل) -->
+            <div class="quiz-footer-bar">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span id="selectedCountBadge" style="display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 9px; border-radius: 9px; background: var(--accent-teal-soft); color: var(--accent-teal-dark); font-weight: 900; font-size: 0.85rem;">٠</span>
+                    <span id="selectedHintText" style="font-size: 0.83rem; font-weight: 700; color: var(--text-secondary);">اختر جواب واحد على الأقل حتى نكمل</span>
+                </div>
+                <button type="button" id="nextQuestionBtn" class="btn-primary-teal" style="padding: 11px 26px; font-size: 0.98rem;" onclick="goNextQuestion()" disabled>
+                    <span id="nextBtnLabel">السؤال التالي</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         الشاشة 2.5: شاشة التحليل التشويقية
+         ========================================== -->
+    <section id="analysisScreen" class="screen-layer">
+        <div class="analysis-card">
+            <div class="analysis-orb">
+                <svg class="rasha-mini-svg" style="width: 62px; height: 62px; color: var(--accent-teal);">
+                    <use href="#rasha-mini-emblem"></use>
+                </svg>
+            </div>
+            <div style="font-size: 0.86rem; font-weight: 800; color: var(--accent-gold-dark); background: var(--accent-gold-soft); padding: 5px 14px; border-radius: 8px; margin-bottom: 10px;">
+                مطابقة ذوقك مع ١٤ عائلة عطرية
+            </div>
+            <h2 style="font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 900; margin: 0 0 8px 0; color: var(--text-primary);">
+                لحظات.. دنطلّعلك أكثر ٣ عطور تلوك إلك ✨
+            </h2>
+            <p style="font-size: 0.92rem; font-weight: 600; color: var(--text-secondary); margin: 0 0 20px 0;">
+                استبعدنا الروائح اللي ما تحبها ورتّبنا اختياراتك حسب نسبة التطابق
+            </p>
+            <div class="progress-track" style="max-width: 280px;">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         الشاشة 3: شاشة النتيجة (التصميم الفاخر الجديد المركّز على البيع والموبايل)
+         ========================================== -->
+    <section id="resultScreen" class="screen-layer">
+        <!-- خلفية صورة العائلة العطرية الأولى -->
+        <img id="resultBackdropPhoto" class="result-photo-backdrop" alt="" />
+        <div class="result-dark-overlay"></div>
+
+        <div class="result-shell">
+            <!-- الشريط الأول: بصمتك العطرية — العوائل الثلاث بألوان رَشّة + وصف مختصر + رقاقات النوتات -->
+            <div class="result-hero-card">
+                <div id="resultTop3FamiliesStrip" class="top3-families-strip"></div>
+
+                <div class="result-editorial-divider"></div>
+
+                <div class="taste-story-clean">
+                    <p id="resultFamilyDescription" style="font-size: clamp(0.84rem, 1.2vw, 0.97rem); font-weight: 700; line-height: 1.68; margin: 0; color: #263138;"></p>
+                </div>
+
+                <div class="result-notes-wrap">
+                    <span class="result-notes-label">أبرز الروائح بذوقك</span>
+                    <div id="resultFamilyNotes" class="result-notes-chips"></div>
+                </div>
+            </div>
+
+            <!-- شريط الضمان والثقة البارز جداً -->
+            <div class="trust-highlight-card" role="region" aria-label="ضمانات رَشّة">
+                <div class="trust-pillar-item">
+                    <div class="trust-pillar-icon" aria-hidden="true">💵</div>
+                    <div>
+                        <div class="trust-pillar-title">الدفع عند الاستلام</div>
+                        <div class="trust-pillar-sub">توصيل لكل محافظات العراق</div>
+                    </div>
+                </div>
+                <div class="trust-pillar-item">
+                    <div class="trust-pillar-icon" aria-hidden="true">🔍</div>
+                    <div>
+                        <div class="trust-pillar-title">فحص أمام المندوب</div>
+                        <div class="trust-pillar-sub">تأكد من عطرك قبل ما تدفع</div>
+                    </div>
+                </div>
+                <div class="trust-pillar-item">
+                    <div class="trust-pillar-icon" aria-hidden="true">🛡️</div>
+                    <div>
+                        <div class="trust-pillar-title">ضمان ٤٨ ساعة</div>
+                        <div class="trust-pillar-sub">استبدال واسترجاع مجاني</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط توضيح براند رَشّة: عطور مستوحاة ونقية بنسبة تصل إلى 90% بسعر مناسب للجميع -->
+            <div class="rasha-authenticity-banner" role="note" aria-label="عن جودة عطور رَشّة المستوحاة">
+                <div class="rasha-authenticity-icon" aria-hidden="true">💎</div>
+                <div>
+                    <div class="rasha-authenticity-title">
+                       عطور «رَشّة» بدائل مستوحاه من العطور العالمية — <span>نقاوة ومطابقة تصل إلى ٩٠٪</span>
+                    </div>
+                    <p class="rasha-authenticity-desc">
+                        جميع عطورنا هي إصدارات خاصة من براند <strong>رَشّة</strong> (مستوحاة وبدائل نقية وعالية الأداء )، بمطابقة تصل إلى <strong>٩٠٪</strong> وبسعر ممتاز ومناسب للجميع مع ضمان التجربة ٤٨ ساعة.
+                    </p>
+                </div>
+            </div>
+
+            <!-- الشريط الثاني: بطاقات العطور الثلاثة (الأول بطاقة بطل ذهبية + الثاني تركوازي + الثالث برونزي) -->
+            <div id="topThreeContainer" class="top3-grid"></div>
+
+            <!-- الشريط الثالث: عرض الـ 3 عطور معاً (تصميم داكن فاخر + زر استشارة خبير رَشّة بدلاً من السلة) -->
+            <div id="quizAllThreeBundleCard" class="hidden quiz-bundle-solid-card p-4 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/12 pb-3.5">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-black px-3 py-0.5 rounded-full bg-[#E5A91A]/20 text-[#FCD364] border border-[#E5A91A]/50 mb-1.5">
+                            🎁 عرض خاص لنتيجتك — الأوفر إلك
+                        </span>
+                        <h3 class="text-base sm:text-xl font-black text-white m-0">اطلب الـ ٣ عطور سوا بتوفير خاص!</h3>
+                        <p id="quizBundleNamesLine" class="text-xs sm:text-sm font-bold text-[#7CE8F0] mt-1 mb-0"></p>
+                    </div>
+
+                    <!-- اختيار حجم الـ 3 عطور معاً: 10 مل تسترات، 30 مل، 50 مل، أو 100 مل -->
+                    <div class="bundle-size-toggle shrink-0">
+                        <button type="button" id="bundleSize10Btn" onclick="selectQuizBundleSize('10')"
+                                class="bundle-size-btn">3 تسترات × 10 مل</button>
+                        <button type="button" id="bundleSize30Btn" onclick="selectQuizBundleSize('30')"
+                                class="bundle-size-btn">3 عطور × 30 مل</button>
+                        <button type="button" id="bundleSize50Btn" onclick="selectQuizBundleSize('50')"
+                                class="bundle-size-btn">3 عطور × 50 مل</button>
+                        <button type="button" id="bundleSize100Btn" onclick="selectQuizBundleSize('100')"
+                                class="bundle-size-btn">3 عطور × 100 مل</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white/6 border border-white/10 rounded-2xl px-4 py-3">
+                    <span class="text-xs sm:text-sm font-bold text-white/80">سعر الـ ٣ عطور معاً:</span>
+                    <div class="flex flex-wrap items-baseline gap-2.5">
+                        <span id="quizBundleOldPrice" class="hidden text-xs sm:text-sm font-bold text-white/45 line-through"></span>
+                        <span id="quizBundleFinalPrice" class="text-2xl sm:text-3xl font-black text-[#FCD364]"></span>
+                        <span id="quizBundleSavingsBadge" class="hidden text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                    <div>
+                        <a id="quizBundleWaBtn" href="https://wa.me/9647760955828" target="_blank" rel="noopener noreferrer"
+                           class="w-full min-h-[50px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-black text-sm bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg transition-transform active:scale-95">
+                            <span>شراء الـ ٣ عطور عبر واتساب</span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <a id="resultWhatsAppAdvisorLink" href="https://wa.me/9647760955828" target="_blank" rel="noopener noreferrer"
+                           onclick="trackWhatsAppContact('استشارة خبير رشة')"
+                           class="btn-advisor-gold">
+                            <span>💬 استشارة خبير رَشّة</span>
+                        </a>
+                        <span class="text-[11px] font-bold text-white/75 mt-1.5 text-center">بعدك حاير يا عطر تختار؟</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الشريط الرابع: التحويل لمتجر رَشّة + إنستغرام @rashaaco + واتساب مباشر -->
+            <div class="result-hub-card">
+                <!-- زر متجر رَشّة البارز -->
+                <a href="https://shop-rashaa.netlify.app/" class="btn-result-store-featured">
+                    <div class="flex items-center gap-3 min-w-0 text-right">
+                        <span class="w-11 h-11 rounded-xl bg-white/18 border border-white/35 flex items-center justify-center shrink-0" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <div class="text-sm sm:text-base font-black text-white leading-snug">تصفّح متجر عطور رَشّة</div>
+                            <div class="text-[11px] sm:text-xs font-bold text-white/90 mt-0.5">شاهد جميع العطور والأسعار والعروض الحصرية مباشرة</div>
+                        </div>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white/18 flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- أزرار التواصل: إنستغرام @rashaaco + دزلنا عالواتساب (فتح محادثة مباشرة) -->
+                <div class="social-cta-grid">
+                    <a href="https://www.instagram.com/rashaaco/" target="_blank" rel="noopener noreferrer" class="btn-instagram-rasha">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <div class="text-right">
+                            <div class="text-xs sm:text-sm font-black leading-tight">تابعنا على إنستغرام</div>
+                            <div class="text-[11px] font-bold text-white/90" dir="ltr">@rashaaco</div>
+                        </div>
+                    </a>
+
+                    <a id="resultDirectChatWaBtn" href="https://wa.me/9647760955828" target="_blank" rel="noopener noreferrer" onclick="trackWhatsAppContact('دزلنا عالواتساب المباشر')" class="btn-whatsapp-direct-chat">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                        <div class="text-right">
+                            <div class="text-xs sm:text-sm font-black leading-tight">دزلنا عالواتساب</div>
+                            <div class="text-[11px] font-bold text-white/90">اضغط لفتح محادثة مباشرة</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- زر مشاركة النتيجة مع صديق (بدون أي تأثير على أحداث البيع بالبكسل) -->
+                <a id="resultShareFriendBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn-share-friend">
+                    <span class="w-9 h-9 rounded-xl bg-[#E5A91A]/20 border border-[#E5A91A]/45 text-[#9E6E05] flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                    </span>
+                    <div class="text-right">
+                        <div class="text-xs sm:text-sm font-black text-[#1E262B] leading-tight">شارك نتيجتك مع صديقك عبر واتساب</div>
+                        <div class="text-[11px] font-bold text-[#8A6106] mt-0.5">خلّيه يجرب الاختبار ويكتشف عطره بـ ٣٠ ثانية ✨</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- زر إعادة الاختبار في نهاية الصفحة -->
+            <div class="flex justify-center pt-1 pb-2">
+                <button type="button" onclick="resetQuizToHome()" class="btn-retake-bottom">
+                    <span>↻ إعادة الاختبار من جديد</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة المعاينة السرية (5 ضغطات متتالية على الشعار) -->
+    <div id="previewModal" class="modal-backdrop">
+        <div class="modal-window">
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid rgba(0,0,0,0.1); padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="font-size: 1.15rem; font-weight: 900; margin: 0; color: var(--text-primary);">معاينة العوائل الـ ١٤ — (اختصار المالك السري)</h3>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 4px 0 0 0;">
+                        اضغط على أي عائلة لمعاينة شاشة نتيجتها واختبار رابط الفلترة التلقائي للمتجر.
+                    </p>
+                </div>
+                <button type="button" class="btn-outline-nav" onclick="closePreviewModal()">إغلاق ✕</button>
+            </div>
+            <div id="driveAccessBanner" style="background: #FFFFFF; border: 1.5px solid var(--accent-teal); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px;">
+                <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-primary);" id="driveAccessStatusText">
+                    🔄 جاري التحقق من اتصال الصور في Google Drive...
+                </div>
+            </div>
+            <div id="familyPreviewGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ============================================================================
+       1. الإعدادات الثابتة وروابط المتجر و Google Drive
+       ============================================================================ */
+    const STORE_BASE_URL = 'https://shop-rashaa.netlify.app/';
+    let WHATSAPP_NUMBER = '9647760955828';
+
+    // =========================================================================
+    // دوال التتبع المزدوج: Meta Pixel + Conversions API (Netlify Function)
+    // مع مفتاح منع تكرار موحّد (event_id / eventID) لضمان تغطية ~100% بدون تكرار
+    // =========================================================================
+    const META_CAPI_ENDPOINT = '/.netlify/functions/meta-capi';
+    let hasTrackedQuizRegistration = false;
+    let hasSentServerPageView = false;
+
+    function generateMetaEventId(eventName) {
+        const prefix = String(eventName || 'ev').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
+        try {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                return `rasha_${prefix}_${window.crypto.randomUUID()}`;
+            }
+        } catch (e) {}
+        return `rasha_${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    }
+
+    function getCookieValue(name) {
+        try {
+            const safeName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const match = document.cookie.match(new RegExp('(?:^|; )' + safeName + '=([^;]*)'));
+            return match ? decodeURIComponent(match[1]) : '';
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function getMetaFbp() {
+        return getCookieValue('_fbp') || '';
+    }
+
+    function getMetaFbc() {
+        const cookieFbc = getCookieValue('_fbc');
+        if (cookieFbc) {
+            try { sessionStorage.setItem('rasha_meta_fbc', cookieFbc); } catch (e) {}
+            return cookieFbc;
+        }
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            const fbclid = urlParams.get('fbclid');
+            if (fbclid) {
+                const builtFbc = `fb.1.${Date.now()}.${fbclid}`;
+                try { sessionStorage.setItem('rasha_meta_fbc', builtFbc); } catch (e) {}
+                return builtFbc;
+            }
+            return sessionStorage.getItem('rasha_meta_fbc') || '';
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function sendServerCapiEvent(eventName, eventId, customData, isOutboundClick) {
+        try {
+            const payloadObj = {
+                event_name: eventName,
+                event_id: eventId,
+                event_time: Math.floor(Date.now() / 1000),
+                event_source_url: window.location.href,
+                fbp: getMetaFbp(),
+                fbc: getMetaFbc(),
+                custom_data: (customData && typeof customData === 'object') ? customData : {}
+            };
+            const bodyStr = JSON.stringify(payloadObj);
+
+            // استخدام sendBeacon للروابط الخارجية (واتساب) لضمان وصول الحدث حتى لو غادر الزبون الصفحة فوراً
+            if (isOutboundClick && navigator.sendBeacon) {
+                const blob = new Blob([bodyStr], { type: 'text/plain;charset=UTF-8' });
+                const sent = navigator.sendBeacon(META_CAPI_ENDPOINT, blob);
+                if (sent) return;
+            }
+
+            fetch(META_CAPI_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: bodyStr,
+                keepalive: true
+            }).catch(() => {});
+        } catch (e) {}
+    }
+
+    function sendInitialServerPageView() {
+        if (hasSentServerPageView) return;
+        hasSentServerPageView = true;
+        const pvId = window.__rashaPageViewEventId || generateMetaEventId('PageView');
+        sendServerCapiEvent('PageView', pvId, {}, false);
+    }
+
+    function trackMetaEvent(eventName, params, isOutboundClick) {
+        const eventId = generateMetaEventId(eventName);
+        const cleanParams = (params && typeof params === 'object') ? params : {};
+        try {
+            if (typeof window.fbq === 'function') {
+                window.fbq('track', eventName, cleanParams, { eventID: eventId });
+            }
+        } catch (e) {}
+        sendServerCapiEvent(eventName, eventId, cleanParams, Boolean(isOutboundClick));
+    }
+
+    function sanitizeMetaContentCode(rawCode, fallbackCode) {
+        const cleaned = String(rawCode || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+        return cleaned || fallbackCode;
+    }
+
+    const __lastPurchaseClickMap = {};
+
+    function getEstimatedWhatsAppOrderValueIQD() {
+        try {
+            if (Array.isArray(latestTopThreeResults) && latestTopThreeResults.length > 0) {
+                const topPerfume = latestTopThreeResults[0]?.perfume;
+                const p30 = Number(latestTopThreeResults[0]?.price30 || topPerfume?.prices?.['30']);
+                if (Number.isFinite(p30) && p30 > 0) return p30;
+            }
+        } catch (e) {}
+        return 25000;
+    }
+
+    function trackWhatsAppPurchase(safeContentCode, valueIQD, categoryLabel, numItems) {
+        const cleanCode = sanitizeMetaContentCode(safeContentCode, 'Rasha_WA_Purchase');
+        const now = Date.now();
+        // حماية بسيطة من الضغط المزدوج السريع على نفس الزر خلال ثانيتين
+        if (__lastPurchaseClickMap[cleanCode] && (now - __lastPurchaseClickMap[cleanCode]) < 2000) {
+            return;
+        }
+        __lastPurchaseClickMap[cleanCode] = now;
+
+        const numericVal = Number(valueIQD);
+        const safeValue = (Number.isFinite(numericVal) && numericVal > 0)
+            ? numericVal
+            : getEstimatedWhatsAppOrderValueIQD();
+
+        trackMetaEvent('Purchase', {
+            content_name: cleanCode,
+            content_category: categoryLabel || 'WhatsApp Order',
+            content_type: 'product',
+            num_items: (Number.isFinite(Number(numItems)) && Number(numItems) >= 1) ? Math.floor(Number(numItems)) : 1,
+            value: safeValue,
+            currency: 'IQD'
+        }, true);
+    }
+
+    function trackDirectBuyLead(safeContentCode, priceIQD, sizeCat) {
+        trackWhatsAppPurchase(
+            sanitizeMetaContentCode(safeContentCode, 'Rasha_Perfume_WA_Purchase'),
+            priceIQD,
+            sizeCat || 'Perfume 30ml',
+            1
+        );
+    }
+
+    function trackBundleBuyLead(safeBundleCode, totalIQD, sizeLabel) {
+        trackWhatsAppPurchase(
+            sanitizeMetaContentCode(safeBundleCode, 'Rasha_Bundle_WA_Purchase'),
+            totalIQD,
+            sizeLabel || '3 Perfumes Bundle',
+            3
+        );
+    }
+
+    function trackWhatsAppContact(sourceLabel) {
+        const labelMap = {
+            'استشارة خبير رشة': { code: 'Rasha_WA_Advisor_Purchase', cat: 'WhatsApp Expert Consultation' },
+            'دزلنا عالواتساب المباشر': { code: 'Rasha_WA_DirectChat_Purchase', cat: 'WhatsApp Direct Chat' }
+        };
+        const mapped = labelMap[sourceLabel] || {
+            code: 'Rasha_WA_Chat_Purchase',
+            cat: 'WhatsApp Direct Inquiry'
+        };
+        trackWhatsAppPurchase(
+            mapped.code,
+            getEstimatedWhatsAppOrderValueIQD(),
+            mapped.cat,
+            1
+        );
+    }
+
+    // اتصال قراءة فقط بنفس قاعدة بيانات متجر رَشّة 14 (rasha14-cc7ac) لسحب العطور والأسعار والترشيحات
+    const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBE227UJLYaNAayo4v9JyxwxA9YRBq20lY",
+        authDomain: "rasha14-cc7ac.firebaseapp.com",
+        projectId: "rasha14-cc7ac",
+        storageBucket: "rasha14-cc7ac.firebasestorage.app",
+        messagingSenderId: "716397985198",
+        appId: "1:716397985198:web:25aac9807e507928e2dc3f"
+    };
+
+    const FALLBACK_PERFUMES = [
+        { id: "rasha-01", name: "رَشّة 01 — انتعاش حمضي", house: "", family: "حمضي", families: ["حمضي"], prices: { "10": 5000, "30": 25000, "50": 38000, "100": 65000 }, imageUrl: "" },
+        { id: "rasha-02", name: "رَشّة 02 — نسمة خضراء", house: "", family: "أخضر", families: ["أخضر"], prices: { "10": 5000, "30": 28000, "50": 42000, "100": 72000 }, imageUrl: "" },
+        { id: "rasha-03", name: "رَشّة 03 — ورد ناعم", house: "", family: "زهري", families: ["زهري"], prices: { "10": 5000, "30": 27000, "50": 40000, "100": 70000 }, imageUrl: "" },
+        { id: "rasha-04", name: "رَشّة 04 — بهجة فاكهية", house: "", family: "فاكهي", families: ["فاكهي"], prices: { "10": 5000, "30": 26000, "50": 39000, "100": 68000 }, imageUrl: "" },
+        { id: "rasha-05", name: "رَشّة 05 — نسيم مائي", house: "", family: "مائي", families: ["مائي"], prices: { "10": 5000, "30": 30000, "50": 46000, "100": 78000 }, imageUrl: "" },
+        { id: "rasha-06", name: "رَشّة 06 — أخشاب رصينة", house: "", family: "خشبي", families: ["خشبي"], prices: { "10": 5000, "30": 27000, "50": 41000, "100": 70000 }, imageUrl: "" },
+        { id: "rasha-07", name: "رَشّة 07 — دفء فانيليا", house: "", family: "غورماند حلو", families: ["غورماند حلو"], prices: { "10": 5000, "30": 25000, "50": 38000, "100": 65000 }, imageUrl: "" },
+        { id: "rasha-08", name: "رَشّة 08 — عنبر ذهبي", house: "", family: "عنبري", families: ["عنبري"], prices: { "10": 5000, "30": 28000, "50": 43000, "100": 74000 }, imageUrl: "" },
+        { id: "rasha-09", name: "رَشّة 09 — كلاسيك فاخر", house: "", family: "شيبر", families: ["شيبر"], prices: { "10": 5000, "30": 26000, "50": 40000, "100": 69000 }, imageUrl: "" },
+        { id: "rasha-10", name: "رَشّة 10 — أروماتيك راقي", house: "", family: "أروماتيك", families: ["أروماتيك"], prices: { "10": 5000, "30": 27000, "50": 42000, "100": 72000 }, imageUrl: "" },
+        { id: "rasha-11", name: "رَشّة 11 — ورد وعنبر", house: "", family: "زهري عنبري", families: ["زهري عنبري"], prices: { "10": 5000, "30": 28000, "50": 43000, "100": 74000 }, imageUrl: "" },
+        { id: "rasha-12", name: "رَشّة 12 — مسك صافي", house: "", family: "مسكي", families: ["مسكي"], prices: { "10": 5000, "30": 27000, "50": 41000, "100": 71000 }, imageUrl: "" },
+        { id: "rasha-13", name: "رَشّة 13 — عود ملكي", house: "", family: "عودي", families: ["عودي"], prices: { "10": 5000, "30": 32000, "50": 49000, "100": 84000 }, imageUrl: "" },
+        { id: "rasha-14", name: "رَشّة 14 — جلد فاخر", house: "", family: "جلدي", families: ["جلدي"], prices: { "10": 5000, "30": 25000, "50": 38000, "100": 66000 }, imageUrl: "" }
+    ];
+
+    let storePerfumes = [...FALLBACK_PERFUMES];
+    let storeConfig = {
+        whatsapp: '9647760955828',
+        deliveryFee: 5000,
+        freeDeliveryEnabled: false,
+        quizPicks: {},
+        quizBundleSettings: {
+            discountPercent: 10,
+            testerBundlePrice: 12000,
+            freeDeliveryFor30ml: false
+        }
+    };
+
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function formatIQD(num) {
+        const val = Math.max(0, Math.round(Number(num) || 0));
+        return `${val.toLocaleString('en-US')} د.ع`;
+    }
+
+    function detectSizeKeyFromLabel(label) {
+        const s = String(label || '').trim();
+        if (/(?:^|[^\d])100(?:$|[^\d])/.test(s)) return '100';
+        if (/(?:^|[^\d])50(?:$|[^\d])/.test(s)) return '50';
+        if (/(?:^|[^\d])30(?:$|[^\d])/.test(s)) return '30';
+        if (/(?:^|[^\d])10(?:$|[^\d])|تستر/i.test(s)) return '10';
+        return s || '30';
+    }
+
+    function getSizeDisplayMeta(sizeKey, rawLabel) {
+        const map = {
+            '10':  { chipLabel: '10 مل تستر', btnLabel: 'تستر ١٠ مل', waLabel: '10 مل تستر', pixelCat: 'Tester 10ml',  order: 1 },
+            '30':  { chipLabel: '30 مل',      btnLabel: '٣٠ مل',      waLabel: '30 مل',      pixelCat: 'Perfume 30ml', order: 2 },
+            '50':  { chipLabel: '50 مل',      btnLabel: '٥٠ مل',      waLabel: '50 مل',      pixelCat: 'Perfume 50ml', order: 3 },
+            '100': { chipLabel: '100 مل',     btnLabel: '١٠٠ مل',     waLabel: '100 مل',     pixelCat: 'Perfume 100ml', order: 4 }
+        };
+        if (map[sizeKey]) {
+            return {
+                ...map[sizeKey],
+                chipLabel: rawLabel && rawLabel.trim() ? rawLabel.trim() : map[sizeKey].chipLabel
+            };
+        }
+        const lbl = (rawLabel && rawLabel.trim()) ? rawLabel.trim() : String(sizeKey || '30 مل');
+        return { chipLabel: lbl, btnLabel: lbl, waLabel: lbl, pixelCat: `Perfume ${lbl}`, order: 5 };
+    }
+
+    function extractVariantPrices(v, p, sizeKey) {
+        const rawPrice = Number(v?.price) || 0;
+        const rawSale = Number(v?.salePrice ?? v?.discountPrice ?? v?.finalPrice) || 0;
+        let price = rawPrice;
+        let oldPrice = 0;
+
+        if (rawSale > 0 && rawPrice > 0 && rawSale < rawPrice) {
+            price = rawSale;
+            oldPrice = rawPrice;
+        } else {
+            const candidateOlds = [
+                v?.oldPrice,
+                v?.originalPrice,
+                v?.compareAtPrice,
+                v?.beforePrice,
+                v?.priceBefore,
+                v?.regularPrice,
+                v?.wasPrice,
+                v?.listPrice,
+                p?.oldPrices?.[sizeKey],
+                p?.oldPrices?.[Number(sizeKey)],
+                p?.originalPrices?.[sizeKey],
+                p?.compareAtPrices?.[sizeKey],
+                p?.pricesBefore?.[sizeKey]
+            ];
+            for (const c of candidateOlds) {
+                const n = Number(c);
+                if (Number.isFinite(n) && n > price) {
+                    oldPrice = n;
+                    break;
+                }
+            }
+        }
+        return { price: Math.max(0, Math.round(price)), oldPrice: Math.max(0, Math.round(oldPrice)) };
+    }
+
+    function getPerfumeSizeOptions(p) {
+        if (!p) {
+            return [
+                { sizeKey: '10',  ...getSizeDisplayMeta('10'),  price: 5000,  oldPrice: 0 },
+                { sizeKey: '30',  ...getSizeDisplayMeta('30'),  price: 25000, oldPrice: 0 },
+                { sizeKey: '50',  ...getSizeDisplayMeta('50'),  price: 38000, oldPrice: 0 },
+                { sizeKey: '100', ...getSizeDisplayMeta('100'), price: 65000, oldPrice: 0 }
+            ];
+        }
+
+        if (p.pricingMode === 'single') {
+            const singlePrice = Math.max(0, Number(p.singlePrice) || 0);
+            const singleOldCandidates = [p.singleOldPrice, p.oldPrice, p.originalPrice, p.compareAtPrice, p.beforePrice];
+            let singleOld = 0;
+            for (const c of singleOldCandidates) {
+                const n = Number(c);
+                if (Number.isFinite(n) && n > singlePrice) { singleOld = Math.round(n); break; }
+            }
+            const lbl = String(p.singleLabel || p.sizeLabel || 'الحجم الكامل').trim();
+            return [{
+                sizeKey: 'single',
+                chipLabel: lbl,
+                btnLabel: lbl,
+                waLabel: lbl,
+                pixelCat: 'Perfume Single',
+                order: 1,
+                price: singlePrice,
+                oldPrice: singleOld
+            }];
+        }
+
+        const options = [];
+        const seenKeys = new Set();
+        const vars = Array.isArray(p.variants) ? p.variants : [];
+
+        if (vars.length > 0) {
+            vars.forEach(v => {
+                if (!v || v.inStock === false) return;
+                const sizeKey = detectSizeKeyFromLabel(v.label || v.size || '');
+                const { price, oldPrice } = extractVariantPrices(v, p, sizeKey);
+                if (price <= 0 || seenKeys.has(sizeKey)) return;
+                seenKeys.add(sizeKey);
+                const meta = getSizeDisplayMeta(sizeKey, v.label);
+                options.push({ sizeKey, ...meta, price, oldPrice });
+            });
+        }
+
+        if (options.length === 0 && p.prices && typeof p.prices === 'object') {
+            ['10', '30', '50', '100'].forEach(sk => {
+                const pr = Number(p.prices[sk] ?? p.prices[Number(sk)]) || 0;
+                if (pr > 0) {
+                    const { price, oldPrice } = extractVariantPrices({ price: pr }, p, sk);
+                    seenKeys.add(sk);
+                    options.push({ sizeKey: sk, ...getSizeDisplayMeta(sk), price, oldPrice });
+                }
+            });
+        }
+
+        // إذا لم يوجد حجم التستر 10 مل في كائن prices (ولكن العطر ليس بنمط single) أضفه فقط إذا كان متوفراً في testerPrice
+        if (!seenKeys.has('10') && Number(p.testerPrice) > 0) {
+            seenKeys.add('10');
+            options.push({ sizeKey: '10', ...getSizeDisplayMeta('10'), price: Math.round(Number(p.testerPrice)), oldPrice: 0 });
+        }
+
+        if (options.length === 0) {
+            options.push({ sizeKey: '30', ...getSizeDisplayMeta('30'), price: 25000, oldPrice: 0 });
+        }
+
+        options.sort((a, b) => a.order - b.order);
+        return options;
+    }
+
+    function getPerfumePriceForSize(p, sizeKey) {
+        const opts = getPerfumeSizeOptions(p);
+        const exact = opts.find(o => o.sizeKey === String(sizeKey));
+        if (exact) return exact.price;
+        if (String(sizeKey) === '10') return Number(p?.testerPrice) || 5000;
+        const v30 = opts.find(o => o.sizeKey === '30') || opts[0];
+        const base30 = v30 ? v30.price : 25000;
+        if (String(sizeKey) === '50') return Math.round((base30 * 1.55) / 1000) * 1000;
+        if (String(sizeKey) === '100') return Math.round((base30 * 2.55) / 1000) * 1000;
+        return base30;
+    }
+
+    function getPerfume30mlPrice(p) {
+        return getPerfumePriceForSize(p, '30');
+    }
+
+    function hydrateQuizStoreCache() {
+        try {
+            const rawP = localStorage.getItem('rasha_chk_perfumes_v1');
+            if (rawP) {
+                const parsedP = JSON.parse(rawP);
+                if (Array.isArray(parsedP) && parsedP.length > 0) storePerfumes = parsedP;
+            }
+            const rawC = localStorage.getItem('rasha_chk_config_v1');
+            if (rawC) {
+                const parsedC = JSON.parse(rawC);
+                if (parsedC && typeof parsedC === 'object') {
+                    storeConfig = { ...storeConfig, ...parsedC };
+                    if (storeConfig.whatsapp) WHATSAPP_NUMBER = storeConfig.whatsapp;
+                }
+            }
+        } catch {}
+    }
+
+    async function loadStoreDataFromFirebase() {
+        try {
+            const [appMod, fsMod] = await Promise.all([
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+            ]);
+            const app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(FIREBASE_CONFIG);
+            let db;
+            try {
+                db = fsMod.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+            } catch {
+                db = fsMod.getFirestore(app);
+            }
+            const [perfSnap, cfgSnap] = await Promise.all([
+                fsMod.getDocs(fsMod.collection(db, 'perfumes')),
+                fsMod.getDoc(fsMod.doc(db, 'store_settings', 'config'))
+            ]);
+
+            const loadedPerfumes = [];
+            perfSnap.forEach(docSnap => {
+                loadedPerfumes.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            if (loadedPerfumes.length > 0) {
+                storePerfumes = loadedPerfumes;
+                try { localStorage.setItem('rasha_chk_perfumes_v1', JSON.stringify(storePerfumes)); } catch {}
+            }
+
+            if (cfgSnap.exists()) {
+                const d = cfgSnap.data();
+                storeConfig = {
+                    whatsapp: String(d.whatsapp || '9647760955828'),
+                    deliveryFee: Number.isFinite(Number(d.deliveryFee)) ? Math.max(0, Number(d.deliveryFee)) : 5000,
+                    freeDeliveryEnabled: Boolean(d.freeDeliveryEnabled),
+                    freeDeliveryThreshold: Number.isFinite(Number(d.freeDeliveryThreshold)) ? Math.max(0, Number(d.freeDeliveryThreshold)) : 0,
+                    quizPicks: d.quizPicks && typeof d.quizPicks === 'object' ? d.quizPicks : {},
+                    quizBundleSettings: {
+                        discountPercent: Number.isFinite(Number(d.quizBundleSettings?.discountPercent)) ? Number(d.quizBundleSettings.discountPercent) : 10,
+                        testerBundlePrice: Number.isFinite(Number(d.quizBundleSettings?.testerBundlePrice)) ? Number(d.quizBundleSettings.testerBundlePrice) : 12000,
+                        freeDeliveryFor30ml: Boolean(d.quizBundleSettings?.freeDeliveryFor30ml)
+                    }
+                };
+                WHATSAPP_NUMBER = storeConfig.whatsapp;
+                try { localStorage.setItem('rasha_chk_config_v1', JSON.stringify(storeConfig)); } catch {}
+            }
+
+            // تحديث شاشة النتيجة فوراً إذا كان المستخدم عليها بالفعل
+            if (document.getElementById('resultScreen')?.classList.contains('active')) {
+                renderResultScreen();
+            }
+        } catch (err) {
+            console.warn('Quiz Firestore background sync skipped (using cache/fallback):', err);
+        }
+    }
+
+    function resolveSignaturePerfumeForFamily(familyStoreKey, gender) {
+        const picks = storeConfig.quizPicks && typeof storeConfig.quizPicks === 'object' ? storeConfig.quizPicks : {};
+        const famPick = picks[familyStoreKey] || {};
+        const primaryGender = gender === 'women' ? 'women' : 'men';
+        const altGender = primaryGender === 'women' ? 'men' : 'women';
+
+        // 1) اختيار المالك المحدد لهذا الجنس والعائلة
+        if (famPick[primaryGender]) {
+            const exact = storePerfumes.find(p => p.id === famPick[primaryGender]);
+            if (exact) return exact;
+        }
+        // 2) بديل: اختيار المالك للجنس الآخر في نفس العائلة
+        if (famPick[altGender]) {
+            const alt = storePerfumes.find(p => p.id === famPick[altGender]);
+            if (alt) return alt;
+        }
+        // 3) بديل تلقائي: أول عطر متوفر (غير بوكس) في نفس العائلة من المتجر
+        const inFam = storePerfumes.find(p => !p.isBundle && p.inStock !== false && (
+            (Array.isArray(p.families) && p.families.includes(familyStoreKey)) || p.family === familyStoreKey
+        ));
+        if (inFam) return inFam;
+
+        return storePerfumes.find(p => !p.isBundle) || FALLBACK_PERFUMES[0];
+    }
+
+    const DRIVE_ASSETS = {
+        mainLogoId: '1ytGhpOocOZ9r08NJElG1sxzXXrTcnAtg'
+    };
+
+    function getDriveUrl(fileId, width = 2000) {
+        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w${width}`;
+    }
+
+    function handleDriveImageFallback(imgEl) {
+        if (!imgEl) return;
+        const fileId = imgEl.getAttribute('data-drive-id');
+        if (!fileId) return;
+        const step = parseInt(imgEl.getAttribute('data-fallback-step') || '0', 10);
+        if (step === 0) {
+            imgEl.setAttribute('data-fallback-step', '1');
+            imgEl.src = `https://lh3.googleusercontent.com/d/${fileId}=w2000`;
+        } else if (step === 1) {
+            imgEl.setAttribute('data-fallback-step', '2');
+            imgEl.src = `https://drive.google.com/uc?export=view&id=${fileId}`;
+        }
+    }
+
+    function getStoreFamilyUrl(storeKey) {
+        return `${STORE_BASE_URL}?family=${encodeURIComponent(storeKey)}`;
+    }
+
+    // اختصار سري للمالك: 5 ضغطات سريعة على الشعار العلوي
+    let secretLogoTapCount = 0;
+    let secretLogoTapTimer = null;
+    function handleSecretLogoTap() {
+        secretLogoTapCount++;
+        if (secretLogoTapTimer) clearTimeout(secretLogoTapTimer);
+        if (secretLogoTapCount >= 5) {
+            secretLogoTapCount = 0;
+            openPreviewModal();
+            return;
+        }
+        secretLogoTapTimer = setTimeout(() => { secretLogoTapCount = 0; }, 1600);
+    }
+
+    /* ============================================================================
+       2. قاعدة بيانات العوائل العطرية الـ 14 (مفاتيح storeKey متطابقة تماماً مع المتجر)
+       ============================================================================ */
+    const PERFUME_FAMILIES = {
+        citrus: {
+            id: 'citrus',
+            storeKey: 'حمضي',
+            driveId: '1w5J3x4M43n2Orr9LvUn6q9p1pVAh0C_1',
+            fallbackColor: '#D9531E',
+            accentColor: '#E89D1E',
+            nameAr: 'العطور الحمضية المنعشة',
+            nameEn: 'Citrus',
+            description: 'شخصيتك مليانة طاقة وحيوية وتحب الانتعاش والنظافة الفورية! العطور الحمضية تنطيك إحساس بالإشراق والنشاط من أول رشة، ومثالية للي يحبون الحضور الخفيف والمفرح.',
+            notes: 'الليمون، البرتقال، اللالنكي، والحمضيات الباردة المنعشة'
+        },
+        green: {
+            id: 'green',
+            storeKey: 'أخضر',
+            driveId: '1iexvBnMZjpn8Q_if-jCI0V-77SAH-Ura',
+            fallbackColor: '#1E5E24',
+            accentColor: '#3D8B40',
+            nameAr: 'العطور الخضراء الطبيعية',
+            nameEn: 'Green',
+            description: 'تميل للطبيعة والهدوء والبساطة الراقية. العطور الخضراء تشبه ريحة الحديقة الصبح بعد المطر، وتنطيك شعور بالنقاء والراحة طول اليوم.',
+            notes: 'النعناع الطازج، الريحان، أوراق التين، والشاي الأخضر البارد'
+        },
+        floral: {
+            id: 'floral',
+            storeKey: 'زهري',
+            driveId: '1EMsjlyGOMEr-yb0zd0ZReXeCZsIEtYvt',
+            fallbackColor: '#C94A6A',
+            accentColor: '#C94A6A',
+            nameAr: 'العطور الزهرية الناعمة',
+            nameEn: 'Floral',
+            description: 'شخصيتك لطيفة، أنيقة، وتهتم بالتفاصيل الراقية. العطور الزهرية تعبّر عن الرقي والنعومة وتترك أثر جذاب وهادئ بكل مكان تدخل بيه.',
+            notes: 'الورد الجوري، الياسمين، الزهور البيضاء الناعمة، وزهر البرتقال'
+        },
+        fruity: {
+            id: 'fruity',
+            storeKey: 'فاكهي',
+            driveId: '1W-WgcRhGYI-jeIxKYfLon9GIOzSoxv6R',
+            fallbackColor: '#B81D33',
+            accentColor: '#C83E37',
+            nameAr: 'العطور الفاكهية المبهجة',
+            nameEn: 'Fruity',
+            description: 'روحك مرحة واجتماعية وتحب الحياة والأجواء الحلوة! العطور الفاكهية تنطيك طابع شبابي، عصري، ومليان بهجة يخلي الكل يسألك عن عطرك.',
+            notes: 'الخوخ، التوت، الرمان، والأناناس الطازج الحلو'
+        },
+        aquatic: {
+            id: 'aquatic',
+            storeKey: 'مائي',
+            driveId: '1VjadfQ4v4lH3MeukaBACUe0BfPDydYSW',
+            fallbackColor: '#007C91',
+            accentColor: '#1D8FA8',
+            nameAr: 'العطور المائية البحرية',
+            nameEn: 'Aquatic',
+            description: 'تعشق الحرية والانطلاق والهواء الطلق! العطور المائية تنطيك إحساس نسمة البحر الباردة والنظافة الصافية، وممتازة للأجواء الحارة والنهار.',
+            notes: 'نسيم البحر البارد، رذاذ الماء الصافي، والنظافة المنعشة'
+        },
+        woody: {
+            id: 'woody',
+            storeKey: 'خشبي',
+            driveId: '19JMNPLs0nU6lCOwsVLvkJWlBW2Qew4H8',
+            fallbackColor: '#6E4223',
+            accentColor: '#7B4B2A',
+            nameAr: 'العطور الخشبية الرصينة',
+            nameEn: 'Woody',
+            description: 'شخصيتك رصينة، واثقة، وتعتمد عليها الناس. العطور الخشبية تجمع بين الدفء والفخامة الهادئة، وتنطيك حضور قوي ومتزن يثبت لساعات طويلة.',
+            notes: 'خشب الصندل، خشب الأرز، والأخشاب الدافية الراقية'
+        },
+        gourmand: {
+            id: 'gourmand',
+            storeKey: 'غورماند حلو',
+            driveId: '1jzWs7te6QXj3a-utXfjYDSivMCkCiHPm',
+            fallbackColor: '#4A2512',
+            accentColor: '#B56727',
+            nameAr: 'العطور الحلوة الدافية',
+            nameEn: 'Gourmand',
+            description: 'تحب الدفء والدلال والأجواء المريحة اللي تفتح النفس! العطور الحلوة الدافية جذابة جداً، وتترك وراك أثر دافئ ومغري ما ينسي أبداً.',
+            notes: 'الفانيليا، الكراميل، الشوكولاتة الفاخرة، والقهوة المحمّصة'
+        },
+        amber: {
+            id: 'amber',
+            storeKey: 'عنبري',
+            driveId: '1wkSQF1DTxJX4i6O4fiu08FJY9Etvf5i0',
+            fallbackColor: '#B56200',
+            accentColor: '#C47D1A',
+            nameAr: 'العطور العنبرية الدافية',
+            nameEn: 'Amber',
+            description: 'تحب الفخامة، الدفء، والجاذبية الساحرة بالمناسبات والسهرات. العطور العنبرية غنية وعميقة وتنطيك هالة ملكية دافئة تلف المكان.',
+            notes: 'العنبر الذهبي الدافي، البخور الناعم، اللبان، والفانيليا الشرقية'
+        },
+        chypre: {
+            id: 'chypre',
+            storeKey: 'شيبر',
+            driveId: '1vaeGINW_Hvr-hEZWTiymn7K8aL3AZgnm',
+            fallbackColor: '#3B5E1E',
+            accentColor: '#6B7D32',
+            nameAr: 'العطور الكلاسيكية الفخمة',
+            nameEn: 'Chypre',
+            description: 'ذوقك رفيع، كلاسيكي، وتحب التميز بدون مبالغة. هذي العطور تجمع بين الانتعاش بالبداية والفخامة العميقة والثبات اللي يليق بالشخصية الواثقة.',
+            notes: 'الحمضيات الفخمة، الأخشاب الكلاسيكية، والعمق الدافي الأنيق'
+        },
+        aromatic: {
+            id: 'aromatic',
+            storeKey: 'أروماتيك',
+            driveId: '1__G1crJZEG3gRszXKIEYPSGlztOcHAX_',
+            fallbackColor: '#694E96',
+            accentColor: '#7A5EA8',
+            nameAr: 'العطور العشبية المرتّبة',
+            nameEn: 'Aromatic',
+            description: 'تجمع بين الأناقة العصرية والانتعاش الذكي. بيها لمسة أعشاب نظيفة مثل الخزامى وإكليل الجبل، وتنطي انطباع مرتّب ونظيف جداً طول اليوم.',
+            notes: 'الخزامى، إكليل الجبل، الأعشاب النظيفة، واللمسة الفريش المرتّبة'
+        },
+        amber_floral: {
+            id: 'amber_floral',
+            storeKey: 'زهري عنبري',
+            driveId: '1La9S_ykgl6XXSbIVqdLRd6EIpzqcpL36',
+            fallbackColor: '#7B3657',
+            accentColor: '#9E4B72',
+            nameAr: 'عطور الورد والعنبر',
+            nameEn: 'Amber Floral',
+            description: 'تجمع بين نعومة الورد والياسمين ودفء العنبر الشرقي! شخصيتك ساحرة وتحب العطور اللي تجمع بين الرقة والقوة بنفس الوقت.',
+            notes: 'الياسمين، الورد الفاخر، زهر البرتقال، والعنبر الذهبي الدافي'
+        },
+        musk: {
+            id: 'musk',
+            storeKey: 'مسكي',
+            driveId: '1INqk5CTq5bHuvF9Njd9I6R90ulzGi6jm',
+            fallbackColor: '#7C7369',
+            accentColor: '#8E8479',
+            nameAr: 'عطور المسك والنظافة',
+            nameEn: 'Musk',
+            description: 'تحب النعومة، النظافة الهادئة، والعطور اللي تصير كأنها جزء منك! عطور المسك مريحة جداً، ناعمة، وتنطي إحساس بالنقاء والرقّي.',
+            notes: 'المسك الأبيض الصافي، الأزهار البيضاء، الباودر الناعم، وريحة القطن النظيف'
+        },
+        oud: {
+            id: 'oud',
+            storeKey: 'عودي',
+            driveId: '1RpUHlmKklS51F6zRpj3mtlYQBKWpBm2V',
+            fallbackColor: '#2E1B10',
+            accentColor: '#4E3121',
+            nameAr: 'عطور العود والبخور',
+            nameEn: 'Oud',
+            description: 'تحب الأصالة، الهيبة، والفخامة اللي تفرض حضورها من أول لحظة! عطور العود تعكس الكرم والشخصية القوية وتبقى ثابتة وفواحة لأطول وقت.',
+            notes: 'دهن العود الأصيل، البخور الملكي، الزعفران، والأخشاب الفاخرة'
+        },
+        leather: {
+            id: 'leather',
+            storeKey: 'جلدي',
+            driveId: '1RCGF_UtiIjyN-GtkqHcDJKxbODxE9qLU',
+            fallbackColor: '#4C2119',
+            accentColor: '#6E3524',
+            nameAr: 'العطور الجلدية الجريئة',
+            nameEn: 'Leather',
+            description: 'شخصيتك جريئة، مستقلة، وتحب التفرّد والستايل الفخم! العطور الجلدية تنطي إحساس بالفخامة العالية والغموض الجذاب، ومثالية للأوقات المميزة.',
+            notes: 'الجلد الفاخر، الهيل، الزعفران، ولمسة الدخان الخفيفة الجريئة'
+        }
+    };
+
+    /* ============================================================================
+       3. نظام الـ 5 أسئلة الاحترافي بلهجة عراقية صافية (دقة تطابق عالية لـ 14 عائلة)
+       ============================================================================ */
+    const QUIZ_QUESTIONS = [
+        {
+            subtitle: '١ / ٥ — وقت ومكان الاستخدام',
+            question: 'وين وبيا وقت أكثر شي راح تستخدم العطر؟',
+            hint: '✓ تكدر تختار جواب واحد أو أكثر حسب أجواءك',
+            answers: [
+                {
+                    icon: '☀️',
+                    title: 'للصبح، الدوام، والجامعة',
+                    sub: 'أجواء نهارية وحر، أريد شي يبرد القلب وما يخنك',
+                    scores: { citrus: 3, aquatic: 3, green: 3, aromatic: 2.5, musk: 2 }
+                },
+                {
+                    icon: '☕',
+                    title: 'للعصر، الكافيهات، وطلعات الأصدقاء',
+                    sub: 'جو حلو ولطيف، أريد ريحة تنحب وتلفت الانتباه',
+                    scores: { fruity: 3, floral: 3, musk: 2.5, aromatic: 2, citrus: 1.5, amber_floral: 2 }
+                },
+                {
+                    icon: '👔',
+                    title: 'للشغل، الاجتماعات، واللبس الرسمي',
+                    sub: 'أريد حضور مرتّب وواثق يبيّن ذوقي راقي',
+                    scores: { woody: 3, chypre: 3, aromatic: 3.5, leather: 2, green: 1 }
+                },
+                {
+                    icon: '🌙',
+                    title: 'للمساء، العزايم، والأعراس والسهرات',
+                    sub: 'مناسبات مهمة، أريد عطر فخم ويبقى بالمكان',
+                    scores: { oud: 3, amber: 3, amber_floral: 3, leather: 3, gourmand: 2 }
+                },
+                {
+                    icon: '❄️',
+                    title: 'للشتاء والجو البارد والگعدات الدافية',
+                    sub: 'أحب الريحة الدافية اللي تفتح النفس وتثبت بالملابس',
+                    scores: { gourmand: 3, amber: 3, oud: 3, woody: 2, leather: 2, amber_floral: 2 }
+                }
+            ]
+        },
+        {
+            subtitle: '٢ / ٥ — الانطباع الأول للريحة',
+            question: 'أول ما ترش العطر.. يا نوع ريحة تفتح نفسك فوراً؟',
+            hint: '✓ اختر الريحة اللي تجذبك من أول رشة (تكدر تختار أكثر من وحدة)',
+            answers: [
+                {
+                    icon: '🍋',
+                    title: 'ليمون وبرتقال وانتعاش بارد',
+                    sub: 'ريحة حمضيات طازجة تنطي نشاط وحيوية',
+                    scores: { citrus: 7.5, chypre: 1.5 }
+                },
+                {
+                    icon: '🌊',
+                    title: 'هوى البحر والنظافة الباردة',
+                    sub: 'مثل نسمة بحر صافية وريحة نظافة منعشة',
+                    scores: { aquatic: 7.5, musk: 1.5 }
+                },
+                {
+                    icon: '🌿',
+                    title: 'نعناع وأوراق خضراء وريحة طبيعة',
+                    sub: 'مثل حديقة الصبح بعد المطر وشاي أخضر بارد',
+                    scores: { green: 7.5, aromatic: 1.5 }
+                },
+                {
+                    icon: '🪻',
+                    title: 'أعشاب نظافة وريحة حلاقة راقية',
+                    sub: 'خزامى وأعشاب مرتّبة تعطي إحساس نظيف وعملي',
+                    scores: { aromatic: 8, woody: 1, chypre: 1 }
+                },
+                {
+                    icon: '🌸',
+                    title: 'ورد طبيعي وياسمين ناعم',
+                    sub: 'ريحة أزهار راقية وناعمة بدون مبالغة',
+                    scores: { floral: 7.5, amber_floral: 4.5, musk: 1 }
+                },
+                {
+                    icon: '🍑',
+                    title: 'فواكه حلوة وطازجة',
+                    sub: 'خوخ، توت، أناناس، وفواكه منعشة ومبهجة',
+                    scores: { fruity: 7.5, chypre: 1.5, floral: 1 }
+                },
+                {
+                    icon: '🍫',
+                    title: 'فانيليا، قهوة، كراميل وحلاوة دافية',
+                    sub: 'ريحة حلويات فخمة وقهوة محمّصة تذوّب القلب',
+                    scores: { gourmand: 7.5, amber: 2 }
+                },
+                {
+                    icon: '🪵',
+                    title: 'روائح فخمة وعميقة (أخشاب، عنبر، عود، أو جلد)',
+                    sub: 'ما أميل للفواكه أو الحمضيات، أحب الفخامة والثبات',
+                    scores: { woody: 3.5, amber: 3.5, oud: 3.5, leather: 3.5, chypre: 3, amber_floral: 2.5 }
+                }
+            ]
+        },
+        {
+            subtitle: '٣ / ٥ — الأثر الثابت بالملابس',
+            question: 'من يبرد العطر ويبقى بالملابس لساعات.. شنو الأثر اللي تحب يظل وراك؟',
+            hint: '✓ هذا السؤال يحدد ثبات العطر وريحته الحقيقية بعد ما يهدا',
+            answers: [
+                {
+                    icon: '☁️',
+                    title: 'نظافة مسك أبيض وقطن ناعم',
+                    sub: 'ريحة ملابس نظيفة وباودر هادي مريح جداً',
+                    scores: { musk: 7.5, floral: 1.5, aquatic: 1.5 }
+                },
+                {
+                    icon: '❄️',
+                    title: 'خفيف وبارد للنهاية بدون أي ثقل',
+                    sub: 'يبقى منعش وصافي طول الوقت وما يخنك أبد',
+                    scores: { citrus: 4.5, aquatic: 4.5, green: 4.5, fruity: 3, aromatic: 3.5 }
+                },
+                {
+                    icon: '🌲',
+                    title: 'أخشاب دافية وهادية وراقية',
+                    sub: 'مثل خشب الصندل والخشب الطبيعي، رصين وثابت',
+                    scores: { woody: 7.5, aromatic: 2.5, green: 1 }
+                },
+                {
+                    icon: '🏛️',
+                    title: 'فخامة كلاسيكية راقية (ستايل العطور الكلاسيكية الفاخرة)',
+                    sub: 'توازن فخم بين الانتعاش والعمق يفرّقك عن الكل',
+                    scores: { chypre: 7.5, woody: 1.5, fruity: 1.5, aromatic: 1 }
+                },
+                {
+                    icon: '✨',
+                    title: 'عنبر ذهبي دافي (أو عنبر ويا ورد وحلاوة)',
+                    sub: 'دفء شرقي ساحر وفخامة ناعمة تجذب الكل',
+                    scores: { amber: 7.5, amber_floral: 6.5, gourmand: 2.5 }
+                },
+                {
+                    icon: '🪔',
+                    title: 'دهن عود أصيل وبخور مجالس',
+                    sub: 'هيبة شرقية قوية ويا زعفران وبخور يثبت لأيام',
+                    scores: { oud: 7.5, amber: 2 }
+                },
+                {
+                    icon: '🧥',
+                    title: 'جلد فاخر ولمسة دخان خفيفة وجريئة',
+                    sub: 'مثل ريحة الجلد الفخم، شخصية مستقلة ومميزة',
+                    scores: { leather: 7.5, woody: 1.5, oud: 1 }
+                }
+            ]
+        },
+        {
+            subtitle: '٤ / ٥ — درجة الحلاوة وقوة الفوحان',
+            question: 'درجة الحلاوة وقوة الفوحان.. شلون تحب عطرك يكون؟',
+            hint: '✓ اختر مستوى القوة والحلاوة اللي ترتاح إله أكثر',
+            answers: [
+                {
+                    icon: '💨',
+                    title: 'بارد ومنعش، مو حلو أبد، وخفيف',
+                    sub: 'مريح للدوام والحر، يخلّي جوك صافي',
+                    scores: { citrus: 3.5, aquatic: 3.5, green: 3.5, aromatic: 3, musk: 1.5, gourmand: -2.5, oud: -2.5, leather: -2 }
+                },
+                {
+                    icon: '🕊️',
+                    title: 'ناعم وهادي وقريب عليك',
+                    sub: 'ريحة نظيفة ولطيفة يحس بيها اللي يمّك بس',
+                    scores: { musk: 4, floral: 3.5, green: 2, fruity: 2, oud: -2.5, leather: -2.5 }
+                },
+                {
+                    icon: '⚖️',
+                    title: 'متوازن ومرتّب — فخم ومو حلو زايد',
+                    sub: 'فوحان أنيق وواضح يليق بالشغل والطلعات',
+                    scores: { woody: 3.5, chypre: 3.5, aromatic: 4, leather: 2, floral: 1.5, gourmand: -2 }
+                },
+                {
+                    icon: '🍯',
+                    title: 'حلو، دافي، وجذاب يجيبلك مديح',
+                    sub: 'نغمة حلوة ولذيذة تلفت الانتباه من أول لحظة',
+                    scores: { gourmand: 4.5, amber_floral: 4, amber: 3.5, fruity: 3.5, green: -1.5, aquatic: -1.5 }
+                },
+                {
+                    icon: '👑',
+                    title: 'قوي وثكيل وفوّاح يملي المكان',
+                    sub: 'يفوت للمكان قبلك وثباته يدوم ليومين',
+                    scores: { oud: 4.5, leather: 4.5, amber: 4, amber_floral: 3, gourmand: 2.5, citrus: -2, aquatic: -2, green: -2 }
+                }
+            ]
+        },
+        {
+            subtitle: '٥ / ٥ — استبعاد الروائح اللي ما تحبها',
+            question: 'أخيراً.. شنو نوع الريحة اللي أبد ما تحبها وتزعجك؟',
+            hint: '✓ حتى نستبعدها من نتيجتك وتطلع الترشيحات صح ١٠٠٪',
+            answers: [
+                {
+                    icon: '🍬',
+                    title: 'ما أحب العطور الحلوة والسكريّة الزايدة',
+                    sub: 'أفضل عطور فخمة أو منعشة بدون حلاوة قوية',
+                    scores: { gourmand: -8, fruity: -3.5, amber_floral: -3, woody: 1.5, aromatic: 2, citrus: 1.5, chypre: 1.5, leather: 1.5 }
+                },
+                {
+                    icon: '🪔',
+                    title: 'ما أحب العود والبخور والجلد الثقيل',
+                    sub: 'أحسها قوية حيل أو تخنكني',
+                    scores: { oud: -9, leather: -8, amber: -2, citrus: 1.5, aquatic: 1.5, musk: 1.5, floral: 1.5, fruity: 1.5 }
+                },
+                {
+                    icon: '🍋',
+                    title: 'ما أحب العطور الخفيفة والليمون اللي يطير بسرعة',
+                    sub: 'أريد عطر واضح وثابت وبيه هيبة',
+                    scores: { citrus: -8, aquatic: -7, green: -6, amber: 1.5, oud: 1.5, woody: 1.5, leather: 1.5, gourmand: 1.5, amber_floral: 1.5 }
+                },
+                {
+                    icon: '🌸',
+                    title: 'ما أحب ريحة الورد والباودر الناعم',
+                    sub: 'أفضل شي خشبي، فريش، أو جريء',
+                    scores: { floral: -8, musk: -4, amber_floral: -4, woody: 1.5, aquatic: 1.5, citrus: 1.5, leather: 1.5, aromatic: 1.5 }
+                },
+                {
+                    icon: '✨',
+                    title: 'ما عندي شي يزعجني — المهم العطر حلو ومميز',
+                    sub: 'منفتح لكل الروائح الحلوة والمرتّبة',
+                    exclusive: true,
+                    scores: {}
+                }
+            ]
+        }
+    ];
+
+    const MOOD_MESSAGES = [
+        'الخطوة الأولى: نعرف وقت ومكان عطرك ✨',
+        'الخطوة الثانية: نحدد الريحة اللي تفتح نفسك 🌿',
+        'وصلنا النص! هسه نحدد الأثر الثابت بالملابس 💎',
+        'باقي سؤال واحد! نحدد الحلاوة والفوحان 🔥',
+        'السؤال الأخير! نستبعد اللي ما تحبه وتطلع نتيجتك 🎯'
+    ];
+
+    /* ============================================================================
+       4. حالة الاختبار وحساب النسب الدقيقة لأفضل 3 عوائل (دعم الاستبعاد الذكي)
+       ============================================================================ */
+    let currentQuestionIndex = 0;
+    let selectedGender = 'men'; // 'men' | 'women'
+    let selectedQuizBundleSize = '30'; // '10' | '30' | '50' | '100'
+    let selectedCardSizes = {}; // { 0: '30', 1: '30', 2: '30' }
+    let selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
+    let latestTopThreeResults = [];
+    let focusedRankIdx = 0;
+    let analysisTimer = null;
+
+    function preloadAllDriveImages() {
+        const allIds = [
+            ...Object.values(PERFUME_FAMILIES).map(f => f.driveId)
+        ];
+        let successCount = 0;
+        const total = allIds.length;
+        allIds.forEach(fileId => {
+            const img = new Image();
+            img.onload = () => {
+                successCount++;
+                updateDriveStatusText(successCount, total);
+            };
+            img.onerror = () => {
+                const backupImg = new Image();
+                backupImg.onload = () => {
+                    successCount++;
+                    updateDriveStatusText(successCount, total);
+                };
+                backupImg.src = `https://lh3.googleusercontent.com/d/${fileId}=w2000`;
+            };
+            img.src = getDriveUrl(fileId, 1400);
+        });
+    }
+
+    function updateDriveStatusText(loaded, total) {
+        const statusEl = document.getElementById('driveAccessStatusText');
+        if (!statusEl) return;
+        statusEl.innerHTML = loaded >= total
+            ? `✅ تم تحميل جميع صور العوائل (${total} من ${total}) بنجاح`
+            : `✅ متصل بـ Google Drive: تم تجهيز ${loaded} من ${total} صورة`;
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen-layer').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById(screenId);
+        if (target) {
+            target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+    }
+
+    function toArabicNumerals(num) {
+        const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        return String(num).split('').map(d => (d >= '0' && d <= '9' ? arabicDigits[parseInt(d, 10)] : d)).join('');
+    }
+
+    function startQuiz() {
+        if (analysisTimer) clearTimeout(analysisTimer);
+        currentQuestionIndex = 0;
+        hasTrackedQuizRegistration = false;
+        selectedCardSizes = {};
+        selectedQuizBundleSize = '30';
+        selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
+        showScreen('genderScreen');
+    }
+
+    function selectGenderAndStart(genderChoice) {
+        selectedGender = genderChoice === 'women' ? 'women' : 'men';
+        currentQuestionIndex = 0;
+        hasTrackedQuizRegistration = false;
+        selectedCardSizes = {};
+        selectedQuizBundleSize = '30';
+        selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
+        renderCurrentQuestion();
+        showScreen('quizScreen');
+    }
+
+    function selectQuizBundleSize(sizeStr) {
+        const valid = ['10', '30', '50', '100'];
+        selectedQuizBundleSize = valid.includes(String(sizeStr)) ? String(sizeStr) : '30';
+        renderResultScreen();
+    }
+
+    function selectPerfumeCardSize(cardIdx, sizeKey, evt) {
+        if (evt) evt.stopPropagation();
+        selectedCardSizes[cardIdx] = String(sizeKey);
+        renderResultScreen();
+    }
+
+    function resetQuizToHome() {
+        if (analysisTimer) clearTimeout(analysisTimer);
+        currentQuestionIndex = 0;
+        hasTrackedQuizRegistration = false;
+        selectedCardSizes = {};
+        selectedQuizBundleSize = '30';
+        selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
+        showScreen('welcomeScreen');
+    }
+
+    function goBackQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            showScreen('genderScreen');
+        }
+    }
+
+    function goNextQuestion() {
+        const currentPicked = selectedAnswersHistory[currentQuestionIndex] || [];
+        if (currentPicked.length === 0) return;
+
+        if (currentQuestionIndex < QUIZ_QUESTIONS.length - 1) {
+            currentQuestionIndex++;
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            triggerLuxuryAnalysisAndResult();
+        }
+    }
+
+    function updateQuizFooterState() {
+        const currentPicked = selectedAnswersHistory[currentQuestionIndex] || [];
+        const count = currentPicked.length;
+        const isLast = currentQuestionIndex === QUIZ_QUESTIONS.length - 1;
+
+        const badge = document.getElementById('selectedCountBadge');
+        const hint = document.getElementById('selectedHintText');
+        const nextBtn = document.getElementById('nextQuestionBtn');
+        const nextLabel = document.getElementById('nextBtnLabel');
+
+        badge.textContent = toArabicNumerals(count);
+        nextBtn.disabled = count === 0;
+        nextLabel.textContent = isLast ? 'عرض أفضل ٣ عطور إلك ✨' : 'السؤال التالي';
+
+        if (count === 0) {
+            hint.textContent = 'اختر جواب واحد على الأقل حتى نكمل';
+        } else if (count === 1) {
+            hint.textContent = 'اخترت جواب واحد — تكدر تضيف غيره أو تكمل';
+        } else {
+            hint.textContent = `ممتاز! اخترت ${toArabicNumerals(count)} خيارات — اضغط للمتابعة`;
+        }
+    }
+
+    function renderCurrentQuestion() {
+        const qObj = QUIZ_QUESTIONS[currentQuestionIndex];
+        const total = QUIZ_QUESTIONS.length;
+
+        document.getElementById('questionCounterText').textContent =
+            `السؤال ${toArabicNumerals(currentQuestionIndex + 1)} من ${toArabicNumerals(total)}`;
+        document.getElementById('questionSubtitleBadge').textContent = qObj.subtitle;
+        document.getElementById('questionTitleText').textContent = qObj.question;
+
+        const hintChip = document.getElementById('questionHintChip');
+        if (hintChip && qObj.hint) {
+            hintChip.innerHTML = `<span>${qObj.hint}</span>`;
+        }
+
+        const progressPercent = Math.round(((currentQuestionIndex + 1) / total) * 100);
+        document.getElementById('progressBarFill').style.width = `${progressPercent}%`;
+        document.getElementById('progressPercentLabel').textContent = `${toArabicNumerals(progressPercent)}٪`;
+        document.getElementById('progressMoodText').textContent = MOOD_MESSAGES[currentQuestionIndex] || MOOD_MESSAGES[0];
+
+        const container = document.getElementById('answersContainer');
+        container.innerHTML = '';
+
+        const currentPicked = selectedAnswersHistory[currentQuestionIndex] || [];
+
+        qObj.answers.forEach((ans, idx) => {
+            const isTeal = (idx % 2 === 0);
+            const accentClass = isTeal ? 'accent-teal' : 'accent-gold';
+            const isSelected = currentPicked.includes(idx);
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.answerIdx = String(idx);
+            btn.style.animationDelay = `${idx * 32}ms`;
+            btn.className = `answer-option-btn ${accentClass} ${isSelected ? 'selected' : ''}`;
+            btn.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                    <div class="option-icon-badge" aria-hidden="true">${ans.icon}</div>
+                    <div class="answer-text-wrap">
+                        <div class="answer-title">${ans.title}</div>
+                        <div class="answer-sub">${ans.sub}</div>
+                    </div>
+                </div>
+                <div class="answer-check-indicator">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            `;
+
+            btn.onclick = () => toggleAnswerOption(idx);
+            container.appendChild(btn);
+        });
+
+        updateQuizFooterState();
+    }
+
+    function toggleAnswerOption(answerIndex) {
+        const qObj = QUIZ_QUESTIONS[currentQuestionIndex];
+        const list = selectedAnswersHistory[currentQuestionIndex];
+        const clickedAns = qObj.answers[answerIndex];
+        const pos = list.indexOf(answerIndex);
+
+        if (pos >= 0) {
+            list.splice(pos, 1);
+        } else {
+            // إذا كان الخيار حصري (مثل "ما عندي شي يزعجني") يلغي بقية الخيارات تلقائياً
+            if (clickedAns && clickedAns.exclusive) {
+                list.length = 0;
+                list.push(answerIndex);
+            } else {
+                // إزالة أي خيار حصري محدد مسبقاً عند اختيار أحد الروائح المستبعدة
+                for (let i = list.length - 1; i >= 0; i--) {
+                    const prevAns = qObj.answers[list[i]];
+                    if (prevAns && prevAns.exclusive) list.splice(i, 1);
+                }
+                list.push(answerIndex);
+            }
+        }
+
+        // مزامنة الحالة البصرية لجميع أزرار السؤال الحالي
+        const container = document.getElementById('answersContainer');
+        if (container) {
+            container.querySelectorAll('.answer-option-btn').forEach(btn => {
+                const idx = parseInt(btn.dataset.answerIdx || '-1', 10);
+                btn.classList.toggle('selected', list.includes(idx));
+            });
+        }
+
+        updateQuizFooterState();
+    }
+
+    function triggerLuxuryAnalysisAndResult() {
+        showScreen('analysisScreen');
+        if (analysisTimer) clearTimeout(analysisTimer);
+        analysisTimer = setTimeout(() => {
+            calculateAndDisplayTopThree();
+        }, 950);
+    }
+
+    // حساب النقاط بدقة عالية مع دعم النقاط الموجبة والسالبة (الاستبعاد الذكي) بدون انحياز
+    function calculateAndDisplayTopThree() {
+        const totals = {};
+        const hitQuestionsCount = {};
+        Object.keys(PERFUME_FAMILIES).forEach(famId => {
+            totals[famId] = 0;
+            hitQuestionsCount[famId] = 0;
+        });
+
+        selectedAnswersHistory.forEach((pickedIndices, qIdx) => {
+            const q = QUIZ_QUESTIONS[qIdx];
+            if (!q || !Array.isArray(pickedIndices) || pickedIndices.length === 0) return;
+
+            const posByFam = {};
+            const negByFam = {};
+
+            pickedIndices.forEach(ansIdx => {
+                const ans = q.answers[ansIdx];
+                if (!ans || !ans.scores) return;
+                Object.entries(ans.scores).forEach(([famId, val]) => {
+                    if (val > 0) {
+                        if (!posByFam[famId]) posByFam[famId] = [];
+                        posByFam[famId].push(val);
+                    } else if (val < 0) {
+                        if (!negByFam[famId]) negByFam[famId] = [];
+                        negByFam[famId].push(val);
+                    }
+                });
+            });
+
+            Object.entries(posByFam).forEach(([famId, vals]) => {
+                if (totals[famId] === undefined) return;
+                vals.sort((a, b) => b - a);
+                const combined = vals[0] + vals.slice(1).reduce((acc, v) => acc + v * 0.3, 0);
+                totals[famId] += combined;
+                hitQuestionsCount[famId] += 1;
+            });
+
+            Object.entries(negByFam).forEach(([famId, vals]) => {
+                if (totals[famId] === undefined) return;
+                vals.sort((a, b) => a - b); // الأكثر سلبية أولاً
+                const penalty = vals[0] + vals.slice(1).reduce((acc, v) => acc + v * 0.5, 0);
+                totals[famId] += penalty;
+            });
+        });
+
+        // ترتيب العوائل الـ 14 تنازلياً (عند التساوي نرجّح العائلة التي ظهرت في أسئلة أكثر)
+        const sortedIds = Object.keys(totals).sort((a, b) => {
+            if (Math.abs(totals[b] - totals[a]) > 0.01) return totals[b] - totals[a];
+            return hitQuestionsCount[b] - hitQuestionsCount[a];
+        });
+
+        const top3Ids = sortedIds.slice(0, 3);
+        const topScore = Math.max(1, totals[top3Ids[0]] || 1);
+
+        // حساب نسب تطابق واقعية ودقيقة (العائلة الأولى بين 82% و 97% حسب قوة التوافق)
+        const idealStrongScore = 19;
+        const firstPct = Math.min(97, Math.max(82, Math.round(78 + (Math.min(topScore, idealStrongScore) / idealStrongScore) * 19)));
+
+        latestTopThreeResults = top3Ids.map((famId, idx) => {
+            let pct;
+            if (idx === 0) {
+                pct = firstPct;
+            } else {
+                const safeScore = Math.max(0, totals[famId] || 0);
+                const ratio = safeScore / topScore;
+                pct = Math.round(firstPct * ratio);
+                const prevSafe = Math.max(0, totals[top3Ids[idx - 1]] || 0);
+                const prevPct = idx === 1 ? firstPct : Math.min(firstPct, Math.max(48, Math.round(firstPct * (prevSafe / topScore))));
+                pct = Math.min(prevPct, Math.max(48, pct));
+            }
+            return {
+                rank: idx + 1,
+                family: PERFUME_FAMILIES[famId],
+                score: totals[famId] || 0,
+                percent: pct
+            };
+        });
+
+        if (latestTopThreeResults[1] && latestTopThreeResults[1].percent > latestTopThreeResults[0].percent) {
+            latestTopThreeResults[1].percent = latestTopThreeResults[0].percent;
+        }
+        if (latestTopThreeResults[2] && latestTopThreeResults[2].percent > latestTopThreeResults[1].percent) {
+            latestTopThreeResults[2].percent = latestTopThreeResults[1].percent;
+        }
+
+        focusedRankIdx = 0;
+        renderResultScreen();
+        showScreen('resultScreen');
+
+        // إرسال حدث إتمام التسجيل مرة واحدة فقط عند اكتمال الاختبار وظهور النتيجة
+        if (!hasTrackedQuizRegistration) {
+            hasTrackedQuizRegistration = true;
+            const topFamId = latestTopThreeResults[0]?.family?.id || 'general';
+            trackMetaEvent('CompleteRegistration', {
+                content_name: sanitizeMetaContentCode(`Rasha_Quiz_${topFamId}`, 'Rasha_Quiz_Completed'),
+                status: 'completed'
+            });
+        }
+    }
+
+    // أسماء مفهومة وبسيطة للزبون العراقي بدون مصطلحات أجنبية صعبة
+    const FAMILY_PERFUME_LABELS = {
+        citrus: 'حمضية منعشة',
+        green: 'خضراء طبيعية',
+        floral: 'زهرية ناعمة',
+        fruity: 'فاكهية مبهجة',
+        aquatic: 'مائية باردة',
+        woody: 'خشبية رصينة',
+        gourmand: 'حلوة ودافية',
+        amber: 'عنبرية دافية',
+        chypre: 'كلاسيكية فخمة',
+        aromatic: 'عشبية مرتّبة',
+        amber_floral: 'ورد وعنبر',
+        musk: 'مسك ونظافة',
+        oud: 'عود وبخور',
+        leather: 'جلدية جريئة'
+    };
+
+    const FAMILY_STORY_PARTS = {
+        citrus: {
+            open: 'تخيّل صباح صيفي مشرق، تفتح الشباك وتلفحك نسمة ليمون وبرتقال طازجة ترجعلك حماس البدايات الحلوة وصفاء الذهن.',
+            mid: 'وبوسط هالإحساس، تنبض طاقة حمضية منعشة تخلّي يومك أخف وأقرب للابتسامة التلقائية،',
+            close: 'وتبقى وراك لمسة إشراق نظيفة تذكّر الناس بحضورك المريح وين ما تكون.'
+        },
+        green: {
+            open: 'تخيّل هدوء حديقة الصبح بعد مطرة خفيفة، ريحة ورق النعناع والأغصان النديّة اللي تردّ الروح وتذكّرك بأصفى لحظات الراحة.',
+            mid: 'ويتلون مزاجك بنفحة خضراء طبيعية هادية تفصلك عن ضجيج اليوم وتردّلك توازنك،',
+            close: 'وتختمها بنقاء طبيعي ناعم يخليك تحس كأنك تتنفس هواء جديد بكل رشة.'
+        },
+        floral: {
+            open: 'ذوقك يشبه لحظة دافية بين أزهار متفتّحة وقت الغروب، ريحة ناعمة تلامس القلب وتذكّرك بذكرى حلوة ما تغيب عن بالك.',
+            mid: 'وتنساب بين تفاصيلك نسمة ورد وياسمين راقية تضيف رقة وأناقة بدون أي مبالغة،',
+            close: 'وتترك أثر زهري ناعم يسبق خطواتك ويبقى بالبال حتى بعد ما تروح.'
+        },
+        fruity: {
+            open: 'شخصيتك تحمل بهجة الأيام الحلوة والضحكة الصادقة؛ انتعاش فواكه طازجة ومليانة حياة تذكّرك بأجمل اللمّات واللحظات السعيدة.',
+            mid: 'وتندمج وياها لمسة فاكهية مرحة تنطي ذوقك روح شابة وجاذبية قريبة من القلب،',
+            close: 'وتختم العطر بإحساس مبهج ولطيف يخلي كل من يقرب منك يسألك عن سر هالريحة.'
+        },
+        aquatic: {
+            open: 'تخيّل لحظة وقوفك گدام البحر والهوى البارد يمر عليك ويغسل كل التعب؛ ذوقك يميل للحرية والصفاء والانطلاق بدون قيود.',
+            mid: 'وتدخل بين طبقاتك نسمة بحرية صافية تبرّد الإحساس وتنطيك نظافة راقية طول اليوم،',
+            close: 'وتبقى حولك هالة نقية وهادية تشبه راحة البال بنهاية يوم طويل.'
+        },
+        woody: {
+            open: 'ذوقك يحمل دفء البيوت الأصيلة وهيبة الهدوء؛ ريحة أخشاب دافية تذكّرك بالثبات والأمان وبأشخاص حضورهم وحده يطمن القلب.',
+            mid: 'وتتكئ شخصيتك العطرية على عمق خشبي رصين يوازن الرقة بالثقة والوقار،',
+            close: 'وتثبت على ملابسك بلمسة فخمة وهادية تحكي عن ذوقك الراقي لساعات طويلة.'
+        },
+        gourmand: {
+            open: 'تخيّل گعدة شتوية دافية وريحة فانيليا وقهوة محمّصة تملأ المكان حنين وراحة؛ ذوقك يعشق الدلال والإحساس الدافي اللي يلامس الروح.',
+            mid: 'وتتغلغل بذوقك حلاوة ناعمة ومغرية تضيف دفء عاطفي يخلّي العطر قريب جداً من القلب،',
+            close: 'وتختمها بنغمة لذيذة ودافية تعلق بالذاكرة وتخلي حضورك ما ينسي أبد.'
+        },
+        amber: {
+            open: 'ذوقك يميل لسحر الليالي الهادية وضوء المساء الدافي؛ نفحة عنبرية عميقة تذكّرك بلحظات الفخامة والحنين اللي تترك أثر بالقلب.',
+            mid: 'ويلفّ إحساسك دفء عنبري ملكي يجمع بين الجاذبية الهادية والعمق الشرقي الأصيل،',
+            close: 'ويختم حضورك بهالة دافية وفخمة تشدّ الانتباه من غير ما ترفع صوتها.'
+        },
+        chypre: {
+            open: 'ذوقك كلاسيكي راقٍ ومرتّب؛ يجمع بين انتعاش البداية وعمق التفاصيل الفخمة اللي تميّز صاحب الذوق الرفيع.',
+            mid: 'وتبرز بين طبقاتك لمسة كلاسيكية متوازنة تنطيك تميّز هادي يفرقك عن المألوف،',
+            close: 'وتترك وراك بصمة أنيقة ومهيبة تدوم وتزداد جمال كل ما هدا العطر.'
+        },
+        aromatic: {
+            open: 'تخيّل نسمة أعشاب نظيفة وخزامى صافية ببداية يوم منظم وحلو؛ ذوقك يحب الإحساس المرتّب والنفس العميق اللي يصفّي البال.',
+            mid: 'وتضيف الأعشاب العطرية لمسة ذكية ومنعشة تعطي ذوقك أناقة عصرية ملفتة،',
+            close: 'وتختم التجربة بحضور نظيف ومتوازن يرافقك بثقة من الصبح لليل.'
+        },
+        amber_floral: {
+            open: 'ذوقك يجمع أجمل إحساسين: نعومة الورد اللي تلامس العاطفة ودفء العنبر اللي يشبه الأجواء الدافية بليلة هادية.',
+            mid: 'وتتمازج بين تفاصيلك رقة الورد والياسمين ويا عمق شرقي ساحر يرفع من فخامة حضورك،',
+            close: 'وتبقى وراك ريحة آسرة تجمع بين الرقة والقوة وتعلق بذاكرة كل من يقابلك.'
+        },
+        musk: {
+            open: 'ذوقك يشبه ريحة النظافة الهادية والقطن النقي اللي يذكّرك براحة البيت وأمان اللحظات البسيطة الصادقة.',
+            mid: 'وتحتضن ذوقك سحابة مسك ناعمة تندمج وياك وكأنها جزء طبيعي من شخصيتك،',
+            close: 'وتترك أثر ناعم ومريح يلامس الإحساس بهدوء ويخلي الكل يرتاح لحضورك.'
+        },
+        oud: {
+            open: 'ذوقك يحمل عبق الأصالة والمجالس اللي تفوح بالهيبة والكرم؛ ريحة عود أصيلة تذكّرك بالفخر والمناسبات اللي تبقى بالذاكرة.',
+            mid: 'وتنبض وسط اختياراتك لمسة عود وبخور فاخرة تعطي شخصيتك ثقل وحضور ما ينخطئ،',
+            close: 'وتختمها بثبات ملكي فواح يفرض احترامه ويبقى عالق بالمكان بعدك.'
+        },
+        leather: {
+            open: 'ذوقك جريء ومختلف، يشبه لحظة ثقة صامتة تدخل بيها للمكان وتخلي الكل يلتفت؛ ريحة جلد فاخر ودخان خفيف تحكي قصة تميّز.',
+            mid: 'وتضيف اللمسة الجلدية الغامضة عمق آسر يعطي عطرك شخصية قوية ومهيبة،',
+            close: 'وتترك خلفك توقيع فخم ومميز يليق بأجمل أوقاتك ومناسباتك الخاصة.'
+        }
+    };
+
+    function getFamilyPerfumeLabel(fam) {
+        return FAMILY_PERFUME_LABELS[fam.id] || fam.nameAr;
+    }
+
+    const FAMILY_SHORT_STORY = {
+        citrus: { open: 'ذوقك يحب الانتعاش والنشاط الفوري بنسمة حمضيات باردة تفتح النفس،', close: 'بلمسة إشراق نظيفة ومريحة طول اليوم.' },
+        green: { open: 'تميل للطبيعة والهدوء الراقي مثل ريحة النعناع والحديقة الصبح،', close: 'بنقاء طبيعي يردّلك راحتك وتوازنك.' },
+        floral: { open: 'شخصيتك ناعمة وأنيقة وتحب ريحة الورد والياسمين الراقية،', close: 'بأثر زهري هادي يبقى بالبال.' },
+        fruity: { open: 'روحك مرحة وتحب الأجواء الحلوة بنفحة فواكه طازجة ومبهجة،', close: 'بجاذبية شابة تخلي الكل يسألك عن عطرك.' },
+        aquatic: { open: 'ذوقك يعشق الصفاء ونسمة البحر الباردة والنظافة المطلقة،', close: 'بهالة نقية تبرّد يومك وتريح البال.' },
+        woody: { open: 'شخصيتك رصينة وواثقة وتحب دفء الأخشاب الهادية والفخمة،', close: 'بثبات راقي وحضور متزن لساعات طويلة.' },
+        gourmand: { open: 'ذوقك يعشق الدفء والدلال بريحة الفانيليا والقهوة والحلاوة اللذيذة،', close: 'بأثر دافي وجذاب ما ينسي أبد.' },
+        amber: { open: 'تميل للفخامة والدفء الشرقي وسحر الليالي الهادية بعمق العنبر،', close: 'بهالة دافية وفخمة تشدّ الانتباه.' },
+        chypre: { open: 'ذوقك كلاسيكي راقٍ يجمع بين انتعاش البداية والفخامة العميقة،', close: 'ببصمة أنيقة ومميزة تفرّقك عن الكل.' },
+        aromatic: { open: 'تحب الإحساس المرتّب والنظيف بلمسة أعشاب عطرية وخزامى فخمة،', close: 'بأناقة عصرية تليق بالدوام والطلعات.' },
+        amber_floral: { open: 'ذوقك يجمع نعومة الورد ودفء العنبر الشرقي بجاذبية ساحرة،', close: 'بمزيج يجمع الرقة والقوة بنفس الوقت.' },
+        musk: { open: 'تحب النظافة الهادية وريحة المسك الأبيض الناعم المريح،', close: 'بأثر نقي يندمج وياك بكل لطف.' },
+        oud: { open: 'ذوقك يحمل الهيبة والأصالة بريحة العود الفاخر والبخور الملكي،', close: 'بثبات قوي وفوحان يفرض حضوره.' },
+        leather: { open: 'شخصيتك جريئة ومختلفة وتحب فخامة الجلد ولمسة الدخان الخفيفة،', close: 'بتوقيع فخم وواثق يلفت الأنظار.' }
+    };
+
+    function buildCombinedTasteStory(topThree) {
+        if (!topThree || !topThree.length) return '';
+        const f1 = topThree[0] && FAMILY_SHORT_STORY[topThree[0].family.id];
+        const f2 = topThree[1] && FAMILY_SHORT_STORY[topThree[1].family.id];
+        if (f1 && f2) return `${f1.open} وتكملها ${f2.close}`;
+        if (f1) return `${f1.open} ${f1.close}`;
+        return '';
+    }
+
+    function buildCombinedTopNotesList(topThree) {
+        if (!topThree || !topThree.length) return [];
+        const quotas = [3, 2, 1];
+        const picked = [];
+        const seen = new Set();
+        topThree.forEach((item, idx) => {
+            const raw = (item.family && item.family.notes) ? item.family.notes : '';
+            const tokens = raw
+                .replace(/،\s*و/g, '، ')
+                .split('،')
+                .map(s => s.trim().replace(/^و(?=[اأإآل])/, '').trim())
+                .filter(Boolean);
+            let taken = 0;
+            for (const t of tokens) {
+                const norm = t.toLowerCase();
+                if (!seen.has(norm)) {
+                    seen.add(norm);
+                    picked.push(t);
+                    taken++;
+                    if (taken >= (quotas[idx] || 1)) break;
+                }
+            }
+        });
+        return picked;
+    }
+
+    // بناء سطر شخصي دقيق يشرح لماذا نرشّح العطر الأول بناءً على إجابات الزبون الفعلية
+    function buildPersonalizedPickReason(topFamily) {
+        const q1Labels = [
+            'الصبح والدوام',
+            'الكافيهات وطلعات الأصدقاء',
+            'الشغل واللبس الرسمي',
+            'المساء والمناسبات',
+            'الشتاء والجو البارد'
+        ];
+        const q4Labels = [
+            'بارد وخفيف وما يخنك',
+            'ناعم وهادي ومرتّب',
+            'متوازن وفخم ومو حلو زايد',
+            'حلو ودافي وجذاب',
+            'قوي وفوّاح بثبات عالي'
+        ];
+        const q5Labels = [
+            'بعيد عن الحلاوة الزايدة',
+            'بدون عود أو جلد ثقيل',
+            'واضح وثابت وما يطير بسرعة',
+            'بدون ورد أو باودر ناعم'
+        ];
+
+        const p1 = (selectedAnswersHistory[0] || []).slice(0, 2).map(i => q1Labels[i]).filter(Boolean);
+        const p4 = (selectedAnswersHistory[3] || []).slice(0, 1).map(i => q4Labels[i]).filter(Boolean);
+        const p5 = (selectedAnswersHistory[4] || []).filter(i => i < q5Labels.length).slice(0, 1).map(i => q5Labels[i]).filter(Boolean);
+
+        const parts = [];
+        if (p1.length) parts.push(`يناسب أجواء ${p1.join(' و')}`);
+        if (p4.length) parts.push(p4[0]);
+        if (p5.length) parts.push(p5[0]);
+
+        if (parts.length > 0) {
+            return parts.join('، ') + '.';
+        }
+        const famName = topFamily ? getFamilyPerfumeLabel(topFamily) : 'ذوقك الخاص';
+        return `أقرب اختيار يعبّر عن طابع ${famName} بأعلى نسبة تطابق لشخصيتك.`;
+    }
+
+    // الانتقال السلس إلى بطاقة العطر أو عرض التسترات مع وميض إبراز واضح
+    function pulseAndScrollToElement(el) {
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('card-scroll-highlight');
+        void el.offsetWidth;
+        el.classList.add('card-scroll-highlight');
+        setTimeout(() => el.classList.remove('card-scroll-highlight'), 1000);
+    }
+
+    // عند الضغط على تنبيه التسترات (10 مل) أسفل العطر الأول: يفعل خيار 10 مل وينقله مباشرة للعرض
+    function jumpToTesterBundle(evt) {
+        if (evt) evt.stopPropagation();
+        selectedQuizBundleSize = '10';
+        renderResultScreen();
+        requestAnimationFrame(() => {
+            const bundleEl = document.getElementById('quizAllThreeBundleCard');
+            pulseAndScrollToElement(bundleEl);
+        });
+    }
+
+    function renderResultScreen() {
+        if (!latestTopThreeResults.length) return;
+        const active = latestTopThreeResults[focusedRankIdx] || latestTopThreeResults[0];
+        const family = active.family;
+
+        const resultScreenEl = document.getElementById('resultScreen');
+        resultScreenEl.style.backgroundColor = family.fallbackColor || '#1E262B';
+
+        const photoEl = document.getElementById('resultBackdropPhoto');
+        photoEl.removeAttribute('data-fallback-step');
+        photoEl.setAttribute('data-drive-id', family.driveId);
+        photoEl.onerror = function() { handleDriveImageFallback(this); };
+        photoEl.src = getDriveUrl(family.driveId, 2000);
+
+        // عرض العوائل الثلاث بتصميم ميداليات رَشّة الفاخرة (النسبة والاسم فقط بدون أي شريط ممتلئ)
+        const stripEl = document.getElementById('resultTop3FamiliesStrip');
+        if (stripEl) {
+            const rankLabels = ['الأول', 'الثاني', 'الثالث'];
+            stripEl.innerHTML = latestTopThreeResults.map((item, idx) => {
+                const fam = item.family;
+                const label = getFamilyPerfumeLabel(fam);
+                const isFocused = idx === focusedRankIdx;
+                const pillRankClass = idx === 0 ? 'pill-rank-1' : idx === 1 ? 'pill-rank-2' : 'pill-rank-3';
+                return `
+                    <button type="button" onclick="focusTopFamily(${idx}, true)"
+                            class="family-rank-pill-card ${pillRankClass} ${isFocused ? 'is-active' : ''}">
+                        <span class="fam-rank-tag">${rankLabels[idx] || toArabicNumerals(idx + 1)}</span>
+                        <span class="fam-pct-big">${toArabicNumerals(item.percent)}٪</span>
+                        <span class="fam-label-text">${escapeHtml(label)}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // قصة ذوقك المختصرة + أبرز الروائح كرقاقات أنيقة
+        document.getElementById('resultFamilyDescription').textContent = buildCombinedTasteStory(latestTopThreeResults);
+        const notesEl = document.getElementById('resultFamilyNotes');
+        if (notesEl) {
+            const noteItems = buildCombinedTopNotesList(latestTopThreeResults);
+            notesEl.innerHTML = noteItems.map(n =>
+                `<span class="scent-note-chip"><span class="scent-note-dot" aria-hidden="true"></span><span>${escapeHtml(n)}</span></span>`
+            ).join('');
+        }
+
+        const deliveryFee = storeConfig.freeDeliveryEnabled ? 0 : (Number(storeConfig.deliveryFee) || 5000);
+        const resolvedTop3 = latestTopThreeResults.map(item => {
+            const pickedPerfume = resolveSignaturePerfumeForFamily(item.family.storeKey, selectedGender);
+            const price30 = getPerfume30mlPrice(pickedPerfume);
+            return { ...item, perfume: pickedPerfume, price30 };
+        });
+
+        // قالب رسالة واتساب لخبير رَشّة (محفوظ حرفياً بدون أي تعديل)
+        const waLines = resolvedTop3.map((item, i) =>
+            `${i + 1}. ${item.perfume.name} (${item.family.storeKey}) — تطابق ${item.percent}%`
+        ).join('\n');
+        const waAdvisorMsg = `مرحباً رَشّة 14، أكملت اختبار العطور (${selectedGender === 'women' ? 'نسائي' : 'رجالي'}) وكانت العطور المرشحة لي:\n\n${waLines}\n\nمحتاج نصيحتكم السريعة بالاختيار.`;
+        const advisorLinkEl = document.getElementById('resultWhatsAppAdvisorLink');
+        if (advisorLinkEl) {
+            advisorLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waAdvisorMsg)}`;
+        }
+
+        // رابط زر دزلنا عالواتساب المباشر لفتح محادثة
+        const directChatBtn = document.getElementById('resultDirectChatWaBtn');
+        if (directChatBtn) {
+            directChatBtn.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+        }
+
+        // رابط زر «شارك نتيجتك مع صديقك» عبر واتساب
+        const shareFriendBtn = document.getElementById('resultShareFriendBtn');
+        if (shareFriendBtn && resolvedTop3.length > 0) {
+            const shareFamiliesLines = resolvedTop3.map((item, i) =>
+                `${toArabicNumerals(i + 1)}. ${getFamilyPerfumeLabel(item.family)} (${toArabicNumerals(item.percent)}٪)`
+            ).join('\n');
+            const topPerfumeName = resolvedTop3[0].perfume ? resolvedTop3[0].perfume.name : '';
+            const shareFriendMsg =
+`جرّبت اختبار العطور من رَشّة وطلعلي ذوقي بـ ٣٠ ثانية ✨
+${shareFamiliesLines}${topPerfumeName ? `\nورشّحولي عطر: ${topPerfumeName} 😍` : ''}
+
+جرّب الاختبار مجاناً وشوف شنو عطرك المثالي 👇
+https://rashaa-quz.netlify.app/`;
+            shareFriendBtn.href = `https://wa.me/?text=${encodeURIComponent(shareFriendMsg)}`;
+        }
+
+        // توليد بطاقات العطور الثلاثة: الأول بطاقة بطل ذهبية + الثاني تركوازي + الثالث برونزي (مع شريط اختيار الأحجام والأسعار والتخفيضات)
+        const top3Container = document.getElementById('topThreeContainer');
+        top3Container.innerHTML = resolvedTop3.map((item, idx) => {
+            const fam = item.family;
+            const famFriendly = getFamilyPerfumeLabel(fam);
+            const p = item.perfume;
+            const sizeOptions = getPerfumeSizeOptions(p);
+            const defaultOpt = sizeOptions.find(o => o.sizeKey === '30') || sizeOptions[0];
+            const pickedKey = selectedCardSizes[idx];
+            const chosenOpt = sizeOptions.find(o => o.sizeKey === pickedKey) || defaultOpt;
+            const chosenPrice = chosenOpt.price;
+
+            const rankClass = idx === 0 ? 'is-rank-1' : idx === 1 ? 'is-rank-2' : 'is-rank-3';
+            const medal = idx === 0 ? '🥇 الخيار الأول — الأنسب لذوقك' : idx === 1 ? '🥈 الخيار الثاني' : '🥉 الخيار الثالث';
+            const sizeQueryVal = chosenOpt.sizeKey === 'single' ? '30' : chosenOpt.sizeKey;
+            const landingUrl = `${STORE_BASE_URL}?p=${encodeURIComponent(p.id)}&size=${encodeURIComponent(sizeQueryVal)}`;
+            const familyUrl = getStoreFamilyUrl(fam.storeKey);
+
+            // قالب رسالة الشراء المباشر عبر واتساب (نفس القالب حرفياً مع تحديث الحجم والسعر المختار)
+            const grandTotal = chosenPrice + deliveryFee;
+            const directWaText =
+`مرحباً رَشّة 14، أرغب بشراء العطر المرشّح لي من الاختبار:
+• العطر: ${p.name}${p.house ? ` (${p.house})` : ''}
+• العائلة: ${fam.storeKey}
+• الحجم: ${chosenOpt.waLabel}
+• سعر العطر: ${formatIQD(chosenPrice)}
+• التوصيل: ${deliveryFee === 0 ? 'مجاني' : formatIQD(deliveryFee)}
+• المجموع النهائي: ${formatIQD(grandTotal)}
+
+رقم الهاتف:
+العنوان الكامل:`;
+            const directWaUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(directWaText)}`;
+
+            // بناء شريط الأحجام والأسعار والتخفيضات (10 مل تستر، 30 مل، 50 مل، 100 مل — الافتراضي 30 مل)
+            const colsClass = sizeOptions.length <= 3 ? `cols-${sizeOptions.length}` : '';
+            const sizeStripHTML = `
+                <div class="size-variants-strip ${colsClass}" role="radiogroup" aria-label="اختر حجم العطر">
+                    ${sizeOptions.map(opt => {
+                        const isSel = opt.sizeKey === chosenOpt.sizeKey;
+                        return `
+                            <button type="button"
+                                    role="radio"
+                                    aria-checked="${isSel ? 'true' : 'false'}"
+                                    onclick="selectPerfumeCardSize(${idx}, '${escapeHtml(opt.sizeKey)}', event)"
+                                    class="size-variant-btn ${isSel ? 'is-selected' : ''}">
+                                <span class="size-variant-label">${escapeHtml(opt.chipLabel)}</span>
+                                <span class="size-variant-price">${formatIQD(opt.price)}</span>
+                                ${opt.oldPrice > opt.price ? `<span class="size-variant-old">${formatIQD(opt.oldPrice)}</span>` : ''}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            const safeLeadCode = `Rasha_${fam.id}_${chosenOpt.sizeKey}ml`;
+            const imgHTML = p.imageUrl
+                ? `<img src="${escapeHtml(p.imageUrl)}" alt="عطر رَشّة 14 — ${escapeHtml(famFriendly)}" loading="lazy" class="w-full h-full object-contain p-2.5 transition-transform duration-300 group-hover:scale-105">`
+                : `<div class="w-full h-full flex flex-col items-center justify-center p-4 text-center" style="background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, ${fam.accentColor}22 100%); color:${fam.accentColor};">
+                        <svg class="w-12 h-12 opacity-75" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="24" y="6" width="16" height="7" rx="2"/><path d="M28 13v5h8v-5"/><rect x="15" y="18" width="34" height="38" rx="8" fill="currentColor" fill-opacity="0.1"/>
+                        </svg>
+                        <span class="mt-1.5 text-[10px] font-black tracking-widest uppercase opacity-70">RASHA 14</span>
+                   </div>`;
+
+            // المركز الأول: بطاقة بطل أفقية فخمة مع سبب الترشيح الشخصي وشريط الأحجام وتنبيه التسترات 10 مل
+            if (idx === 0) {
+                const personalizedReason = buildPersonalizedPickReason(fam);
+                return `
+                    <article id="perfumePickCard${idx}" class="perfume-pick-card ${rankClass}" onclick="focusTopFamily(${idx}, false)">
+                        <div class="rank-ribbon">
+                            <span>${medal}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-black/12 text-[#1E262B] font-black text-xs">
+                                تطابق ${toArabicNumerals(item.percent)}٪
+                            </span>
+                        </div>
+
+                        <div class="hero-card-body">
+                            <a href="${landingUrl}" onclick="event.stopPropagation()" class="group block">
+                                <div class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden bg-white border-2 border-[#E5A91A]/40 shadow-sm flex items-center justify-center">
+                                    ${imgHTML}
+                                    <span class="absolute bottom-2 left-2 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-black/70 text-white">
+                                        التفاصيل والتقييمات ←
+                                    </span>
+                                </div>
+                            </a>
+
+                            <div class="flex flex-col justify-between gap-2.5">
+                                <a href="${landingUrl}" onclick="event.stopPropagation()" class="group block">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="inline-flex items-center text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#1E262B] text-[#FCD364]">
+                                            ${escapeHtml(famFriendly)}
+                                        </span>
+
+                                    </div>
+                                    <h4 class="text-xl sm:text-2xl font-black text-[#1E262B] group-hover:text-[#0494A1] transition-colors leading-snug mt-1.5 mb-0">
+                                        ${escapeHtml(p.name)}
+                                    </h4>
+                                </a>
+
+                                <div class="pick-reason-box">
+                                    <span class="pick-reason-label">✨ ليش رشّحنا إلك هذا العطر؟</span>
+                                    <span>${escapeHtml(personalizedReason)}</span>
+                                </div>
+
+                                ${sizeStripHTML}
+
+                                <div class="grid grid-cols-1 gap-2">
+                                    <a href="${directWaUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); trackDirectBuyLead(${escapeHtml(JSON.stringify(safeLeadCode))}, ${chosenPrice}, ${escapeHtml(JSON.stringify(chosenOpt.pixelCat))})"
+                                       class="w-full min-h-[50px] inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-black bg-[#16A34A] hover:bg-[#15803D] text-white shadow-md transition-transform active:scale-95">
+                                        <span>شراء مباشر واتساب (${escapeHtml(chosenOpt.btnLabel)})</span>
+                                    </a>
+                                    <a href="${familyUrl}" onclick="event.stopPropagation()" class="btn-similar-family">
+                                        <span>✨ تصفح باقي العطور المشابهة لهذا الذوق ←</span>
+                                    </a>
+                                    <button type="button" onclick="jumpToTesterBundle(event)" class="tester-nudge-btn">
+                                        <span>🧪 تريد تجرب الـ ٣ عطور بحجم ١٠ مل قبل ما تختار؟ شوف عرض التسترات ↓</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }
+
+            // المركز الثاني (تركوازي) والثالث (برونزي)
+            return `
+                <article id="perfumePickCard${idx}" class="perfume-pick-card ${rankClass}" onclick="focusTopFamily(${idx}, false)">
+                    <div>
+                        <div class="rank-ribbon">
+                            <span>${medal}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-white font-black text-xs">
+                                تطابق ${toArabicNumerals(item.percent)}٪
+                            </span>
+                        </div>
+
+                        <a href="${landingUrl}" onclick="event.stopPropagation()" class="group block px-3.5 pt-3">
+                            <div class="relative w-full h-40 sm:h-44 rounded-2xl overflow-hidden bg-white border border-black/10 shadow-xs flex items-center justify-center">
+                                ${imgHTML}
+                                <span class="absolute bottom-2 left-2 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-black/68 text-white">
+                                    التفاصيل والتقييمات ←
+                                </span>
+                            </div>
+                            <div class="pt-2.5 pb-2">
+                                <div class="flex items-center justify-between gap-1.5">
+                                    <span class="text-[11px] font-black" style="color:${fam.accentColor};">${escapeHtml(famFriendly)}</span>
+
+                                </div>
+                                <h4 class="text-base sm:text-lg font-black text-[#1E262B] group-hover:text-[#0494A1] transition-colors leading-snug mt-0.5 mb-0">
+                                    ${escapeHtml(p.name)}
+                                </h4>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="px-3.5 pb-3.5 pt-2 border-t border-black/8 space-y-2">
+                        ${sizeStripHTML}
+
+                        <div class="grid grid-cols-1 gap-2">
+                            <a href="${directWaUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); trackDirectBuyLead(${escapeHtml(JSON.stringify(safeLeadCode))}, ${chosenPrice}, ${escapeHtml(JSON.stringify(chosenOpt.pixelCat))})"
+                               class="w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm transition-transform active:scale-95">
+                                <span>شراء مباشر واتساب (${escapeHtml(chosenOpt.btnLabel)})</span>
+                            </a>
+                            <a href="${familyUrl}" onclick="event.stopPropagation()" class="btn-similar-family">
+                                <span>تصفح باقي العطور المشابهة لهذا الذوق ←</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join('');
+
+        // تحديث بطاقة «اطلب الـ 3 عطور معاً» بـ 4 أحجام: 10 مل تسترات، 30 مل، 50 مل، و 100 مل
+        const bundleCard = document.getElementById('quizAllThreeBundleCard');
+        const uniquePerfumes = [];
+        const seenIds = new Set();
+        resolvedTop3.forEach(item => {
+            if (item.perfume && !seenIds.has(item.perfume.id)) {
+                seenIds.add(item.perfume.id);
+                uniquePerfumes.push(item);
+            }
+        });
+
+        if (bundleCard && uniquePerfumes.length > 0) {
+            bundleCard.classList.remove('hidden');
+            const activeSize = ['10', '30', '50', '100'].includes(selectedQuizBundleSize) ? selectedQuizBundleSize : '30';
+            const isTester10 = activeSize === '10';
+            const qSet = storeConfig.quizBundleSettings || {};
+
+            const sizeButtonsMap = [
+                { key: '10',  id: 'bundleSize10Btn',  activeStyle: 'bg-[#E5A91A] text-[#1E262B] border-[#FCD364] shadow-sm' },
+                { key: '30',  id: 'bundleSize30Btn',  activeStyle: 'bg-[#06B6C4] text-white border-[#7CE8F0] shadow-sm' },
+                { key: '50',  id: 'bundleSize50Btn',  activeStyle: 'bg-[#06B6C4] text-white border-[#7CE8F0] shadow-sm' },
+                { key: '100', id: 'bundleSize100Btn', activeStyle: 'bg-[#06B6C4] text-white border-[#7CE8F0] shadow-sm' }
+            ];
+            sizeButtonsMap.forEach(({ key, id, activeStyle }) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                btn.className = `bundle-size-btn ${activeSize === key ? activeStyle : 'text-white/80 hover:text-white hover:bg-white/10'}`;
+            });
+
+            const rawSumForSize = uniquePerfumes.reduce((s, it) => s + getPerfumePriceForSize(it.perfume, activeSize), 0);
+            const discPct = Math.min(60, Math.max(0, Number(qSet.discountPercent) || 0));
+            const cfgTesterPrice = Number(qSet.testerBundlePrice) || 0;
+
+            const origTotal = rawSumForSize;
+            const finalTotal = isTester10
+                ? (cfgTesterPrice > 0 ? cfgTesterPrice : rawSumForSize)
+                : (discPct > 0 ? Math.round((rawSumForSize * (100 - discPct) / 100) / 500) * 500 : rawSumForSize);
+            const saved = origTotal > finalTotal ? (origTotal - finalTotal) : 0;
+            const thresholdFreeDel = Number(storeConfig.freeDeliveryThreshold) > 0 && finalTotal >= Number(storeConfig.freeDeliveryThreshold);
+            const freeDel = (!isTester10 && Boolean(qSet.freeDeliveryFor30ml)) || deliveryFee === 0 || thresholdFreeDel;
+
+            document.getElementById('quizBundleNamesLine').textContent =
+                uniquePerfumes.map(it => it.perfume.name).join('  +  ');
+
+            const oldEl = document.getElementById('quizBundleOldPrice');
+            const finalEl = document.getElementById('quizBundleFinalPrice');
+            const saveEl = document.getElementById('quizBundleSavingsBadge');
+
+            finalEl.textContent = formatIQD(finalTotal);
+            if (saved > 0) {
+                oldEl.textContent = formatIQD(origTotal);
+                oldEl.classList.remove('hidden');
+                saveEl.textContent = `وفّرت ${formatIQD(saved)}${freeDel ? ' + توصيل مجاني' : ''}`;
+                saveEl.classList.remove('hidden');
+            } else {
+                oldEl.classList.add('hidden');
+                if (freeDel) {
+                    saveEl.textContent = 'توصيل مجاني ✓';
+                    saveEl.classList.remove('hidden');
+                } else {
+                    saveEl.classList.add('hidden');
+                }
+            }
+
+            // قالب رسالة عرض الـ 3 عطور عبر واتساب (محفوظ حرفياً مع دعم 10 و 30 و 50 و 100 مل)
+            const bundleSizeWaLabelMap = {
+                '10':  'تسترات 10 مل لكل عطر',
+                '30':  '30 مل لكل عطر',
+                '50':  '50 مل لكل عطر',
+                '100': '100 مل لكل عطر'
+            };
+            const bundleSizePixelMap = {
+                '10':  '3 Testers 10ml',
+                '30':  '3 Perfumes 30ml',
+                '50':  '3 Perfumes 50ml',
+                '100': '3 Perfumes 100ml'
+            };
+            const bundleDeliveryCost = freeDel ? 0 : deliveryFee;
+            const bundleWaMsg =
+`مرحباً رَشّة 14، أرغب بطلب عرض الـ ${uniquePerfumes.length} عطور معاً من نتيجة الاختبار:
+• الحجم المختار: ${bundleSizeWaLabelMap[activeSize] || '30 مل لكل عطر'}
+• العطور:
+${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.storeKey})`).join('\n')}
+• سعر العرض: ${formatIQD(finalTotal)}${saved > 0 ? ` (بدلاً من ${formatIQD(origTotal)})` : ''}
+• التوصيل: ${bundleDeliveryCost === 0 ? 'مجاني' : formatIQD(bundleDeliveryCost)}
+• المجموع النهائي: ${formatIQD(finalTotal + bundleDeliveryCost)}
+
+رقم الهاتف:
+العنوان الكامل:`;
+            const bundleWaBtnEl = document.getElementById('quizBundleWaBtn');
+            bundleWaBtnEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(bundleWaMsg)}`;
+            const safeBundleCodeForPixel = `Rasha_Bundle_${uniquePerfumes.length}x${activeSize}ml`;
+            bundleWaBtnEl.onclick = () => trackBundleBuyLead(safeBundleCodeForPixel, finalTotal, bundleSizePixelMap[activeSize] || '3 Perfumes 30ml');
+        }
+    }
+
+    function focusTopFamily(idx, shouldScroll) {
+        if (idx < 0 || idx >= latestTopThreeResults.length) return;
+        focusedRankIdx = idx;
+        renderResultScreen();
+        if (shouldScroll) {
+            requestAnimationFrame(() => {
+                const targetCard = document.getElementById(`perfumePickCard${idx}`);
+                pulseAndScrollToElement(targetCard);
+            });
+        }
+    }
+
+    // معاينة عائلة واحدة مباشرة من النافذة السرية
+    function previewSingleFamily(familyId) {
+        selectedCardSizes = {};
+        selectedQuizBundleSize = '30';
+        const allFams = Object.values(PERFUME_FAMILIES);
+        const primary = PERFUME_FAMILIES[familyId] || PERFUME_FAMILIES.citrus;
+        const others = allFams.filter(f => f.id !== primary.id).slice(0, 2);
+        latestTopThreeResults = [
+            { rank: 1, family: primary, score: 19, percent: 95 },
+            { rank: 2, family: others[0], score: 14, percent: 79 },
+            { rank: 3, family: others[1], score: 11, percent: 65 }
+        ];
+        focusedRankIdx = 0;
+        renderResultScreen();
+        showScreen('resultScreen');
+    }
+
+    /* ============================================================================
+       5. نافذة المعاينة السرية للعوائل الـ 14
+       ============================================================================ */
+    function renderModalContent() {
+        const grid = document.getElementById('familyPreviewGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        Object.values(PERFUME_FAMILIES).forEach((fam) => {
+            const card = document.createElement('div');
+            card.style.cssText = `
+                background: #FFFFFF;
+                border: 2px solid ${fam.accentColor};
+                border-radius: 14px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            `;
+            card.onclick = () => {
+                closePreviewModal();
+                previewSingleFamily(fam.id);
+            };
+
+            card.innerHTML = `
+                <div style="position:relative; width:100%; height:96px; overflow:hidden; background:${fam.fallbackColor};">
+                    <img src="${getDriveUrl(fam.driveId, 600)}" data-drive-id="${fam.driveId}" onerror="handleDriveImageFallback(this)" style="width:100%; height:100%; object-fit:cover; display:block;" alt="${fam.nameAr}">
+                </div>
+                <div style="padding:10px 12px; display:flex; flex-direction:column; gap:4px;">
+                    <div style="font-weight:900; font-size:0.9rem; color:#1E262B;">${fam.nameAr}</div>
+                    <div style="font-size:0.75rem; font-weight:700; color:${fam.accentColor};">فلتر المتجر: ${fam.storeKey}</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function openPreviewModal() {
+        renderModalContent();
+        document.getElementById('previewModal').classList.add('open');
+    }
+    function closePreviewModal() {
+        document.getElementById('previewModal').classList.remove('open');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        hydrateQuizStoreCache();
+        preloadAllDriveImages();
+        loadStoreDataFromFirebase();
+        // انتظار بسيط (650ms) حتى يكتب كود ميتا بكسل ملف تعريف _fbp ثم إرسال PageView عبر Conversions API بنفس event_id
+        setTimeout(sendInitialServerPageView, 650);
+    });
+</script>
+</body>
+</html>
