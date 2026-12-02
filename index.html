@@ -1709,21 +1709,42 @@
     </style>
     <!-- Meta Pixel + Conversions API Deduplication Base Code (Rasha - رشة | ID: 1372682687625290) -->
     <script>
+        window.__rashaIsProdMetaHost = (window.location.hostname === 'rashaa-quz.netlify.app');
+        window.__rashaMetaExternalId = (function () {
+            try {
+                var existing = localStorage.getItem('rasha_meta_ext_id');
+                if (existing && existing.length >= 8) return existing;
+                var created = (window.crypto && typeof window.crypto.randomUUID === 'function')
+                    ? ('rasha_u_' + window.crypto.randomUUID())
+                    : ('rasha_u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12));
+                localStorage.setItem('rasha_meta_ext_id', created);
+                return created;
+            } catch (e) {
+                return 'rasha_u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+            }
+        })();
         window.__rashaPageViewEventId = 'rasha_pv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '1372682687625290');
-        fbq('track', 'PageView', {}, { eventID: window.__rashaPageViewEventId });
+
+        if (window.__rashaIsProdMetaHost) {
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+
+            var __initUserData = { external_id: window.__rashaMetaExternalId, country: 'iq' };
+            try {
+                var __savedGe = localStorage.getItem('rasha_meta_gender');
+                if (__savedGe === 'm' || __savedGe === 'f') __initUserData.ge = __savedGe;
+            } catch (e) {}
+
+            fbq('init', '1372682687625290', __initUserData);
+            fbq('track', 'PageView', {}, { eventID: window.__rashaPageViewEventId });
+        }
     </script>
-    <noscript><img height="1" width="1" style="display:none"
-        src="https://www.facebook.com/tr?id=1372682687625290&ev=PageView&noscript=1"
-    /></noscript>
     <!-- End Meta Pixel Code -->
 </head>
 <body>
@@ -2233,8 +2254,50 @@
         }
     }
 
-    function sendServerCapiEvent(eventName, eventId, customData, isOutboundClick) {
+    function isProductionMetaHost() {
+        return Boolean(window.__rashaIsProdMetaHost || window.location.hostname === 'rashaa-quz.netlify.app');
+    }
+
+    function getMetaExternalId() {
+        if (window.__rashaMetaExternalId) return window.__rashaMetaExternalId;
         try {
+            const saved = localStorage.getItem('rasha_meta_ext_id');
+            if (saved) return saved;
+        } catch (e) {}
+        return '';
+    }
+
+    function getMetaGender() {
+        try {
+            const saved = localStorage.getItem('rasha_meta_gender');
+            if (saved === 'm' || saved === 'f') return saved;
+        } catch (e) {}
+        return '';
+    }
+
+    function syncMetaAdvancedMatchingGender(genderChoice) {
+        const ge = genderChoice === 'women' ? 'f' : 'm';
+        try { localStorage.setItem('rasha_meta_gender', ge); } catch (e) {}
+        if (!isProductionMetaHost()) return;
+        try {
+            if (typeof window.fbq === 'function') {
+                const matchData = { country: 'iq', ge: ge };
+                const extId = getMetaExternalId();
+                if (extId) matchData.external_id = extId;
+                window.fbq('init', '1372682687625290', matchData);
+            }
+        } catch (e) {}
+    }
+
+    function sendServerCapiEvent(eventName, eventId, customData, isOutboundClick) {
+        if (!isProductionMetaHost()) return;
+        try {
+            const userData = { country: 'iq' };
+            const extId = getMetaExternalId();
+            const ge = getMetaGender();
+            if (extId) userData.external_id = extId;
+            if (ge) userData.ge = ge;
+
             const payloadObj = {
                 event_name: eventName,
                 event_id: eventId,
@@ -2242,6 +2305,8 @@
                 event_source_url: window.location.href,
                 fbp: getMetaFbp(),
                 fbc: getMetaFbc(),
+                external_id: extId,
+                user_data: userData,
                 custom_data: (customData && typeof customData === 'object') ? customData : {}
             };
             const bodyStr = JSON.stringify(payloadObj);
@@ -2263,13 +2328,14 @@
     }
 
     function sendInitialServerPageView() {
-        if (hasSentServerPageView) return;
+        if (hasSentServerPageView || !isProductionMetaHost()) return;
         hasSentServerPageView = true;
         const pvId = window.__rashaPageViewEventId || generateMetaEventId('PageView');
         sendServerCapiEvent('PageView', pvId, {}, false);
     }
 
     function trackMetaEvent(eventName, params, isOutboundClick) {
+        if (!isProductionMetaHost()) return;
         const eventId = generateMetaEventId(eventName);
         const cleanParams = (params && typeof params === 'object') ? params : {};
         try {
@@ -3158,6 +3224,7 @@
 
     function selectGenderAndStart(genderChoice) {
         selectedGender = genderChoice === 'women' ? 'women' : 'men';
+        syncMetaAdvancedMatchingGender(selectedGender);
         currentQuestionIndex = 0;
         hasTrackedQuizRegistration = false;
         selectedCardSizes = {};
