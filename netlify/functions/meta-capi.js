@@ -1,7 +1,9 @@
-// Netlify Function: Meta Conversions API (Server-Side Direct Integration)
+// Netlify Function: Meta Conversions API (Production Quiz-Only Setup)
 // Dataset / Pixel ID: 1372682687625290 (Rasha - رشة)
 // Required Netlify Environment Variable: META_CAPI_TOKEN
-// Optional Netlify Environment Variables: META_PIXEL_ID, META_TEST_EVENT_CODE
+// Optional Netlify Environment Variables: META_PIXEL_ID, META_TEST_EVENT_CODE, META_GRAPH_VERSION, META_ALLOWED_HOSTS
+
+const crypto = require('crypto');
 
 const ALLOWED_EVENTS = new Set([
     'PageView',
@@ -9,18 +11,95 @@ const ALLOWED_EVENTS = new Set([
     'Lead',
     'Contact',
     'ViewContent',
-    'AddToCart',
-    'InitiateCheckout',
     'Purchase'
 ]);
+
+const DEFAULT_ALLOWED_HOSTS = ['rashaa-quz.netlify.app'];
+const BOT_UA_REGEX = /bot|crawler|spider|crawling|headless|lighthouse|pagespeed|facebookexternalhit|whatsapp|slurp|bingpreview/i;
+
+function getAllowedHosts() {
+    const envHosts = (process.env.META_ALLOWED_HOSTS || '')
+        .split(',')
+        .map((h) => h.trim().toLowerCase())
+        .filter(Boolean);
+    return new Set(envHosts.length > 0 ? envHosts : DEFAULT_ALLOWED_HOSTS);
+}
 
 function getHeader(headers, key) {
     if (!headers) return '';
     const lower = key.toLowerCase();
     for (const [k, v] of Object.entries(headers)) {
-        if (k.toLowerCase() === lower && v) return String(v);
+        if (k.toLowerCase() === lower && v) return String(v).trim();
     }
     return '';
+}
+
+function sha256(val) {
+    return crypto.createHash('sha256').update(String(val)).digest('hex');
+}
+
+function hashIfNeeded(val) {
+    if (!val) return '';
+    return /^[a-f0-9]{64}$/.test(val) ? val : sha256(val);
+}
+
+function normText(val) {
+    return typeof val === 'string' ? val.trim().toLowerCase() : '';
+}
+
+function normCity(val) {
+    return typeof val === 'string'
+        ? val.trim().toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]/g, '')
+        : '';
+}
+
+function normPhone(val) {
+    if (val === undefined || val === null) return '';
+    let digits = String(val).replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('00')) digits = digits.slice(2);
+    if (digits.startsWith('0')) digits = '964' + digits.slice(1);
+    else if (!digits.startsWith('964') && digits.length === 10) digits = '964' + digits;
+    return digits;
+}
+
+function cleanClientIp(headers) {
+    const rawForwarded = getHeader(headers, 'x-forwarded-for');
+    const firstForwarded = rawForwarded ? rawForwarded.split(',')[0].trim() : '';
+    let ip =
+        getHeader(headers, 'x-nf-client-connection-ip') ||
+        firstForwarded ||
+        getHeader(headers, 'true-client-ip') ||
+        getHeader(headers, 'client-ip') ||
+        '';
+
+    if (!ip) return '';
+    // Strip accidental IPv4 port suffix (e.g. 1.2.3.4:12345 -> 1.2.3.4) while preserving IPv6
+    if (/^\d{1,3}(\.\d{1,3}){3}:\d+$/.test(ip)) {
+        ip = ip.split(':')[0];
+    }
+    return ip.trim();
+}
+
+function parseNetlifyGeo(headers) {
+    const rawGeo = getHeader(headers, 'x-nf-geo');
+    if (!rawGeo) return {};
+    try {
+        const decoded = Buffer.from(rawGeo, 'base64').toString('utf8');
+        const parsed = JSON.parse(decoded);
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function isAllowedSourceUrl(urlStr, allowedHosts) {
+    try {
+        const parsed = new URL(urlStr);
+        return parsed.protocol === 'https:' && allowedHosts.has(parsed.hostname.toLowerCase());
+    } catch (e) {
+        return false;
+    }
 }
 
 function sanitizeCustomData(raw, eventName) {
@@ -55,8 +134,14 @@ function sanitizeCustomData(raw, eventName) {
 }
 
 exports.handler = async function (event) {
+    const allowedHosts = getAllowedHosts();
+    const requestOrigin = getHeader(event.headers, 'origin');
+    const corsOrigin = (requestOrigin && isAllowedSourceUrl(requestOrigin, allowedHosts))
+        ? requestOrigin
+        : 'https://rashaa-quz.netlify.app';
+
     const corsHeaders = {
-        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Origin': corsOrigin,
         'Access-Control-Allow-Headers': 'Content-Type',
         'Access-Control-Allow-Methods': 'POST, OPTIONS',
         'Content-Type': 'application/json; charset=utf-8'
@@ -77,6 +162,7 @@ exports.handler = async function (event) {
     const ACCESS_TOKEN = (process.env.META_CAPI_TOKEN || '').trim();
     const PIXEL_ID = (process.env.META_PIXEL_ID || '1372682687625290').trim();
     const TEST_EVENT_CODE = (process.env.META_TEST_EVENT_CODE || '').trim();
+    const GRAPH_VERSION = (process.env.META_GRAPH_VERSION || 'v25.0').trim();
 
     if (!ACCESS_TOKEN) {
         return {
@@ -107,18 +193,65 @@ exports.handler = async function (event) {
     }
 
     const headers = event.headers || {};
-    const rawForwarded = getHeader(headers, 'x-forwarded-for');
-    const clientIp =
-        getHeader(headers, 'x-nf-client-connection-ip') ||
-        (rawForwarded ? rawForwarded.split(',')[0].trim() : '') ||
-        getHeader(headers, 'client-ip');
     const clientUserAgent = getHeader(headers, 'user-agent');
+    if (!clientUserAgent || BOT_UA_REGEX.test(clientUserAgent)) {
+        return {
+            statusCode: 200,
+            headers: corsHeaders,
+            body: JSON.stringify({ ok: true, skipped: 'bot_or_missing_ua' })
+        };
+    }
+
+    const rawSourceUrl = typeof body.event_source_url === 'string' ? body.event_source_url.trim().slice(0, 1000) : '';
+    const candidateUrl = rawSourceUrl || requestOrigin || getHeader(headers, 'referer');
+    if (candidateUrl && !isAllowedSourceUrl(candidateUrl, allowedHosts)) {
+        return {
+            statusCode: 200,
+            headers: corsHeaders,
+            body: JSON.stringify({ ok: true, skipped: 'non_production_host' })
+        };
+    }
+    const eventSourceUrl = isAllowedSourceUrl(rawSourceUrl, allowedHosts)
+        ? rawSourceUrl
+        : 'https://rashaa-quz.netlify.app/';
+
+    const clientIp = cleanClientIp(headers);
+    const geo = parseNetlifyGeo(headers);
+    const rawUser = (body.user_data && typeof body.user_data === 'object' && !Array.isArray(body.user_data))
+        ? body.user_data
+        : {};
 
     const userData = {};
     if (clientIp) userData.client_ip_address = clientIp;
-    if (clientUserAgent) userData.client_user_agent = clientUserAgent;
+    userData.client_user_agent = clientUserAgent;
     if (typeof body.fbp === 'string' && body.fbp.trim()) userData.fbp = body.fbp.trim();
     if (typeof body.fbc === 'string' && body.fbc.trim()) userData.fbc = body.fbc.trim();
+
+    const em = normText(rawUser.em || rawUser.email || body.email);
+    const ph = normPhone(rawUser.ph || rawUser.phone || body.phone);
+    const fn = normText(rawUser.fn || rawUser.first_name || rawUser.firstName || body.first_name);
+    const ln = normText(rawUser.ln || rawUser.last_name || rawUser.lastName || body.last_name);
+    const ge = normText(rawUser.ge || rawUser.gender || body.gender);
+    const db = String(rawUser.db || rawUser.dob || '').replace(/\D/g, '');
+    const ct = normCity(rawUser.ct || rawUser.city || body.city || geo.city || '');
+    const st = normText(rawUser.st || rawUser.state || body.state || (geo.subdivision && geo.subdivision.code) || '');
+    const zp = normText(rawUser.zp || rawUser.zip || body.zip || geo.postalCode || '').replace(/[^a-z0-9]/g, '');
+    const countryCode = normText(
+        rawUser.country || body.country || (geo.country && geo.country.code) || getHeader(headers, 'x-country') || 'iq'
+    );
+    const externalId = normText(rawUser.external_id || rawUser.externalId || body.external_id || body.externalId || '');
+
+    if (em) userData.em = [hashIfNeeded(em)];
+    if (ph) userData.ph = [hashIfNeeded(ph)];
+    if (fn) userData.fn = [hashIfNeeded(fn)];
+    if (ln) userData.ln = [hashIfNeeded(ln)];
+    if (ge === 'm' || ge === 'f') userData.ge = [hashIfNeeded(ge)];
+    if (db.length === 8) userData.db = [hashIfNeeded(db)];
+    if (ct) userData.ct = [hashIfNeeded(ct)];
+    if (st) userData.st = [hashIfNeeded(st)];
+    if (zp) userData.zp = [hashIfNeeded(zp)];
+    if (/^[a-z]{2}$/.test(countryCode)) userData.country = [hashIfNeeded(countryCode)];
+    if (externalId) userData.external_id = [hashIfNeeded(externalId)];
 
     const nowSec = Math.floor(Date.now() / 1000);
     const reqTime = Number(body.event_time);
@@ -130,10 +263,6 @@ exports.handler = async function (event) {
     const eventId = (typeof body.event_id === 'string' && body.event_id.trim())
         ? body.event_id.trim().slice(0, 128)
         : `rasha_srv_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-
-    const eventSourceUrl = (typeof body.event_source_url === 'string' && /^https?:\/\//i.test(body.event_source_url.trim()))
-        ? body.event_source_url.trim().slice(0, 1000)
-        : 'https://rashaa-quz.netlify.app/';
 
     const customData = sanitizeCustomData(body.custom_data, eventName);
 
@@ -155,7 +284,7 @@ exports.handler = async function (event) {
     }
 
     try {
-        const graphUrl = `https://graph.facebook.com/v21.0/${encodeURIComponent(PIXEL_ID)}/events?access_token=${encodeURIComponent(ACCESS_TOKEN)}`;
+        const graphUrl = `https://graph.facebook.com/${encodeURIComponent(GRAPH_VERSION)}/${encodeURIComponent(PIXEL_ID)}/events?access_token=${encodeURIComponent(ACCESS_TOKEN)}`;
         const metaRes = await fetch(graphUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
