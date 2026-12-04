@@ -2620,47 +2620,80 @@
         return firebaseRuntime;
     }
 
+    const CATALOG_CLIENT_CACHE_TTL_MS = 2 * 60 * 60 * 1000; // ساعتان على جهاز الزائر
+
+    function applyLoadedCatalogData(loadedPerfumes, rawCfg) {
+        if (Array.isArray(loadedPerfumes) && loadedPerfumes.length > 0) {
+            storePerfumes = loadedPerfumes;
+            try { localStorage.setItem('rasha_chk_perfumes_v1', JSON.stringify(storePerfumes)); } catch {}
+        }
+        if (rawCfg && typeof rawCfg === 'object' && Object.keys(rawCfg).length > 0) {
+            const d = rawCfg;
+            storeConfig = {
+                whatsapp: String(d.whatsapp || '9647760955828'),
+                deliveryFee: QUIZ_DELIVERY_FEE,
+                freeDeliveryEnabled: Boolean(d.freeDeliveryEnabled),
+                freeDeliveryThreshold: Number.isFinite(Number(d.freeDeliveryThreshold)) ? Math.max(0, Number(d.freeDeliveryThreshold)) : 0,
+                quizPicks: d.quizPicks && typeof d.quizPicks === 'object' ? d.quizPicks : {},
+                quizBundleSettings: {
+                    discountPercent: Number.isFinite(Number(d.quizBundleSettings?.discountPercent)) ? Number(d.quizBundleSettings.discountPercent) : 10,
+                    testerBundlePrice: Number.isFinite(Number(d.quizBundleSettings?.testerBundlePrice)) ? Number(d.quizBundleSettings.testerBundlePrice) : 12000,
+                    freeDeliveryFor30ml: Boolean(d.quizBundleSettings?.freeDeliveryFor30ml)
+                }
+            };
+            WHATSAPP_NUMBER = storeConfig.whatsapp;
+            try { localStorage.setItem('rasha_chk_config_v1', JSON.stringify(storeConfig)); } catch {}
+        }
+        try { localStorage.setItem('rasha_chk_catalog_ts_v1', String(Date.now())); } catch {}
+        if (document.getElementById('resultScreen')?.classList.contains('active')) {
+            renderResultScreen();
+        }
+    }
+
     async function loadStoreDataFromFirebase() {
+        // 1. إذا كان كاش المتصفح حديثاً (أقل من ساعتين) نستخدمه فوراً بـ 0 استعلامات
         try {
-            const { db, fsMod } = await ensureFirebaseRuntime();
-            const [perfSnap, cfgSnap] = await Promise.all([
-                fsMod.getDocs(fsMod.collection(db, 'perfumes')),
-                fsMod.getDoc(fsMod.doc(db, 'store_settings', 'config'))
-            ]);
-
-            const loadedPerfumes = [];
-            perfSnap.forEach(docSnap => {
-                loadedPerfumes.push({ id: docSnap.id, ...docSnap.data() });
-            });
-            if (loadedPerfumes.length > 0) {
-                storePerfumes = loadedPerfumes;
-                try { localStorage.setItem('rasha_chk_perfumes_v1', JSON.stringify(storePerfumes)); } catch {}
+            const lastTs = Number(localStorage.getItem('rasha_chk_catalog_ts_v1') || '0');
+            const cachedP = localStorage.getItem('rasha_chk_perfumes_v1');
+            if (cachedP && lastTs > 0 && (Date.now() - lastTs) < CATALOG_CLIENT_CACHE_TTL_MS) {
+                return;
             }
+        } catch {}
 
-            if (cfgSnap.exists()) {
-                const d = cfgSnap.data();
-                storeConfig = {
-                    whatsapp: String(d.whatsapp || '9647760955828'),
-                    deliveryFee: QUIZ_DELIVERY_FEE,
-                    freeDeliveryEnabled: Boolean(d.freeDeliveryEnabled),
-                    freeDeliveryThreshold: Number.isFinite(Number(d.freeDeliveryThreshold)) ? Math.max(0, Number(d.freeDeliveryThreshold)) : 0,
-                    quizPicks: d.quizPicks && typeof d.quizPicks === 'object' ? d.quizPicks : {},
-                    quizBundleSettings: {
-                        discountPercent: Number.isFinite(Number(d.quizBundleSettings?.discountPercent)) ? Number(d.quizBundleSettings.discountPercent) : 10,
-                        testerBundlePrice: Number.isFinite(Number(d.quizBundleSettings?.testerBundlePrice)) ? Number(d.quizBundleSettings.testerBundlePrice) : 12000,
-                        freeDeliveryFor30ml: Boolean(d.quizBundleSettings?.freeDeliveryFor30ml)
-                    }
-                };
-                WHATSAPP_NUMBER = storeConfig.whatsapp;
-                try { localStorage.setItem('rasha_chk_config_v1', JSON.stringify(storeConfig)); } catch {}
+        // 2. القراءة من دالة Netlify المخزّنة على CDN (تخفّض قراءات Firebase بنسبة ~99%)
+        try {
+            const res = await fetch('/.netlify/functions/store-catalog', { method: 'GET' });
+            if (res.ok) {
+                const payload = await res.json();
+                if (payload && payload.ok && Array.isArray(payload.perfumes) && payload.perfumes.length > 0) {
+                    applyLoadedCatalogData(payload.perfumes, payload.config);
+                    return;
+                }
             }
+        } catch (cdnErr) {
+            console.warn('CDN catalog proxy skipped, checking fallback:', cdnErr);
+        }
 
-            // تحديث شاشة النتيجة فوراً إذا كان المستخدم عليها بالفعل
-            if (document.getElementById('resultScreen')?.classList.contains('active')) {
-                renderResultScreen();
+        // 3. لا نضغط على Firestore مباشرة إذا كان لدينا كاش محلي سابق صالح للعرض
+        try {
+            const hasLocal = localStorage.getItem('rasha_chk_perfumes_v1');
+            if (hasLocal) return;
+        } catch {}
+
+        // 4. احتياطي فقط في حال فتح الملف محلياً بدون خادم Netlify
+        if (window.location.protocol === 'file:' || window.location.hostname === 'localhost') {
+            try {
+                const { db, fsMod } = await ensureFirebaseRuntime();
+                const [perfSnap, cfgSnap] = await Promise.all([
+                    fsMod.getDocs(fsMod.collection(db, 'perfumes')),
+                    fsMod.getDoc(fsMod.doc(db, 'store_settings', 'config'))
+                ]);
+                const loadedPerfumes = [];
+                perfSnap.forEach(docSnap => loadedPerfumes.push({ id: docSnap.id, ...docSnap.data() }));
+                applyLoadedCatalogData(loadedPerfumes, cfgSnap.exists() ? cfgSnap.data() : null);
+            } catch (err) {
+                console.warn('Local Firestore fallback skipped:', err);
             }
-        } catch (err) {
-            console.warn('Quiz Firestore background sync skipped (using cache/fallback):', err);
         }
     }
 

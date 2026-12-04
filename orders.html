@@ -496,13 +496,18 @@
 
     async function loadCatalogPerfumesForAutocomplete() {
         try {
-            const snap = await getDocs(collection(db, 'perfumes'));
-            const list = [];
-            snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-            catalogPerfumes = list;
-            const dl = document.getElementById('storePerfumesDatalist');
-            if (dl) {
-                dl.innerHTML = list.map(p => `<option value="${escapeHtml(p.name || '')}"></option>`).join('');
+            // سحب قائمة العطور من الكاش السريع (0 قراءات على Firebase)
+            const res = await fetch('/.netlify/functions/store-catalog');
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.ok && Array.isArray(data.perfumes)) {
+                    catalogPerfumes = data.perfumes;
+                    const dl = document.getElementById('storePerfumesDatalist');
+                    if (dl) {
+                        dl.innerHTML = catalogPerfumes.map(p => `<option value="${escapeHtml(p.name || '')}"></option>`).join('');
+                    }
+                    return;
+                }
             }
         } catch (e) {}
     }
@@ -928,7 +933,7 @@
     };
 
     function startLiveOrdersListener() {
-        const q = query(collection(db, 'quiz_orders'), orderBy('createdAtMs', 'desc'), limit(200));
+        const q = query(collection(db, 'quiz_orders'), orderBy('createdAtMs', 'desc'), limit(60));
         onSnapshot(q, (snap) => {
             document.getElementById('firestoreErrorBanner').classList.add('hidden');
             const freshList = [];
