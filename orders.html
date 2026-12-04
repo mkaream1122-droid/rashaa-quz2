@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>طلبات عطور رَشّة — لوحة التجهيز المباشرة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            background: #F6F4EE;
+            color: #16323A;
+            margin: 0;
+            padding: 0;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 800;
+        }
+        .status-new { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+        .status-contacted { background: #E0F2FE; color: #075985; border: 1px solid #38BDF8; }
+        .status-confirmed { background: #DCFCE7; color: #166534; border: 1px solid #22C55E; }
+        .status-cancelled { background: #FEE2E2; color: #991B1B; border: 1px solid #F87171; }
+
+        .source-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        .src-quiz { background: #EFFAFB; color: #00707D; border: 1px solid rgba(6, 182, 196, 0.35); }
+        .src-wa { background: #ECFDF5; color: #15803D; border: 1px solid #86EFAC; }
+        .src-ig { background: #FDF2F8; color: #BE185D; border: 1px solid #F9A8D4; }
+        .src-other { background: #FFFBF0; color: #9A6C06; border: 1px solid rgba(229, 169, 26, 0.45); }
+
+        @keyframes pulseNewCard {
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 196, 0.45); }
+            70% { box-shadow: 0 0 0 10px rgba(6, 182, 196, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 196, 0); }
+        }
+        .order-card-fresh {
+            animation: pulseNewCard 1.5s ease-out 3;
+            border-color: #06B6C4 !important;
+        }
+        .filter-pill {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            border: 1px solid #D5E2E6;
+            background: #FFFFFF;
+            color: #486069;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .filter-pill.active {
+            background: #007684;
+            color: #FFFFFF;
+            border-color: #007684;
+        }
+        .manual-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(22, 50, 58, 0.56);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow-y: auto;
+        }
+        .manual-modal-backdrop.open { display: flex; }
+        .manual-input {
+            width: 100%;
+            border: 1.5px solid #D3E0E4;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #16323A;
+            background: #FFFFFF;
+            outline: none;
+            font-family: inherit;
+        }
+        .manual-input:focus {
+            border-color: #06B6C4;
+            box-shadow: 0 0 0 3px rgba(6, 182, 196, 0.14);
+        }
+        .choice-chip {
+            padding: 6px 11px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            border: 1.5px solid #D5E2E6;
+            background: #FAFBFB;
+            color: #486069;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .choice-chip.active {
+            background: #007684;
+            border-color: #007684;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- شاشة قفل الموظفين السريعة (PIN) -->
+    <div id="pinGate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#F6F4EE]">
+        <div class="w-full max-w-sm bg-white rounded-3xl border border-[#16323A]/10 shadow-xl p-6 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-[#EFFAFB] border border-[#06B6C4]/35 text-[#007684] flex items-center justify-center text-2xl font-black">
+                🔐
+            </div>
+            <div>
+                <h1 class="text-lg font-black text-[#16323A] m-0">لوحة طلبات عطور رَشّة</h1>
+                <p class="text-xs font-bold text-[#5C727A] mt-1 mb-0">أدخل رمز الموظفين لفتح الطلبات المباشرة</p>
+            </div>
+            <form onsubmit="verifyPin(event)" class="space-y-3">
+                <input id="pinInput" type="password" inputmode="numeric" maxlength="8" dir="ltr"
+                       placeholder="رمز الدخول"
+                       class="w-full text-center text-xl tracking-[0.35em] font-black py-3 px-4 rounded-xl border border-[#C9D9DE] focus:border-[#06B6C4] outline-none bg-[#FAFBFB]" />
+                <p id="pinError" class="hidden text-xs font-bold text-red-600 m-0">الرمز غير صحيح، حاول مرة ثانية.</p>
+                <button type="submit"
+                        class="w-full py-3 rounded-xl bg-[#007684] hover:bg-[#0494A1] text-white font-extrabold text-sm cursor-pointer border-0">
+                    دخول للوحة الطلبات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- واجهة لوحة الطلبات المباشرة -->
+    <div id="dashboardApp" class="hidden max-w-5xl mx-auto px-3 sm:px-5 py-4 pb-16 space-y-4">
+
+        <!-- الشريط العلوي -->
+        <header class="bg-white rounded-2xl border border-[#16323A]/10 shadow-xs p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#EFFAFB] border border-[#06B6C4]/35 text-[#007684] flex items-center justify-center text-xl">
+                    📦
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-black text-[#16323A] m-0">طلبات عطور رَشّة المباشرة</h1>
+                        <span id="liveDot" class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> مباشر
+                        </span>
+                    </div>
+                    <p class="text-xs font-bold text-[#5C727A] m-0 mt-0.5">تظهر الطلبات فوراً مع إمكانية إضافة طلبات واتساب والخارجي</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openManualOrderModal()"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#007684] hover:bg-[#0494A1] text-white border-0 cursor-pointer shadow-xs">
+                    + إضافة طلب يدوي
+                </button>
+                <button id="soundToggleBtn" type="button" onclick="toggleSoundAlert()"
+                        class="px-3 py-2 rounded-xl text-xs font-extrabold border border-[#06B6C4]/40 bg-[#EFFAFB] text-[#00707D] cursor-pointer">
+                    🔔 الصوت: مفعّل
+                </button>
+                <button id="notifPermBtn" type="button" onclick="requestBrowserNotifications()"
+                        class="px-3 py-2 rounded-xl text-xs font-extrabold border border-[#D5E2E6] bg-white text-[#36525C] cursor-pointer">
+                    📲 إشعارات الجهاز
+                </button>
+                <button type="button" onclick="testAlertChime()"
+                        class="px-3 py-2 rounded-xl text-xs font-bold border border-[#D5E2E6] bg-white text-[#5C727A] cursor-pointer">
+                    تجربة الصوت
+                </button>
+            </div>
+        </header>
+
+        <!-- بطاقات الإحصائيات السريعة -->
+        <section class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="bg-white rounded-2xl border border-[#16323A]/10 p-3.5 text-center">
+                <div class="text-[11px] font-bold text-[#5C727A]">طلبات جديدة (بانتظار التأكيد)</div>
+                <div id="statNewCount" class="text-2xl font-black text-[#B88007] mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-[#16323A]/10 p-3.5 text-center">
+                <div class="text-[11px] font-bold text-[#5C727A]">الطلبات المثبّتة</div>
+                <div id="statConfirmedCount" class="text-2xl font-black text-[#15803D] mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-[#16323A]/10 p-3.5 text-center">
+                <div class="text-[11px] font-bold text-[#5C727A]">إجمالي المبيعات المثبّتة</div>
+                <div id="statConfirmedTotal" class="text-lg sm:text-xl font-black text-[#00707D] mt-1">0 د.ع</div>
+            </div>
+        </section>
+
+        <!-- شريط البحث والفلترة -->
+        <section class="bg-white rounded-2xl border border-[#16323A]/10 p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                <button type="button" class="filter-pill active" data-filter="all" onclick="setStatusFilter('all', this)">الكل</button>
+                <button type="button" class="filter-pill" data-filter="new" onclick="setStatusFilter('new', this)">جديد</button>
+                <button type="button" class="filter-pill" data-filter="contacted" onclick="setStatusFilter('contacted', this)">تم التواصل</button>
+                <button type="button" class="filter-pill" data-filter="confirmed" onclick="setStatusFilter('confirmed', this)">تم التثبيت</button>
+                <button type="button" class="filter-pill" data-filter="cancelled" onclick="setStatusFilter('cancelled', this)">ملغي</button>
+            </div>
+            <input id="searchInput" type="search" oninput="renderOrdersList()"
+                   placeholder="بحث برقم الهاتف أو رقم الطلب أو العنوان أو المصدر..."
+                   class="sm:w-72 px-3.5 py-2 rounded-xl border border-[#D5E2E6] text-xs font-bold outline-none focus:border-[#06B6C4] bg-[#FAFBFB]" />
+        </section>
+
+        <!-- رسالة تنبيه في حال لم تُفعّل قواعد Firestore بعد -->
+        <div id="firestoreErrorBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-4 text-xs font-bold leading-relaxed space-y-1.5">
+            <div class="font-black text-sm">⚠️ تنبيه اتصال قاعدة البيانات (Firebase Rules)</div>
+            <div id="firestoreErrorText"></div>
+        </div>
+
+        <!-- قائمة الطلبات -->
+        <main id="ordersContainer" class="space-y-3">
+            <div class="bg-white rounded-2xl border border-[#16323A]/10 p-8 text-center text-sm font-bold text-[#5C727A]">
+                جاري الاتصال المباشر بالطلبات...
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة إضافة بطاقة طلب يدوياً (لطلبات الواتساب أو الطلبات الخارجية) -->
+    <div id="manualOrderModal" class="manual-modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target.id==='manualOrderModal') closeManualOrderModal()">
+        <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden my-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-4 bg-[#F8FBFB] border-b border-[#E3EEF1]">
+                <div>
+                    <h2 class="text-base font-black text-[#16323A] m-0">إضافة بطاقة طلب جديدة (يدوي)</h2>
+                    <p class="text-[11px] font-bold text-[#5C727A] m-0 mt-0.5">لتسجيل طلبات الواتساب أو إنستغرام أو الطلبات الخارجية بنفس اللوحة</p>
+                </div>
+                <button type="button" onclick="closeManualOrderModal()"
+                        class="w-9 h-9 rounded-xl bg-white border border-[#DCE7EB] text-[#486069] font-black text-lg cursor-pointer">×</button>
+            </div>
+
+            <form id="manualOrderForm" onsubmit="submitManualOrder(event)" class="p-5 space-y-3.5 max-h-[82dvh] overflow-y-auto">
+                <!-- مصدر الطلب -->
+                <div>
+                    <label class="block text-xs font-extrabold text-[#16323A] mb-1.5">مصدر الطلب</label>
+                    <div class="flex flex-wrap gap-1.5" id="manualSourceChips">
+                        <button type="button" class="choice-chip active" data-val="واتساب" onclick="selectManualSource('واتساب', this)">واتساب</button>
+                        <button type="button" class="choice-chip" data-val="إنستغرام" onclick="selectManualSource('إنستغرام', this)">إنستغرام</button>
+                        <button type="button" class="choice-chip" data-val="مكالمة" onclick="selectManualSource('مكالمة', this)">مكالمة</button>
+                        <button type="button" class="choice-chip" data-val="طلب خارجي" onclick="selectManualSource('طلب خارجي', this)">طلب خارجي</button>
+                    </div>
+                </div>
+
+                <!-- اسم العطر أو تفاصيل الطلب -->
+                <div>
+                    <label for="mTitleInput" class="block text-xs font-extrabold text-[#16323A] mb-1">العطر / تفاصيل الطلب <span class="text-red-500">*</span></label>
+                    <input id="mTitleInput" type="text" list="storePerfumesDatalist" required
+                           oninput="handleManualPerfumePick()"
+                           placeholder="اكتب اسم العطر أو اختر من القائمة (أو عرض 3 عطور...)"
+                           class="manual-input" />
+                    <datalist id="storePerfumesDatalist"></datalist>
+                </div>
+
+                <!-- الحجم -->
+                <div>
+                    <label for="mSizeInput" class="block text-xs font-extrabold text-[#16323A] mb-1.5">الحجم / الكمية</label>
+                    <div class="flex flex-wrap gap-1.5 mb-2" id="manualSizeChips">
+                        <button type="button" class="choice-chip" onclick="selectManualSize('10 مل تستر', this)">10 مل تستر</button>
+                        <button type="button" class="choice-chip active" onclick="selectManualSize('30 مل', this)">30 مل</button>
+                        <button type="button" class="choice-chip" onclick="selectManualSize('50 مل', this)">50 مل</button>
+                        <button type="button" class="choice-chip" onclick="selectManualSize('100 مل', this)">100 مل</button>
+                        <button type="button" class="choice-chip" onclick="selectManualSize('عرض 3 عطور', this)">عرض 3 عطور</button>
+                    </div>
+                    <input id="mSizeInput" type="text" value="30 مل" class="manual-input" />
+                </div>
+
+                <!-- السعر والتوصيل -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="mSubtotalInput" class="block text-xs font-extrabold text-[#16323A] mb-1">سعر الطلب (د.ع) <span class="text-red-500">*</span></label>
+                        <input id="mSubtotalInput" type="number" inputmode="numeric" min="0" step="500" required
+                               oninput="recalcManualTotal()" placeholder="25000" class="manual-input" dir="ltr" />
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="mDeliveryInput" class="text-xs font-extrabold text-[#16323A]">التوصيل (د.ع)</label>
+                            <button type="button" onclick="toggleManualFreeDelivery()"
+                                    class="text-[11px] font-extrabold text-[#007684] bg-transparent border-0 cursor-pointer p-0 underline">
+                                تبديل مجاني / 3000
+                            </button>
+                        </div>
+                        <input id="mDeliveryInput" type="number" inputmode="numeric" min="0" step="500" value="3000"
+                               oninput="recalcManualTotal()" class="manual-input" dir="ltr" />
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-[#F7FAFA] border border-[#E3EEF1] rounded-xl px-3.5 py-2.5 text-xs">
+                    <span class="font-bold text-[#486069]">المجموع النهائي عند الاستلام:</span>
+                    <span id="mTotalPreview" class="text-base font-black text-[#00707D]">3,000 د.ع</span>
+                </div>
+
+                <!-- العنوان ورقم الهاتف (بدون اسم) -->
+                <div>
+                    <label for="mAddressInput" class="block text-xs font-extrabold text-[#16323A] mb-1">العنوان الكامل <span class="text-red-500">*</span></label>
+                    <input id="mAddressInput" type="text" required placeholder="المحافظة - المنطقة - أقرب نقطة دالة" class="manual-input" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="mPhoneInput" class="block text-xs font-extrabold text-[#16323A] mb-1">رقم الهاتف <span class="text-red-500">*</span></label>
+                        <input id="mPhoneInput" type="tel" inputmode="tel" dir="ltr" required placeholder="07XXXXXXXXX" class="manual-input text-left" />
+                    </div>
+                    <div>
+                        <label for="mStatusSelect" class="block text-xs font-extrabold text-[#16323A] mb-1">حالة الطلب</label>
+                        <select id="mStatusSelect" class="manual-input">
+                            <option value="confirmed" selected>تم التثبيت ✓</option>
+                            <option value="new">جديد (بانتظار التأكيد)</option>
+                            <option value="contacted">تم التواصل</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ملاحظة اختيارية -->
+                <div>
+                    <label for="mNoteInput" class="block text-xs font-extrabold text-[#16323A] mb-1">ملاحظة للتجهيز أو التوصيل (اختياري)</label>
+                    <input id="mNoteInput" type="text" placeholder="مثال: تغليف هدية / عطور إضافية / وقت التوصيل..." class="manual-input" />
+                </div>
+
+                <!-- إرسال لـ Meta CAPI -->
+                <label class="flex items-start gap-2.5 bg-[#EFFAFB] border border-[#06B6C4]/30 rounded-xl p-3 cursor-pointer">
+                    <input id="mSendCapiCheck" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-[#007684]" />
+                    <span class="text-[11px] font-bold text-[#16323A] leading-relaxed">
+                        إرسال هذا الطلب كعملية شراء مؤكدة إلى <strong>Meta CAPI</strong> (برقم الهاتف والمدينة مشفّرين لتقوية خوارزمية الإعلانات)
+                    </span>
+                </label>
+
+                <p id="mFormError" class="hidden text-xs font-bold text-red-600 m-0"></p>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <button id="mSubmitBtn" type="submit"
+                            class="flex-1 py-3 rounded-xl bg-[#007684] hover:bg-[#0494A1] text-white font-extrabold text-sm border-0 cursor-pointer">
+                        حفظ وإضافة بطاقة الطلب
+                    </button>
+                    <button type="button" onclick="closeManualOrderModal()"
+                            class="px-4 py-3 rounded-xl bg-[#F4F7F8] text-[#486069] font-extrabold text-sm border border-[#D5E2E6] cursor-pointer">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- رسالة نسخ سريعة (Toast) -->
+    <div id="toastBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-[#007684] text-white text-xs font-extrabold shadow-lg"></div>
+
+<script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+        initializeFirestore, getFirestore, collection, query, orderBy, limit, onSnapshot, getDocs, addDoc, doc, updateDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // إعدادات سريعة للمالك — يمكنك تغيير رمز الموظفين من هنا
+    // =========================================================================
+    const STAFF_PIN = '1414';
+
+    const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBE227UJLYaNAayo4v9JyxwxA9YRBq20lY",
+        authDomain: "rasha14-cc7ac.firebaseapp.com",
+        projectId: "rasha14-cc7ac",
+        storageBucket: "rasha14-cc7ac.firebasestorage.app",
+        messagingSenderId: "716397985198",
+        appId: "1:716397985198:web:25aac9807e507928e2dc3f"
+    };
+
+    const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
+    let db;
+    try {
+        db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+    } catch {
+        db = getFirestore(app);
+    }
+
+    let allOrders = [];
+    let catalogPerfumes = [];
+    let currentFilter = 'all';
+    let manualSource = 'واتساب';
+    let soundEnabled = true;
+    let initialLoadComplete = false;
+    const knownOrderIds = new Set();
+
+    function showToast(msg) {
+        const el = document.getElementById('toastBar');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function formatIQD(num) {
+        return `${Math.max(0, Math.round(Number(num) || 0)).toLocaleString('en-US')} د.ع`;
+    }
+
+    function normalizeDigitsToWestern(str) {
+        return String(str || '')
+            .replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)])
+            .replace(/[۰-۹]/g, d => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]);
+    }
+
+    function parseIraqPhone(rawInput) {
+        const ascii = normalizeDigitsToWestern(rawInput);
+        let digits = ascii.replace(/\D+/g, '');
+        if (digits.startsWith('00')) digits = digits.slice(2);
+        if (digits.length === 11 && digits.startsWith('07')) {
+            return { valid: true, display: digits, intl: '964' + digits.slice(1) };
+        }
+        if (digits.length === 10 && digits.startsWith('7')) {
+            return { valid: true, display: '0' + digits, intl: '964' + digits };
+        }
+        if (digits.length === 13 && digits.startsWith('9647')) {
+            return { valid: true, display: '0' + digits.slice(3), intl: digits };
+        }
+        return { valid: false, display: digits, intl: '' };
+    }
+
+    function detectIraqCity(addressText) {
+        const text = String(addressText || '').trim().toLowerCase();
+        const cityMap = [
+            [/بغداد|الكرخ|الرصافة|المنصور|الكرادة|الاعظمية|الأعظمية|الدورة|زيونة|بغداد الجديدة|الكاظمية|الشعب|الصدر|الغزالية|اليرموك|العامرية|الجادرية|baghdad/, 'baghdad'],
+            [/البصرة|بصرة|العشار|الزبير|الفاو|basra/, 'basra'],
+            [/اربيل|أربيل|إربيل|هولير|erbil/, 'erbil'],
+            [/النجف|نجف|الكوفة|كوفة|najaf/, 'najaf'],
+            [/كربلاء|كربلا|karbala/, 'karbala'],
+            [/الموصل|موصل|نينوى|mosul/, 'mosul'],
+            [/السليمانية|سليمانية|sulaymaniyah/, 'sulaymaniyah'],
+            [/كركوك|kirkuk/, 'kirkuk'],
+            [/الحلة|حلة|بابل|hillah|babylon/, 'hillah'],
+            [/الناصرية|ناصرية|ذي قار|nasiriyah/, 'nasiriyah'],
+            [/العمارة|عمارة|ميسان|amarah/, 'amarah'],
+            [/الكوت|كوت|واسط|kut/, 'kut'],
+            [/الديوانية|ديوانية|القادسية|diwaniyah/, 'diwaniyah'],
+            [/السماوة|سماوة|المثنى|samawah/, 'samawah'],
+            [/الرمادي|رمادي|الانبار|الأنبار|الفلوجة|فلوجة|ramadi/, 'ramadi'],
+            [/تكريت|صلاح الدين|سامراء|tikrit/, 'tikrit'],
+            [/بعقوبة|ديالى|baqubah/, 'baqubah'],
+            [/دهوك|زاخو|duhok/, 'duhok']
+        ];
+        for (const [rx, slug] of cityMap) {
+            if (rx.test(text)) return slug;
+        }
+        return '';
+    }
+
+    function playNewOrderChime() {
+        if (!soundEnabled) return;
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const notes = [880, 1174.66, 1318.51];
+            notes.forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                const start = ctx.currentTime + i * 0.12;
+                gain.gain.setValueAtTime(0.001, start);
+                gain.gain.exponentialRampToValueAtTime(0.22, start + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(start);
+                osc.stop(start + 0.36);
+            });
+        } catch (e) {}
+    }
+
+    function fireBrowserNotification(order) {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        try {
+            new Notification(`طلب جديد ${order.orderId} — عطور رَشّة`, {
+                body: `${order.title} (${order.size}) | ${formatIQD(order.totalIQD)} | ${order.phone}`,
+                tag: order.orderId
+            });
+        } catch (e) {}
+    }
+
+    async function loadCatalogPerfumesForAutocomplete() {
+        try {
+            const snap = await getDocs(collection(db, 'perfumes'));
+            const list = [];
+            snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+            catalogPerfumes = list;
+            const dl = document.getElementById('storePerfumesDatalist');
+            if (dl) {
+                dl.innerHTML = list.map(p => `<option value="${escapeHtml(p.name || '')}"></option>`).join('');
+            }
+        } catch (e) {}
+    }
+
+    window.testAlertChime = function () {
+        playNewOrderChime();
+        showToast('تم تشغيل نغمة التنبيه بنجاح 🔔');
+    };
+
+    window.toggleSoundAlert = function () {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById('soundToggleBtn');
+        btn.textContent = soundEnabled ? '🔔 الصوت: مفعّل' : '🔕 الصوت: صامت';
+        if (soundEnabled) playNewOrderChime();
+    };
+
+    window.requestBrowserNotifications = async function () {
+        if (!('Notification' in window)) {
+            showToast('المتصفح لا يدعم إشعارات الجهاز');
+            return;
+        }
+        const perm = await Notification.requestPermission();
+        const btn = document.getElementById('notifPermBtn');
+        if (perm === 'granted') {
+            btn.textContent = '✅ إشعارات الجهاز مفعّلة';
+            showToast('تم تفعيل إشعارات الجهاز الفورية');
+        } else {
+            showToast('لم يتم السماح بالإشعارات من إعدادات المتصفح');
+        }
+    };
+
+    window.setStatusFilter = function (filterKey, btnEl) {
+        currentFilter = filterKey;
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        renderOrdersList();
+    };
+
+    window.copyText = async function (txt, label) {
+        try {
+            await navigator.clipboard.writeText(txt);
+            showToast(`تم نسخ ${label}`);
+        } catch {
+            showToast('تعذر النسخ التلقائي');
+        }
+    };
+
+    window.copyCourierSlip = function (orderId, title, size, totalIQD, address, phone, note) {
+        const lines = [
+            `طلب رَشّة (${orderId})`,
+            `الطلب: ${title} — ${size}`,
+            `المجموع مع التوصيل: ${formatIQD(totalIQD)}`,
+            `العنوان: ${address}`,
+            `الهاتف: ${phone}`
+        ];
+        if (note) lines.push(`ملاحظة: ${note}`);
+        window.copyText(lines.join('\n'), 'بطاقة التوصيل كاملة');
+    };
+
+    window.updateOrderStatus = async function (docId, newStatus) {
+        try {
+            await updateDoc(doc(db, 'quiz_orders', docId), {
+                status: newStatus,
+                updatedAtMs: Date.now()
+            });
+            const names = { new: 'جديد', contacted: 'تم التواصل', confirmed: 'تم التثبيت', cancelled: 'ملغي' };
+            showToast(`تم تحديث الحالة إلى: ${names[newStatus] || newStatus}`);
+        } catch (err) {
+            showToast('تعذر تحديث الحالة — تأكد من صلاحيات Firestore');
+        }
+    };
+
+    // رسالة تأكيد واتساب نظيفة بدون طلب الاسم نهائياً
+    window.openWhatsAppConfirm = function (docId, phoneIntl, orderId, title, size, totalIQD, address, currentStatus) {
+        const msg =
+`مرحباً بك من عطور رَشّة ✨
+تم استلام طلبك رقم ${orderId}:
+• الطلب: ${title} (${size})
+• المجموع مع التوصيل: ${formatIQD(totalIQD)} (الدفع عند الاستلام)
+• العنوان: ${address}
+
+يرجى الرد بكلمة (تم) لتأكيد تثبيت الطلب والتجهيز.`;
+        window.open(`https://wa.me/${encodeURIComponent(phoneIntl)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        if (currentStatus === 'new') {
+            window.updateOrderStatus(docId, 'contacted');
+        }
+    };
+
+    // =========================================================================
+    // نافذة إضافة الطلب اليدوي (واتساب / إنستغرام / مكالمة / خارجي)
+    // =========================================================================
+    window.openManualOrderModal = function () {
+        document.getElementById('manualOrderForm').reset();
+        document.getElementById('mSizeInput').value = '30 مل';
+        document.getElementById('mDeliveryInput').value = '3000';
+        document.getElementById('mStatusSelect').value = 'confirmed';
+        document.getElementById('mSendCapiCheck').checked = true;
+        document.getElementById('mFormError').classList.add('hidden');
+        manualSource = 'واتساب';
+        document.querySelectorAll('#manualSourceChips .choice-chip').forEach(b => {
+            b.classList.toggle('active', b.dataset.val === 'واتساب');
+        });
+        document.querySelectorAll('#manualSizeChips .choice-chip').forEach(b => {
+            b.classList.toggle('active', b.textContent.trim() === '30 مل');
+        });
+        window.recalcManualTotal();
+        document.getElementById('manualOrderModal').classList.add('open');
+        setTimeout(() => document.getElementById('mTitleInput')?.focus(), 80);
+    };
+
+    window.closeManualOrderModal = function () {
+        document.getElementById('manualOrderModal').classList.remove('open');
+    };
+
+    window.selectManualSource = function (val, btnEl) {
+        manualSource = val;
+        document.querySelectorAll('#manualSourceChips .choice-chip').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+    };
+
+    window.selectManualSize = function (sizeLabel, btnEl) {
+        document.getElementById('mSizeInput').value = sizeLabel;
+        document.querySelectorAll('#manualSizeChips .choice-chip').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        window.handleManualPerfumePick();
+    };
+
+    window.handleManualPerfumePick = function () {
+        const nameVal = (document.getElementById('mTitleInput').value || '').trim();
+        const found = catalogPerfumes.find(p => (p.name || '').trim() === nameVal);
+        if (!found) return;
+        const sizeTxt = (document.getElementById('mSizeInput').value || '').trim();
+        let key = '30';
+        if (sizeTxt.includes('100')) key = '100';
+        else if (sizeTxt.includes('50')) key = '50';
+        else if (sizeTxt.includes('10')) key = '10';
+
+        let matchedPrice = 0;
+        if (Array.isArray(found.variants)) {
+            const v = found.variants.find(x => String(x.label || x.size || '').includes(key));
+            if (v) matchedPrice = Number(v.salePrice || v.discountPrice || v.price) || 0;
+        }
+        if (!matchedPrice && found.prices) {
+            matchedPrice = Number(found.prices[key]) || 0;
+        }
+        if (matchedPrice > 0) {
+            document.getElementById('mSubtotalInput').value = String(Math.round(matchedPrice));
+            window.recalcManualTotal();
+        }
+    };
+
+    window.toggleManualFreeDelivery = function () {
+        const el = document.getElementById('mDeliveryInput');
+        el.value = Number(el.value) === 0 ? '3000' : '0';
+        window.recalcManualTotal();
+    };
+
+    window.recalcManualTotal = function () {
+        const sub = Math.max(0, Number(document.getElementById('mSubtotalInput').value) || 0);
+        const del = Math.max(0, Number(document.getElementById('mDeliveryInput').value) || 0);
+        document.getElementById('mTotalPreview').textContent = formatIQD(sub + del);
+    };
+
+    window.submitManualOrder = async function (evt) {
+        evt.preventDefault();
+        const errEl = document.getElementById('mFormError');
+        errEl.classList.add('hidden');
+
+        const title = (document.getElementById('mTitleInput').value || '').trim();
+        const size = (document.getElementById('mSizeInput').value || '').trim() || '30 مل';
+        const subtotalIQD = Math.max(0, Math.round(Number(document.getElementById('mSubtotalInput').value) || 0));
+        const deliveryIQD = Math.max(0, Math.round(Number(document.getElementById('mDeliveryInput').value) || 0));
+        const address = (document.getElementById('mAddressInput').value || '').trim();
+        const parsedPhone = parseIraqPhone(document.getElementById('mPhoneInput').value);
+        const status = document.getElementById('mStatusSelect').value || 'confirmed';
+        const note = (document.getElementById('mNoteInput').value || '').trim();
+        const sendCapi = document.getElementById('mSendCapiCheck').checked;
+
+        if (title.length < 2) {
+            errEl.textContent = 'يرجى كتابة اسم العطر أو تفاصيل الطلب.';
+            errEl.classList.remove('hidden');
+            return;
+        }
+        if (address.length < 4) {
+            errEl.textContent = 'يرجى كتابة العنوان بشكل واضح.';
+            errEl.classList.remove('hidden');
+            return;
+        }
+        if (!parsedPhone.valid) {
+            errEl.textContent = 'يرجى إدخال رقم هاتف عراقي صحيح مكون من 11 رقماً (يبدأ بـ 07).';
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        const btn = document.getElementById('mSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'جاري الحفظ...';
+
+        const nowMs = Date.now();
+        const orderCode = `RM-${Math.floor(1000 + Math.random() * 9000)}`;
+        const baghdadTime = new Date(nowMs).toLocaleString('en-GB', { timeZone: 'Asia/Baghdad' });
+
+        const orderRecord = {
+            orderId: orderCode,
+            source: manualSource,
+            orderType: 'طلب يدوي',
+            status: status,
+            title: title,
+            meta: '',
+            size: size,
+            subtotalIQD: subtotalIQD,
+            deliveryIQD: deliveryIQD,
+            totalIQD: subtotalIQD + deliveryIQD,
+            numItems: size.includes('3 عطور') ? 3 : 1,
+            address: address,
+            phone: parsedPhone.display,
+            phoneIntl: parsedPhone.intl,
+            note: note,
+            gender: '',
+            createdAtMs: nowMs,
+            createdAtBaghdad: baghdadTime
+        };
+
+        try {
+            await addDoc(collection(db, 'quiz_orders'), orderRecord);
+
+            // إرسال الشراء الحقيقي لـ Meta CAPI برقم الهاتف والمدينة مشفّرين (بدون IP/متصفح الموظف)
+            if (sendCapi && window.location.hostname === 'rashaa-quz.netlify.app') {
+                const actionSourceMap = {
+                    'واتساب': 'chat',
+                    'إنستغرام': 'chat',
+                    'مكالمة': 'phone_call',
+                    'طلب خارجي': 'other'
+                };
+                fetch('/.netlify/functions/meta-capi', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        event_name: 'Purchase',
+                        event_id: `rasha_manual_${orderCode}_${nowMs}`,
+                        event_time: Math.floor(nowMs / 1000),
+                        is_staff_manual: true,
+                        action_source: actionSourceMap[manualSource] || 'chat',
+                        user_data: {
+                            ph: parsedPhone.intl,
+                            ct: detectIraqCity(address),
+                            country: 'iq'
+                        },
+                        custom_data: {
+                            content_name: `Rasha_Manual_${orderCode}`,
+                            content_category: `Manual ${manualSource}`,
+                            content_type: 'product',
+                            num_items: orderRecord.numItems,
+                            value: subtotalIQD > 0 ? subtotalIQD : 25000,
+                            currency: 'IQD'
+                        }
+                    })
+                }).catch(() => {});
+            }
+
+            window.closeManualOrderModal();
+            showToast(`تمت إضافة الطلب ${orderCode} بنجاح ✓`);
+        } catch (err) {
+            errEl.textContent = `تعذر حفظ الطلب: ${err.message}`;
+            errEl.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'حفظ وإضافة بطاقة الطلب';
+        }
+    };
+
+    function statusMeta(st) {
+        const map = {
+            new: { label: 'جديد — بانتظار التأكيد', cls: 'status-new' },
+            contacted: { label: 'تم التواصل', cls: 'status-contacted' },
+            confirmed: { label: 'تم التثبيت ✓', cls: 'status-confirmed' },
+            cancelled: { label: 'ملغي', cls: 'status-cancelled' }
+        };
+        return map[st] || map.new;
+    }
+
+    function sourceBadgeHtml(src) {
+        const s = String(src || 'الاختبار').trim();
+        if (s === 'واتساب') return `<span class="source-badge src-wa">واتساب</span>`;
+        if (s === 'إنستغرام') return `<span class="source-badge src-ig">إنستغرام</span>`;
+        if (s === 'الاختبار') return `<span class="source-badge src-quiz">من الاختبار</span>`;
+        return `<span class="source-badge src-other">${escapeHtml(s)}</span>`;
+    }
+
+    function updateStats() {
+        const newOrders = allOrders.filter(o => (o.status || 'new') === 'new');
+        const confirmedOrders = allOrders.filter(o => o.status === 'confirmed');
+        const confirmedSum = confirmedOrders.reduce((acc, o) => acc + (Number(o.totalIQD) || 0), 0);
+        document.getElementById('statNewCount').textContent = String(newOrders.length);
+        document.getElementById('statConfirmedCount').textContent = String(confirmedOrders.length);
+        document.getElementById('statConfirmedTotal').textContent = formatIQD(confirmedSum);
+    }
+
+    window.renderOrdersList = function () {
+        const container = document.getElementById('ordersContainer');
+        const qText = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
+        const filtered = allOrders.filter(o => {
+            const st = o.status || 'new';
+            if (currentFilter !== 'all' && st !== currentFilter) return false;
+            if (qText) {
+                const hay = `${o.orderId || ''} ${o.phone || ''} ${o.address || ''} ${o.title || ''} ${o.meta || ''} ${o.source || ''} ${o.note || ''}`.toLowerCase();
+                if (!hay.includes(qText)) return false;
+            }
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl border border-[#16323A]/10 p-10 text-center text-sm font-bold text-[#5C727A]">
+                    لا توجد طلبات مطابقة حالياً.
+                </div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(o => {
+            const st = o.status || 'new';
+            const meta = statusMeta(st);
+            const isFresh = o.__isFresh;
+            const phoneIntl = o.phoneIntl || ('964' + String(o.phone || '').replace(/^0/, ''));
+
+            return `
+                <article class="bg-white rounded-2xl border border-[#16323A]/12 shadow-xs p-4 space-y-3 ${isFresh ? 'order-card-fresh' : ''}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF3F5] pb-2.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="font-black text-sm text-[#16323A]" dir="ltr">${escapeHtml(o.orderId || o.docId)}</span>
+                            ${sourceBadgeHtml(o.source)}
+                            <span class="status-badge ${meta.cls}">${meta.label}</span>
+                            ${o.gender ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#F4F8F9] text-[#486069]">${escapeHtml(o.gender)}</span>` : ''}
+                        </div>
+                        <span class="text-xs font-bold text-[#647E87]" dir="ltr">${escapeHtml(o.createdAtBaghdad || '')}</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <!-- تفاصيل الطلب للتجهيز -->
+                        <div class="bg-[#F8FBFB] border border-[#E3EEF1] rounded-xl p-3 space-y-1.5">
+                            <div class="text-[11px] font-extrabold text-[#007684]">تفاصيل التجهيز</div>
+                            <div class="text-sm font-black text-[#16323A]">${escapeHtml(o.title || '')}</div>
+                            ${o.meta ? `<div class="font-bold text-[#486069]">${escapeHtml(o.meta)}</div>` : ''}
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-[#EFFAFB] text-[#00707D] font-extrabold border border-[#06B6C4]/30">الحجم: ${escapeHtml(o.size || '')}</span>
+                                <span class="font-bold text-[#5C727A]">السعر: ${formatIQD(o.subtotalIQD)}</span>
+                                <span class="font-bold text-[#5C727A]">التوصيل: ${Number(o.deliveryIQD) === 0 ? 'مجاني' : formatIQD(o.deliveryIQD)}</span>
+                            </div>
+                            <div class="text-sm font-black text-[#00707D] pt-1">
+                                المجموع عند الاستلام: ${formatIQD(o.totalIQD)}
+                            </div>
+                            ${o.note ? `<div class="mt-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#E5A91A]/40 text-[#8F6404] font-bold">ملاحظة: ${escapeHtml(o.note)}</div>` : ''}
+                        </div>
+
+                        <!-- بيانات الزبون والعنوان -->
+                        <div class="bg-[#FAF9F6] border border-[#EAE6DC] rounded-xl p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold text-[#8F6404]">بيانات التوصيل</span>
+                                <button type="button"
+                                        onclick="copyCourierSlip(${escapeHtml(JSON.stringify(o.orderId || ''))}, ${escapeHtml(JSON.stringify(o.title || ''))}, ${escapeHtml(JSON.stringify(o.size || ''))}, ${Number(o.totalIQD) || 0}, ${escapeHtml(JSON.stringify(o.address || ''))}, ${escapeHtml(JSON.stringify(o.phone || ''))}, ${escapeHtml(JSON.stringify(o.note || ''))})"
+                                        class="px-2.5 py-1 rounded-lg bg-white border border-[#D5E2E6] text-[11px] font-extrabold text-[#00707D] cursor-pointer">
+                                    📋 نسخ للتوصيل
+                                </button>
+                            </div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-[11px] font-bold text-[#647E87]">العنوان الكامل:</div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-[#16323A] mt-0.5">${escapeHtml(o.address || '')}</div>
+                                </div>
+                                <button type="button" onclick="copyText(${escapeHtml(JSON.stringify(o.address || ''))}, 'العنوان')"
+                                        class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-[#D5E2E6] text-[11px] font-bold text-[#486069] cursor-pointer">
+                                    نسخ
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#EAE6DC]">
+                                <div>
+                                    <div class="text-[11px] font-bold text-[#647E87]">رقم الهاتف:</div>
+                                    <a href="tel:${escapeHtml(o.phone || '')}" dir="ltr" class="inline-block text-sm font-black text-[#007684] no-underline mt-0.5">
+                                        ${escapeHtml(o.phone || '')}
+                                    </a>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <a href="tel:${escapeHtml(o.phone || '')}"
+                                       class="px-2.5 py-1.5 rounded-lg bg-[#EFFAFB] border border-[#06B6C4]/35 text-[11px] font-extrabold text-[#00707D] no-underline">
+                                        📞 اتصال
+                                    </a>
+                                    <button type="button" onclick="copyText(${escapeHtml(JSON.stringify(o.phone || ''))}, 'الرقم')"
+                                            class="px-2.5 py-1.5 rounded-lg bg-white border border-[#D5E2E6] text-[11px] font-bold text-[#486069] cursor-pointer">
+                                        نسخ
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التأكيد السريع للموظف -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <button type="button"
+                                onclick="openWhatsAppConfirm(${escapeHtml(JSON.stringify(o.docId))}, ${escapeHtml(JSON.stringify(phoneIntl))}, ${escapeHtml(JSON.stringify(o.orderId || ''))}, ${escapeHtml(JSON.stringify(o.title || ''))}, ${escapeHtml(JSON.stringify(o.size || ''))}, ${Number(o.totalIQD) || 0}, ${escapeHtml(JSON.stringify(o.address || ''))}, ${escapeHtml(JSON.stringify(st))})"
+                                class="flex-1 min-w-[210px] py-2.5 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-xs sm:text-sm cursor-pointer border-0 shadow-xs">
+                            💬 إرسال رسالة التأكيد للزبون عبر واتساب
+                        </button>
+
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" onclick="updateOrderStatus(${escapeHtml(JSON.stringify(o.docId))}, 'contacted')"
+                                    class="px-3 py-2 rounded-xl text-xs font-extrabold border cursor-pointer ${st === 'contacted' ? 'bg-sky-600 text-white border-sky-600' : 'border-sky-200 bg-sky-50 text-sky-800'}">
+                                تم التواصل
+                            </button>
+                            <button type="button" onclick="updateOrderStatus(${escapeHtml(JSON.stringify(o.docId))}, 'confirmed')"
+                                    class="px-3 py-2 rounded-xl text-xs font-extrabold border cursor-pointer ${st === 'confirmed' ? 'bg-emerald-600 text-white border-emerald-600' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}">
+                                ✓ تم التثبيت
+                            </button>
+                            <button type="button" onclick="updateOrderStatus(${escapeHtml(JSON.stringify(o.docId))}, 'cancelled')"
+                                    class="px-3 py-2 rounded-xl text-xs font-extrabold border cursor-pointer ${st === 'cancelled' ? 'bg-red-600 text-white border-red-600' : 'border-red-200 bg-red-50 text-red-700'}">
+                                ملغي
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    };
+
+    function startLiveOrdersListener() {
+        const q = query(collection(db, 'quiz_orders'), orderBy('createdAtMs', 'desc'), limit(200));
+        onSnapshot(q, (snap) => {
+            document.getElementById('firestoreErrorBanner').classList.add('hidden');
+            const freshList = [];
+            let hasBrandNew = false;
+            let newestOrder = null;
+
+            snap.forEach(docSnap => {
+                const d = docSnap.data();
+                const isBrandNew = initialLoadComplete && !knownOrderIds.has(docSnap.id);
+                if (isBrandNew) {
+                    hasBrandNew = true;
+                    if (!newestOrder) newestOrder = d;
+                }
+                knownOrderIds.add(docSnap.id);
+                freshList.push({ docId: docSnap.id, __isFresh: isBrandNew, ...d });
+            });
+
+            allOrders = freshList;
+            updateStats();
+            renderOrdersList();
+
+            if (hasBrandNew && newestOrder && newestOrder.orderType !== 'طلب يدوي') {
+                playNewOrderChime();
+                fireBrowserNotification(newestOrder);
+                showToast(`🔔 وصل طلب جديد: ${newestOrder.orderId}`);
+            }
+            initialLoadComplete = true;
+        }, (err) => {
+            const banner = document.getElementById('firestoreErrorBanner');
+            const errTxt = document.getElementById('firestoreErrorText');
+            banner.classList.remove('hidden');
+            errTxt.textContent = `يرجى تفعيل صلاحية القراءة والكتابة لمجموعة quiz_orders داخل Firebase Firestore Rules لمشروع rasha14-cc7ac. (${err.message})`;
+        });
+    }
+
+    window.verifyPin = function (evt) {
+        evt.preventDefault();
+        const val = (document.getElementById('pinInput').value || '').trim();
+        if (val === STAFF_PIN) {
+            try { sessionStorage.setItem('rasha_orders_pin_ok', '1'); } catch {}
+            unlockDashboard();
+        } else {
+            document.getElementById('pinError').classList.remove('hidden');
+        }
+    };
+
+    function unlockDashboard() {
+        document.getElementById('pinGate').classList.add('hidden');
+        document.getElementById('dashboardApp').classList.remove('hidden');
+        if ('Notification' in window && Notification.permission === 'granted') {
+            document.getElementById('notifPermBtn').textContent = '✅ إشعارات الجهاز مفعّلة';
+        }
+        loadCatalogPerfumesForAutocomplete();
+        startLiveOrdersListener();
+    }
+
+    document.addEventListener('keydown', (evt) => {
+        if (evt.key === 'Escape') window.closeManualOrderModal();
+    });
+
+    if (sessionStorage.getItem('rasha_orders_pin_ok') === '1') {
+        unlockDashboard();
+    } else {
+        document.getElementById('pinInput').focus();
+    }
+</script>
+</body>
+</html>

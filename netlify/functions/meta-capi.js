@@ -11,6 +11,7 @@ const ALLOWED_EVENTS = new Set([
     'Lead',
     'Contact',
     'ViewContent',
+    'InitiateCheckout',
     'Purchase'
 ]);
 
@@ -215,17 +216,21 @@ exports.handler = async function (event) {
         ? rawSourceUrl
         : 'https://rashaa-quz.netlify.app/';
 
+    const isStaffManual = Boolean(body.is_staff_manual);
     const clientIp = cleanClientIp(headers);
-    const geo = parseNetlifyGeo(headers);
+    const geo = isStaffManual ? {} : parseNetlifyGeo(headers);
     const rawUser = (body.user_data && typeof body.user_data === 'object' && !Array.isArray(body.user_data))
         ? body.user_data
         : {};
 
     const userData = {};
-    if (clientIp) userData.client_ip_address = clientIp;
-    userData.client_user_agent = clientUserAgent;
-    if (typeof body.fbp === 'string' && body.fbp.trim()) userData.fbp = body.fbp.trim();
-    if (typeof body.fbc === 'string' && body.fbc.trim()) userData.fbc = body.fbc.trim();
+    // للطلبات اليدوية المسجلة من الموظف، لا نرسل IP أو متصفح الموظف حتى لا يختلط ببيانات الزبون
+    if (!isStaffManual) {
+        if (clientIp) userData.client_ip_address = clientIp;
+        userData.client_user_agent = clientUserAgent;
+        if (typeof body.fbp === 'string' && body.fbp.trim()) userData.fbp = body.fbp.trim();
+        if (typeof body.fbc === 'string' && body.fbc.trim()) userData.fbc = body.fbc.trim();
+    }
 
     const em = normText(rawUser.em || rawUser.email || body.email);
     const ph = normPhone(rawUser.ph || rawUser.phone || body.phone);
@@ -266,14 +271,22 @@ exports.handler = async function (event) {
 
     const customData = sanitizeCustomData(body.custom_data, eventName);
 
+    const allowedActionSources = new Set(['website', 'chat', 'phone_call', 'physical_store', 'other']);
+    const reqActionSource = typeof body.action_source === 'string' ? body.action_source.trim().toLowerCase() : '';
+    const actionSource = isStaffManual
+        ? (allowedActionSources.has(reqActionSource) && reqActionSource !== 'website' ? reqActionSource : 'chat')
+        : 'website';
+
     const metaEvent = {
         event_name: eventName,
         event_time: eventTime,
         event_id: eventId,
-        action_source: 'website',
-        event_source_url: eventSourceUrl,
+        action_source: actionSource,
         user_data: userData
     };
+    if (actionSource === 'website') {
+        metaEvent.event_source_url = eventSourceUrl;
+    }
     if (Object.keys(customData).length > 0) {
         metaEvent.custom_data = customData;
     }
@@ -299,7 +312,8 @@ exports.handler = async function (event) {
                 ok: metaRes.ok,
                 event_name: eventName,
                 event_id: eventId,
-                events_received: metaData.events_received || 0,
+                user_data_keys: Object.keys(userData),
+                events_received: metaRes.ok ? (metaData.events_received || 0) : 0,
                 error: metaRes.ok ? undefined : (metaData.error?.message || 'Meta Graph API error')
             })
         };
