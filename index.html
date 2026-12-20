@@ -3170,6 +3170,8 @@
                 freeDeliveryPromoCode: String(d.freeDeliveryPromoCode || 'FREERASHA').trim().toUpperCase(),
                 freeDeliveryThreshold: Number.isFinite(Number(d.freeDeliveryThreshold)) ? Math.max(0, Number(d.freeDeliveryThreshold)) : 0,
                 quizPicks: d.quizPicks && typeof d.quizPicks === 'object' ? d.quizPicks : {},
+                ntfyTopic: String(d.ntfyTopic || storeConfig.ntfyTopic || '').trim(),
+                sheetsBackupUrl: String(d.sheetsBackupUrl || storeConfig.sheetsBackupUrl || '').trim(),
                 quizBundleSettings: {
                     discountPercent: Number.isFinite(Number(d.quizBundleSettings?.discountPercent)) ? Number(d.quizBundleSettings.discountPercent) : 10,
                     testerBundlePrice: Number.isFinite(Number(d.quizBundleSettings?.testerBundlePrice)) ? Number(d.quizBundleSettings.testerBundlePrice) : 12000,
@@ -3215,20 +3217,35 @@
             if (hasLocal) return;
         } catch {}
 
-        // 4. احتياطي فقط في حال فتح الملف محلياً بدون خادم Netlify
-        if (window.location.protocol === 'file:' || window.location.hostname === 'localhost') {
-            try {
-                const { db, fsMod } = await ensureFirebaseRuntime();
-                const [perfSnap, cfgSnap] = await Promise.all([
-                    fsMod.getDocs(fsMod.collection(db, 'perfumes')),
-                    fsMod.getDoc(fsMod.doc(db, 'store_settings', 'config'))
-                ]);
-                const loadedPerfumes = [];
-                perfSnap.forEach(docSnap => loadedPerfumes.push({ id: docSnap.id, ...docSnap.data() }));
+        // 4. احتياطي مباشر من Firebase Firestore على الموقع الحي والمحلي (إذا تعطلت دالة Netlify أو لم تُرفع بعد)
+        try {
+            const { db, fsMod } = await ensureFirebaseRuntime();
+            const [perfSnap, cfgSnap] = await Promise.all([
+                fsMod.getDocs(fsMod.collection(db, 'perfumes')),
+                fsMod.getDoc(fsMod.doc(db, 'store_settings', 'config'))
+            ]);
+            const loadedPerfumes = [];
+            perfSnap.forEach(docSnap => loadedPerfumes.push({ id: docSnap.id, ...docSnap.data() }));
+            if (loadedPerfumes.length > 0) {
                 applyLoadedCatalogData(loadedPerfumes, cfgSnap.exists() ? cfgSnap.data() : null);
-            } catch (err) {
-                console.warn('Local Firestore fallback skipped:', err);
+                return;
             }
+        } catch (err) {
+            console.warn('Direct Firestore fallback failed, trying static catalog.json:', err);
+        }
+
+        // 5. خط أمان أخير 100% (ملف catalog.json الثابت من المتجر — 0 قراءات Firebase ولا يتعطل أبداً)
+        try {
+            const staticRes = await fetch('https://shop-rashaa.netlify.app/catalog.json', { method: 'GET' });
+            if (staticRes.ok) {
+                const staticData = await staticRes.json();
+                const list = Array.isArray(staticData) ? staticData : (Array.isArray(staticData?.perfumes) ? staticData.perfumes : []);
+                if (list.length > 0) {
+                    applyLoadedCatalogData(list, staticData?.config || null);
+                }
+            }
+        } catch (staticErr) {
+            console.warn('Static catalog fallback skipped:', staticErr);
         }
     }
 
