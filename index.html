@@ -7,6 +7,21 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>رَشّة 14 — اكتشف عطرك المثالي بـ 5 أسئلة</title>
     <meta name="description" content="جاوب على 5 أسئلة سهلة وسريعة واكتشف أفضل 3 عطور تلوك لذوقك وشخصيتك من رَشّة، واطلبها مباشرة مع الدفع عند الاستلام.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="رَشّة 14 | RASHA">
+    <meta property="og:url" content="https://rashaa-quz.netlify.app/">
+    <meta property="og:title" content="رَشّة 14 — اكتشف عطرك المثالي بـ 5 أسئلة">
+    <meta property="og:description" content="اختبار العطور الذكي من رَشّة 14: جاوب على 5 أسئلة سريعة واكتشف أفضل 3 عطور تلوك لذوقك مع توصيل لجميع محافظات العراق.">
+    <meta property="og:image" content="https://rashaa-quz.netlify.app/og-cover.jpg">
+    <meta property="og:image:secure_url" content="https://rashaa-quz.netlify.app/og-cover.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="رَشّة 14 — اختبار اكتشف عطرك المثالي">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="رَشّة 14 — اكتشف عطرك المثالي بـ 5 أسئلة">
+    <meta name="twitter:description" content="جاوب على 5 أسئلة سريعة واكتشف أفضل 3 عطور تلوك لذوقك وشخصيتك من رَشّة 14.">
+    <meta name="twitter:image" content="https://rashaa-quz.netlify.app/og-cover.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1612,6 +1627,289 @@
                 border-radius: 19px;
             }
         }
+    
+        /* === تحديثات رفع التحويل (زر اطلب الآن، التقييمات الحقيقية، Order Bump، Quick View، شاشة التحليل) === */
+        .size-variant-btn { position: relative; }
+        .size-micro-badge {
+            font-size: 0.56rem;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 999px;
+            line-height: 1.25;
+            white-space: nowrap;
+            margin-top: 1px;
+        }
+        .size-micro-badge.is-free {
+            background: #ECFDF5;
+            color: #047857;
+            border: 1px solid #A7F3D0;
+        }
+        .size-micro-badge.is-popular {
+            background: #FFFBF0;
+            color: #9A6C06;
+            border: 1px solid rgba(229, 169, 26, 0.55);
+        }
+        .size-variant-btn.is-selected .size-micro-badge.is-free {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        .size-variant-btn.is-selected .size-micro-badge.is-popular {
+            background: #FDE68A;
+            color: #78350F;
+            border-color: #FCD34D;
+        }
+        .size-micro-badge.is-trial {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FDE68A;
+        }
+        .size-variant-btn.is-selected .size-micro-badge.is-trial {
+            background: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+        .occasion-role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #FFF9EB;
+            color: #9A6700;
+            border: 1px solid rgba(212, 150, 10, 0.35);
+            white-space: nowrap;
+        }
+        .swap-perfume-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #00707D;
+            background: #F0FAFB;
+            border: 1px solid rgba(0, 155, 166, 0.28);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .swap-perfume-btn:hover {
+            background: #007684;
+            color: #FFFFFF;
+            border-color: #007684;
+        }
+        .story-share-reward-card {
+            background: linear-gradient(135deg, #FFFBF2 0%, #FFF3D6 45%, #EAF9FA 100%);
+            border: 1.5px solid rgba(212, 150, 10, 0.38);
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(22, 50, 58, 0.06);
+        }
+
+        .order-choice-panel {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+            border-radius: 14px;
+            background: #F4FAFB;
+            border: 1.5px solid rgba(6, 182, 196, 0.35);
+            animation: orderChoiceReveal 0.18s ease-out;
+        }
+        .order-choice-panel.is-open { display: flex; }
+        .order-choice-hint {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #00707D;
+            text-align: center;
+            margin-bottom: 1px;
+        }
+        @keyframes orderChoiceReveal {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-active-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%);
+            border: 1.5px solid #6EE7B7;
+            color: #065F46;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        /* شاشة التحليل المتدرجة */
+        .analysis-steps-list {
+            width: 100%;
+            max-width: 310px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 4px 0 18px;
+            text-align: right;
+        }
+        .analysis-step-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #7C929A;
+            background: #F7FAFA;
+            border: 1px solid rgba(22, 50, 58, 0.08);
+            border-radius: 11px;
+            padding: 8px 11px;
+            transition: all 0.28s ease;
+        }
+        .analysis-step-item.is-active {
+            color: #16323A;
+            background: #EFFAFB;
+            border-color: rgba(6, 182, 196, 0.42);
+        }
+        .analysis-step-item.is-done {
+            color: #065F46;
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+        }
+        .analysis-step-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 900;
+            background: #E2ECEF;
+            color: #5C727A;
+            flex-shrink: 0;
+        }
+        .analysis-step-item.is-active .analysis-step-dot {
+            background: #06B6C4;
+            color: #FFFFFF;
+        }
+        .analysis-step-item.is-done .analysis-step-dot {
+            background: #10B981;
+            color: #FFFFFF;
+        }
+
+        /* قسم آراء الزبائن الحقيقية في صفحة النتيجة */
+        .reviews-social-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 16px 14px;
+            border: 1px solid rgba(22, 50, 58, 0.09);
+            box-shadow: 0 8px 22px -12px rgba(22, 50, 58, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .reviews-scroll-track {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .reviews-scroll-track::-webkit-scrollbar { height: 5px; }
+        .reviews-scroll-track::-webkit-scrollbar-thumb { background: rgba(0, 118, 132, 0.22); border-radius: 99px; }
+        .review-mini-card {
+            flex: 0 0 250px;
+            scroll-snap-align: start;
+            background: #F9FCFC;
+            border: 1px solid rgba(6, 182, 196, 0.22);
+            border-radius: 15px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .review-ig-highlight-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #FFFBF0 0%, #FEF5DC 100%);
+            border: 1px solid rgba(229, 169, 26, 0.5);
+            color: #8A6106;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background 0.16s ease, transform 0.14s ease;
+        }
+        .review-ig-highlight-btn:hover { background: #FDF0C8; transform: translateY(-1px); }
+
+        /* Order Bump داخل نافذة الطلب المباشر */
+        .order-bump-box {
+            border: 1.5px dashed rgba(229, 169, 26, 0.72);
+            background: #FFFDF5;
+            border-radius: 14px;
+            padding: 11px 12px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            margin-bottom: 12px;
+        }
+        .order-bump-box:hover { border-color: #D4960A; background: #FFF9E6; }
+        .order-bump-box.is-checked {
+            border-style: solid;
+            border-color: #06B6C4;
+            background: #EFFAFB;
+            box-shadow: 0 4px 12px -6px rgba(0, 118, 132, 0.28);
+        }
+
+        /* نافذة تفاصيل العطر السريعة داخل نفس الصفحة (Quick View) */
+        .quick-view-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: rgba(22, 50, 58, 0.56);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .quick-view-backdrop.open { display: flex; animation: orderModalFadeIn 0.18s ease-out; }
+        .quick-view-card {
+            width: 100%;
+            max-width: 440px;
+            background: #FFFFFF;
+            border-radius: 22px;
+            box-shadow: 0 22px 54px rgba(22, 50, 58, 0.25);
+            overflow: hidden;
+            color: #16323A;
+            animation: orderCardPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            margin: auto;
+        }
+        .qv-stat-bar-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 99px;
+            background: #E6F1F3;
+            overflow: hidden;
+        }
+        .qv-stat-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #007684, #06B6C4);
+        }
+
     </style>
     <!-- Meta Pixel + Conversions API Deduplication Base Code (Rasha - رشة | ID: 1372682687625290) -->
     <script>
@@ -1675,38 +1973,38 @@
         <div class="welcome-hero-card" style="max-width: 680px;">
 
             <!-- بادج الهوية (5 ضغطات متتالية تفتح المعاينة السرية للمالك) -->
-            <div class="welcome-badge" onclick="handleSecretLogoTap()" style="cursor: pointer;">
-                <svg class="rasha-mini-svg" style="width: 24px; height: 24px; color: #06B6C4;">
+            <div class="welcome-badge" onclick="handleSecretLogoTap()" style="cursor: pointer; background: linear-gradient(135deg, #FAF6EE, #E9F7F8); border: 1px solid rgba(0, 155, 166, 0.28);">
+                <svg class="rasha-mini-svg" style="width: 22px; height: 22px; color: #009BA6;">
                     <use href="#rasha-mini-emblem"></use>
                 </svg>
-                <span style="font-weight: 800; font-size: clamp(0.88rem, 1.3vw, 1.06rem); color: var(--text-primary);">رَشّة للعطور — RASHA 14</span>
-                <svg class="rasha-mini-svg" style="width: 24px; height: 24px; color: #E5A91A;">
+                <span style="font-weight: 900; font-size: clamp(0.82rem, 1.25vw, 0.96rem); color: #16323A; letter-spacing: 0.01em;">رَشّة 14 • خبير العطور الذكي</span>
+                <svg class="rasha-mini-svg" style="width: 22px; height: 22px; color: #D4960A;">
                     <use href="#rasha-mini-emblem"></use>
                 </svg>
             </div>
 
-            <!-- 1. الهوك القوي المباشر -->
-            <h1 style="font-size: clamp(1.62rem, 3.6vw, 2.75rem); font-weight: 900; line-height: 1.34; margin: 0 0 16px 0; color: var(--text-primary);">
-                لا تشتري عطر وتندم..<br>
-                اكشف <span style="color: var(--accent-teal);">عطرك المثالي</span> اللي يخلّي الكل <span style="color: var(--accent-gold);">يسألك عليه!</span>
+            <!-- 1. الهوك الاحترافي الجديد -->
+            <h1 style="font-size: clamp(1.75rem, 4vw, 2.85rem); font-weight: 900; line-height: 1.28; margin: 0 0 10px 0; color: #16323A;">
+                عطرك الصح… <span style="color: #007684;">مو حظ!</span><br>
+                <span style="font-size: clamp(1.18rem, 2.4vw, 1.72rem); font-weight: 800; color: #2E4750;">بـ 30 ثانية نرشّحلك العطر اللي <span style="color: #C78908;">يشبه شخصيتك</span></span>
             </h1>
 
-            <!-- 2. شارة المدة وعدد الأسئلة فقط -->
-            <div class="quiz-quick-meta">
-                <span>⏱️ 30 ثانية فقط</span>
-                <span class="meta-sep">•</span>
-                <span>5 أسئلة سريعة</span>
-            </div>
+            <p style="font-size: clamp(0.84rem, 1.25vw, 0.98rem); font-weight: 700; color: #546C75; max-width: 460px; margin: 0 auto 14px auto; line-height: 1.65;">
+                من بين أكثر من 100 عطر عالمي ونيش — جاهزة بتستر 10 مل للتجربة أو بالحجم الكامل
+            </p>
 
             <!-- 3. أزرار التحويل الرئيسية (الاختبار + متجر عطور رَشّة) -->
             <div class="welcome-cta-stack">
-                <button type="button" class="btn-primary-teal w-full" style="min-height: 58px; font-size: clamp(1.06rem, 1.5vw, 1.2rem); border-radius: 15px;" onclick="startQuiz()">
-                    <span>ابدأ الاختبار مجاناً الآن</span>
+                <button type="button" class="btn-primary-teal w-full" style="min-height: 60px; font-size: clamp(1.08rem, 1.55vw, 1.22rem); border-radius: 16px; background: linear-gradient(135deg, #007684 0%, #009BA6 100%); box-shadow: 0 10px 26px rgba(0, 118, 132, 0.28);" onclick="startQuiz()">
+                    <span>اكتشف عطرك المثالي الآن</span>
                     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </button>
+                <div style="font-size: 0.74rem; font-weight: 800; color: #00707D; margin-top: -2px;">
+                    ✓ مجاني 100% • فحص أمام المندوب وضمان 48 ساعة
+                </div>
 
                 <div class="welcome-cta-divider"><span>أو</span></div>
 
@@ -1720,11 +2018,11 @@
                             </svg>
                         </span>
                         <div style="min-width: 0;">
-                            <div style="font-size: clamp(0.98rem, 1.35vw, 1.08rem); font-weight: 900; color: #16323A; line-height: 1.3;">
-                                تصفّح متجر عطور رَشّة
+                            <div style="font-size: clamp(0.96rem, 1.35vw, 1.06rem); font-weight: 900; color: #16323A; line-height: 1.3;">
+                                تصفّح متجر عطور رَشّة مباشرة
                             </div>
-                            <div style="font-size: 0.76rem; font-weight: 700; color: #048692; margin-top: 2px;">
-                                شاهد جميع العطور والأسعار والعروض مباشرة
+                            <div style="font-size: 0.75rem; font-weight: 700; color: #048692; margin-top: 2px;">
+                                جميع العطور والأسعار والبوكسات الجاهزة
                             </div>
                         </div>
                     </div>
@@ -1872,14 +2170,25 @@
             <div style="font-size: 0.86rem; font-weight: 800; color: var(--accent-gold-dark); background: var(--accent-gold-soft); padding: 5px 14px; border-radius: 8px; margin-bottom: 10px;">
                 مطابقة ذوقك مع 14 عائلة عطرية
             </div>
-            <h2 style="font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 900; margin: 0 0 8px 0; color: var(--text-primary);">
+            <h2 style="font-size: clamp(1.26rem, 2.2vw, 1.75rem); font-weight: 900; margin: 0 0 12px 0; color: var(--text-primary);">
                 لحظات.. دنطلّعلك أكثر 3 عطور تلوك إلك ✨
             </h2>
-            <p style="font-size: 0.92rem; font-weight: 600; color: var(--text-secondary); margin: 0 0 20px 0;">
-                استبعدنا الروائح اللي ما تحبها ورتّبنا اختياراتك حسب نسبة التطابق
-            </p>
-            <div class="progress-track" style="max-width: 280px;">
-                <div class="progress-fill" style="width: 100%;"></div>
+            <div class="analysis-steps-list" aria-live="polite">
+                <div id="analysisStep1" class="analysis-step-item is-active">
+                    <span class="analysis-step-dot">1</span>
+                    <span>تحليل أجواء استخدامك ومناسباتك...</span>
+                </div>
+                <div id="analysisStep2" class="analysis-step-item">
+                    <span class="analysis-step-dot">2</span>
+                    <span>استبعاد الروائح اللي ما تناسبك...</span>
+                </div>
+                <div id="analysisStep3" class="analysis-step-item">
+                    <span class="analysis-step-dot">3</span>
+                    <span>مطابقة 110+ عطر لاختيار الأفضل إلك...</span>
+                </div>
+            </div>
+            <div class="progress-track" style="max-width: 310px;">
+                <div id="analysisProgressBar" class="progress-fill" style="width: 18%; transition: width 0.45s ease;"></div>
             </div>
         </div>
     </section>
@@ -1889,7 +2198,7 @@
          ========================================== -->
     <section id="resultScreen" class="screen-layer">
         <div class="result-shell">
-            <!-- 1. ملخص البصمة العطرية المختصر -->
+                        <!-- 1. ملخص البصمة العطرية المختصر -->
             <div class="result-hero-card">
                 <div id="resultTop3FamiliesStrip" class="top3-families-strip"></div>
 
@@ -1901,7 +2210,86 @@
             </div>
 
             <!-- 2. العطر الأول (بطاقة البطل تظهر مباشرة بدون تشتيت) -->
-            <div id="topOneHeroContainer" class="w-full"></div>
+            <div id="topOneHeroContainer" class="w-full"></div><!-- 4. العطر الثاني والثالث -->
+            <div id="topOtherTwoContainer" class="top3-grid"></div>
+            <!-- 5. بطاقة عرض الـ 3 عطور معاً -->
+            <div id="quizAllThreeBundleCard" class="hidden quiz-bundle-calm-card p-4 sm:p-5 space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#06B6C4]/20 pb-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFFBF0] text-[#9A6C06] border border-[#E5A91A]/45 mb-1.5">
+                            🎁 عرض خاص لنتيجتك — الأوفر إلك
+                        </span>
+                        <h3 class="text-base sm:text-lg font-black text-[#16323A] m-0">اطلب الـ 3 عطور سوا بتوفير خاص</h3>
+                        <p id="quizBundleNamesLine" class="text-xs sm:text-sm font-bold text-[#007684] mt-1 mb-0"></p>
+                    </div>
+
+                    <div class="bundle-size-toggle shrink-0">
+                        <button type="button" id="bundleSize10Btn" onclick="selectQuizBundleSize('10')" class="bundle-size-btn">3 تسترات × 10 مل</button>
+                        <button type="button" id="bundleSize30Btn" onclick="selectQuizBundleSize('30')" class="bundle-size-btn">3 عطور × 35 مل</button>
+                        <button type="button" id="bundleSize50Btn" onclick="selectQuizBundleSize('50')" class="bundle-size-btn">3 عطور × 60 مل</button>
+                        <button type="button" id="bundleSize100Btn" onclick="selectQuizBundleSize('100')" class="bundle-size-btn">3 عطور × 100 مل</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#06B6C4]/22 rounded-xl px-4 py-3">
+                    <div>
+                        <div class="text-xs sm:text-sm font-bold text-[#486069]">سعر الـ 3 عطور معاً:</div>
+                        <div id="quizBundleDeliveryLine" class="text-[11px] font-bold text-[#647E87] mt-0.5">التوصيل: 3,000 د.ع</div>
+                    </div>
+                    <div class="flex flex-wrap items-baseline gap-2">
+                        <span id="quizBundleOldPrice" class="hidden text-xs sm:text-sm font-bold text-[#8A9BA3] line-through"></span>
+                        <span id="quizBundleFinalPrice" class="text-xl sm:text-2xl font-black text-[#00707D]"></span>
+                        <span id="quizBundleSavingsBadge" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200"></span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <button type="button" id="quizBundleMainOrderBtn" onclick="toggleBundleOrderChoices(event)" class="btn-direct-order-primary">
+                        <span id="quizBundleMainOrderLabel">اطلب الـ 3 عطور الآن</span>
+                    </button>
+                    <div id="bundleOrderChoices" class="order-choice-panel">
+                        <div class="order-choice-hint">اختر طريقة الطلب الأسهل إلك:</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button type="button" id="quizBundleOrderBtn" class="btn-direct-order-primary">
+                                <span>طلب مباشر سريع (العنوان والرقم)</span>
+                            </button>
+                            <a id="quizBundleWaLink" href="https://wa.me/9647760955828" target="_blank" rel="noopener noreferrer"
+                               class="btn-wa-order-secondary">
+                                <span>طلب عن طريق الواتساب</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+            <!-- 4.5 بطاقة مشاركة النتيجة ستوري + كوبون 5,000 د.ع بدون شروط -->
+            <div id="resultStoryShareCard" class="story-share-reward-card space-y-3" role="region" aria-label="شارك نتيجتك ستوري واربح كوبون">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <span class="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white text-[#9A6700] border border-[#E5A91A]/45">
+                            🎁 هدية فورية — بدون أي شروط
+                        </span>
+                        <h3 class="text-sm sm:text-base font-black text-[#16323A] m-0">
+                            شارك نتيجتك ستوري واربح كوبون خصم 5,000 د.ع مباشرة!
+                        </h3>
+                        <p class="text-xs font-bold text-[#486069] m-0 leading-relaxed">
+                            حمّل بطاقة شخصيتك العطرية، شاركها على ستوري إنستغرام وسوّيلنا تاغ <strong dir="ltr" class="text-[#007684]">@rashaaco</strong> — ويوصلك كوبون خصم <strong>5,000 دينار بدون شروط</strong> فوراً بالرسائل.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:items-end gap-2 shrink-0">
+                        <button type="button" id="shareStoryCardBtn" onclick="shareResultAsStoryCard(event)"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm text-white shadow-sm transition-transform active:scale-[0.98]"
+                                style="background: linear-gradient(135deg, #E1306C 0%, #C13584 55%, #F77737 100%); cursor: pointer; border: none;">
+                            <span>📸 تحميل / مشاركة صورة الستوري</span>
+                        </button>
+                        <a href="https://www.instagram.com/rashaaco/" target="_blank" rel="noopener noreferrer"
+                           class="text-[11px] font-extrabold text-[#00707D] hover:underline text-center sm:text-left" style="text-decoration: none;">
+                            افتح حسابنا <span dir="ltr">@rashaaco</span> للتاغ ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
 
             <!-- 3. شريط الضمانات والشفافية الهادئ (بطاقة واحدة نظيفة بدون أسود) -->
             <div class="calm-trust-card" role="region" aria-label="ضمانات رَشّة">
@@ -1933,56 +2321,102 @@
                 </div>
             </div>
 
-            <!-- 4. العطر الثاني والثالث -->
-            <div id="topOtherTwoContainer" class="top3-grid"></div>
-
-            <!-- 5. بطاقة عرض الـ 3 عطور معاً (تصميم فاتح هادئ بالتركوازي اللؤلؤي — بدون أسود) -->
-            <div id="quizAllThreeBundleCard" class="hidden quiz-bundle-calm-card p-4 sm:p-5 space-y-3.5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#06B6C4]/20 pb-3">
+            <!-- 3.5 آراء وتقييمات زبائن رَشّة الحقيقيين من المتجر (+470 تقييم) -->
+            <div id="resultReviewsSection" class="reviews-social-card" role="region" aria-label="آراء زبائن رَشّة">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div>
-                        <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFFBF0] text-[#9A6C06] border border-[#E5A91A]/45 mb-1.5">
-                            🎁 عرض خاص لنتيجتك — الأوفر إلك
-                        </span>
-                        <h3 class="text-base sm:text-lg font-black text-[#16323A] m-0">اطلب الـ 3 عطور سوا بتوفير خاص</h3>
-                        <p id="quizBundleNamesLine" class="text-xs sm:text-sm font-bold text-[#007684] mt-1 mb-0"></p>
+                        <div class="text-xs sm:text-sm font-black text-[#16323A]">⭐ تقييم 4.9 / 5 من أكثر من 470 زبون حقيقي</div>
+                        <div class="text-[11px] font-bold text-[#5C727A] mt-0.5">تجارب حقيقية لزبائن رَشّة من بغداد والمحافظات</div>
+                    </div>
+                    <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">
+                        تقييمات موثّقة ✓
+                    </span>
+                </div>
+
+                <div class="reviews-scroll-track">
+                    <div class="review-mini-card">
+                        <div class="text-xs font-semibold text-[#16323A] leading-relaxed">
+                            «شكراً بعد ما عرفتو ذوقي صدك انطيتوني كل العطور على ذوقي الي احبه بالضبط.. تجربة حلوة وراح اعيدها ويسوة سعره وأكثر بهواي»
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#E6F1F3]">
+                            <span class="font-extrabold text-[#00707D]">أحمد — البصرة</span>
+                            <span class="text-[#D4960A] font-black">★★★★★</span>
+                        </div>
                     </div>
 
-                    <div class="bundle-size-toggle shrink-0">
-                        <button type="button" id="bundleSize10Btn" onclick="selectQuizBundleSize('10')" class="bundle-size-btn">3 تسترات × 10 مل</button>
-                        <button type="button" id="bundleSize30Btn" onclick="selectQuizBundleSize('30')" class="bundle-size-btn">3 عطور × 30 مل</button>
-                        <button type="button" id="bundleSize50Btn" onclick="selectQuizBundleSize('50')" class="bundle-size-btn">3 عطور × 50 مل</button>
-                        <button type="button" id="bundleSize100Btn" onclick="selectQuizBundleSize('100')" class="bundle-size-btn">3 عطور × 100 مل</button>
+                    <div class="review-mini-card">
+                        <div class="text-xs font-semibold text-[#16323A] leading-relaxed">
+                            «العطر روعة وصدگ نسبة التطابق مع الأصلي فوگ الـ 90% صراحة بدون مجاملة، والعطور الباقية اللي جربتها مفووولة»
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#E6F1F3]">
+                            <span class="font-extrabold text-[#00707D]">أحمد — كركوك</span>
+                            <span class="text-[#D4960A] font-black">★★★★★</span>
+                        </div>
+                    </div>
+
+                    <div class="review-mini-card">
+                        <div class="text-xs font-semibold text-[#16323A] leading-relaxed">
+                            «ما توقعت الثبات هيچ قوي على هالسعر، يستاهل 5 نجوم بالراحة.. أذكى فكرة هي التسترات، جربت العطور بالبيت قبل ما أختار الحجم الكبير»
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#E6F1F3]">
+                            <span class="font-extrabold text-[#00707D]">عمر — كربلاء</span>
+                            <span class="text-[#D4960A] font-black">★★★★★</span>
+                        </div>
+                    </div>
+
+                    <div class="review-mini-card">
+                        <div class="text-xs font-semibold text-[#16323A] leading-relaxed">
+                            «الصراحة جنت مترددة أطلب أونلاين، بس من فحصته كدام المندوب انصدمت بالجودة، التغليف أنيق وكل العطور ثباتها قوي ونقي»
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#E6F1F3]">
+                            <span class="font-extrabold text-[#00707D]">رنا — بغداد</span>
+                            <span class="text-[#D4960A] font-black">★★★★★</span>
+                        </div>
+                    </div>
+
+                    <div class="review-mini-card">
+                        <div class="text-xs font-semibold text-[#16323A] leading-relaxed">
+                            «أخذت أول شي تستر 10 مل أجربه، وبنفس الأسبوع رجعت طلبت الـ 100 مل.. كل اللي كعدت وياهم سألوني شنو عطرك»
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#E6F1F3]">
+                            <span class="font-extrabold text-[#00707D]">ميسم — بغداد</span>
+                            <span class="text-[#D4960A] font-black">★★★★★</span>
+                        </div>
+                    </div>
+
+                    <div class="review-mini-card">
+                        <div class="text-xs font-semibold text-[#16323A] leading-relaxed">
+                            «ضمان الـ 48 ساعة والفحص كدام المندوب خلاني أطلب وأني مطمن، وفعلاً ما ندمت.. شغلكم يفرق عن الكل صراحة»
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#E6F1F3]">
+                            <span class="font-extrabold text-[#00707D]">سيف البياتي</span>
+                            <span class="text-[#D4960A] font-black">★★★★★</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#06B6C4]/22 rounded-xl px-4 py-3">
-                    <div>
-                        <div class="text-xs sm:text-sm font-bold text-[#486069]">سعر الـ 3 عطور معاً:</div>
-                        <div id="quizBundleDeliveryLine" class="text-[11px] font-bold text-[#647E87] mt-0.5">التوصيل: 3,000 د.ع</div>
-                    </div>
-                    <div class="flex flex-wrap items-baseline gap-2">
-                        <span id="quizBundleOldPrice" class="hidden text-xs sm:text-sm font-bold text-[#8A9BA3] line-through"></span>
-                        <span id="quizBundleFinalPrice" class="text-xl sm:text-2xl font-black text-[#00707D]"></span>
-                        <span id="quizBundleSavingsBadge" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200"></span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button type="button" id="quizBundleOrderBtn" class="btn-direct-order-primary">
-                        <span>طلب مباشر سريع (العنوان والرقم)</span>
-                    </button>
-                    <a id="quizBundleWaLink" href="https://wa.me/9647760955828" target="_blank" rel="noopener noreferrer"
-                       class="btn-wa-order-secondary">
-                        <span>شراء الـ 3 عطور عبر واتساب</span>
-                    </a>
-                </div>
+                <a href="https://www.instagram.com/rashaaco/" target="_blank" rel="noopener noreferrer" class="review-ig-highlight-btn">
+                    <span>📸 زوروا هايلايت آراء الزبائن على صفحتنا في إنستغرام <span dir="ltr">@rashaaco</span> ←</span>
+                </a>
             </div>
 
-            <!-- 6. زر واحد نظيف في نهاية الصفحة لتصفح المزيد من العطور المشابهة لذوقك -->
-            <a id="resultSimilarBottomBtn" href="https://shop-rashaa.netlify.app/" target="_blank" rel="noopener noreferrer"
-               onclick="trackStoreBrowseView('Similar_Family_Bottom')" class="btn-similar-bottom-calm">
-                <span>تصفح المزيد من العطور المشابهة لذوقك في المتجر ←</span>
-            </a>
+            
+
+            
+                        <div id="resultFamilyBridgeCard" class="hidden" style="background:linear-gradient(135deg,#FFFFFF,#F3FBFB); border:1px solid rgba(6,182,196,0.28); border-radius:18px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; box-shadow:0 4px 14px rgba(16,42,49,0.05);">
+                <div style="min-width:0; flex:1;">
+                    <div style="font-size:0.78rem; font-weight:900; color:#16323A;">تريد تشوف خيارات أكثر من نفس عائلتك؟</div>
+                    <div id="resultFamilyBridgeSub" style="font-size:0.7rem; font-weight:700; color:#526770; margin-top:2px;">تصفّح باقي عطور عائلتك المفلترة لذوقك مباشرة بالمتجر</div>
+                </div>
+                <a id="resultFamilyBridgeBtn" href="https://shop-rashaa.netlify.app/" target="_blank" rel="noopener noreferrer"
+                   onclick="trackStoreBrowseView('Family_Bridge_Direct')"
+                   style="display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:12px; background:#009BA6; color:#FFFFFF; font-size:0.76rem; font-weight:900; text-decoration:none; white-space:nowrap; box-shadow:0 4px 12px rgba(0,155,166,0.22);">
+                    <span>باقي عطور عائلتك ↗</span>
+                </a>
+            </div>
+
+
+            </div>
 
             <!-- 7. الروابط الثانوية الهادئة (المتجر + استشارة خبير رشة + إنستغرام + مشاركة) -->
             <div class="result-hub-card">
@@ -2050,7 +2484,21 @@
                     </div>
                 </div>
 
-                <form id="directOrderForm" onsubmit="submitDirectOrderForm(event)" novalidate class="space-y-3.5">
+                <!-- عرض الترقية السريع بلمسة واحدة (Order Bump) -->
+                <div id="orderBumpBox" class="hidden order-bump-box" onclick="toggleOrderBump()" role="checkbox" aria-checked="false" tabindex="0">
+                    <div class="flex items-start gap-2.5">
+                        <input id="orderBumpCheckbox" type="checkbox" class="mt-1 w-4 h-4 accent-[#007684] cursor-pointer shrink-0" onclick="event.stopPropagation(); toggleOrderBump();" />
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span id="orderBumpBadge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">عرض خاص</span>
+                                <span id="orderBumpTitle" class="text-xs font-black text-[#16323A]"></span>
+                            </div>
+                            <p id="orderBumpSub" class="text-[11px] font-bold text-[#486069] m-0 mt-1 leading-snug"></p>
+                        </div>
+                    </div>
+                </div>
+
+                                <form id="directOrderForm" onsubmit="submitDirectOrderForm(event)" novalidate class="space-y-3.5">
                     <div>
                         <label for="orderAddressInput" class="block text-xs font-extrabold text-[#16323A] mb-1.5">
                             العنوان الكامل <span class="text-red-500">*</span>
@@ -2103,8 +2551,11 @@
 
                 <div class="space-y-1.5">
                     <h4 class="text-lg sm:text-xl font-black text-[#16323A] m-0">تم استلام طلبك بنجاح</h4>
-                    <p class="text-xs sm:text-sm font-semibold text-[#486069] leading-relaxed m-0">
-                        شكراً لاختيارك عطور <strong>رَشّة</strong>. سيتم التواصل معك خلال الساعات القادمة لتثبيت وتأكيد طلبك.
+                    <p class="text-xs sm:text-sm font-bold text-[#00707D] leading-relaxed m-0">
+                        راح يتم تجهيز طلبك اليوم وباجر ان شاء الله يكون يمك 🩵
+                    </p>
+                    <p class="text-[11px] font-semibold text-[#5C727A] leading-relaxed m-0">
+                        شكراً لاختيارك عطور <strong>رَشّة</strong> — بس يوصلك العطر صوّره بستوري وسوّيلنا تاغ <span dir="ltr">@rashaaco</span>!
                     </p>
                 </div>
 
@@ -2128,6 +2579,11 @@
                 </div>
 
                 <div class="space-y-2.5 pt-1">
+                    <a href="https://www.instagram.com/rashaaco/" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-extrabold text-sm text-white shadow-sm transition-transform active:scale-[0.98]"
+                       style="background: linear-gradient(135deg, #E1306C 0%, #C13584 55%, #F77737 100%); text-decoration: none;">
+                        <span>📸 تابعنا على إنستغرام وشاهد الستوري (<span dir="ltr">@rashaaco</span>)</span>
+                    </a>
                     <button type="button" onclick="closeDirectOrderModal()" class="direct-order-submit">
                         <span>تم، شكراً</span>
                     </button>
@@ -2136,6 +2592,72 @@
                        class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#F7FAFA] hover:bg-[#EDF5F7] text-[#486069] border border-[#D3E0E4] no-underline transition-colors">
                         <span>لأي استفسار تواصل معنا عبر واتساب</span>
                     </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- نافذة تفاصيل العطر السريعة داخل نفس الصفحة (بدون إخراج الزبون للمتجر) -->
+    <div id="perfumeQuickViewModal" class="quick-view-backdrop" role="dialog" aria-modal="true" aria-labelledby="qvPerfumeTitle" onclick="handleQuickViewBackdropClick(event)">
+        <div class="quick-view-card" onclick="event.stopPropagation()">
+            <div class="direct-order-header">
+                <div class="min-w-0">
+                    <span id="qvFamilyBadge" class="inline-flex text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#EFFAFB] text-[#00707D] border border-[#06B6C4]/30"></span>
+                    <h3 id="qvPerfumeTitle" class="text-base sm:text-lg font-black text-[#16323A] m-0 mt-1 truncate"></h3>
+                </div>
+                <button type="button" class="direct-order-close" onclick="closePerfumeQuickView()" aria-label="إغلاق">×</button>
+            </div>
+            <div class="p-5 space-y-3.5">
+                <div class="relative w-full h-44 rounded-2xl bg-[#FAF9F6] border border-[#16323A]/8 flex items-center justify-center overflow-hidden">
+                    <div id="qvImageWrap" class="w-full h-full flex items-center justify-center"></div>
+                    <span id="qvMatchBadge" class="absolute top-2.5 right-2.5 text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#FFFBF0] text-[#8F6404] border border-[#E5A91A]/45"></span>
+                </div>
+
+                <p id="qvDescription" class="text-xs sm:text-sm font-semibold text-[#36505A] leading-relaxed m-0"></p>
+
+                <div class="bg-[#F7FAFA] border border-[#E3EEF1] rounded-xl p-3 space-y-2">
+                    <div class="text-[11px] font-black text-[#16323A]">النوتات والرائحة الأساسية:</div>
+                    <div id="qvNotesChips" class="flex flex-wrap gap-1.5"></div>
+                    <div class="grid grid-cols-2 gap-3 pt-1.5">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-extrabold text-[#486069] mb-1">
+                                <span>الثبات</span>
+                                <span id="qvLongevityLabel" class="text-[#00707D]">عالٍ</span>
+                            </div>
+                            <div class="qv-stat-bar-track"><div id="qvLongevityBar" class="qv-stat-bar-fill" style="width: 88%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-extrabold text-[#486069] mb-1">
+                                <span>الفوحان</span>
+                                <span id="qvProjectionLabel" class="text-[#00707D]">واضح</span>
+                            </div>
+                            <div class="qv-stat-bar-track"><div id="qvProjectionBar" class="qv-stat-bar-fill" style="width: 84%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-[#EFFAFB] border border-[#06B6C4]/25 rounded-xl px-3.5 py-2.5 text-xs">
+                    <div>
+                        <span class="font-bold text-[#486069]">الحجم المختار: </span>
+                        <span id="qvSizeLabel" class="font-black text-[#16323A]"></span>
+                    </div>
+                    <span id="qvPriceLabel" class="text-base font-black text-[#00707D]"></span>
+                </div>
+
+                <div class="space-y-2">
+                    <button type="button" id="qvMainOrderBtn" onclick="toggleQvOrderChoices(event)" class="btn-direct-order-primary">
+                        <span>اطلب هذا العطر الآن</span>
+                    </button>
+                    <div id="qvOrderChoices" class="order-choice-panel">
+                        <div class="order-choice-hint">اختر طريقة الطلب الأسهل إلك:</div>
+                        <button type="button" id="qvDirectOrderBtn" class="btn-direct-order-primary">
+                            <span>طلب مباشر سريع — العنوان والرقم</span>
+                        </button>
+                        <a id="qvWaOrderBtn" href="https://wa.me/9647760955828" target="_blank" rel="noopener noreferrer" class="btn-wa-order-secondary">
+                            <span>طلب عن طريق الواتساب</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2390,20 +2912,20 @@
     };
 
     const FALLBACK_PERFUMES = [
-        { id: "rasha-01", name: "رَشّة 01 — انتعاش حمضي", house: "", family: "حمضي", families: ["حمضي"], prices: { "10": 5000, "30": 25000, "50": 38000, "100": 65000 }, imageUrl: "" },
-        { id: "rasha-02", name: "رَشّة 02 — نسمة خضراء", house: "", family: "أخضر", families: ["أخضر"], prices: { "10": 5000, "30": 28000, "50": 42000, "100": 72000 }, imageUrl: "" },
-        { id: "rasha-03", name: "رَشّة 03 — ورد ناعم", house: "", family: "زهري", families: ["زهري"], prices: { "10": 5000, "30": 27000, "50": 40000, "100": 70000 }, imageUrl: "" },
-        { id: "rasha-04", name: "رَشّة 04 — بهجة فاكهية", house: "", family: "فاكهي", families: ["فاكهي"], prices: { "10": 5000, "30": 26000, "50": 39000, "100": 68000 }, imageUrl: "" },
-        { id: "rasha-05", name: "رَشّة 05 — نسيم مائي", house: "", family: "مائي", families: ["مائي"], prices: { "10": 5000, "30": 30000, "50": 46000, "100": 78000 }, imageUrl: "" },
-        { id: "rasha-06", name: "رَشّة 06 — أخشاب رصينة", house: "", family: "خشبي", families: ["خشبي"], prices: { "10": 5000, "30": 27000, "50": 41000, "100": 70000 }, imageUrl: "" },
-        { id: "rasha-07", name: "رَشّة 07 — دفء فانيليا", house: "", family: "غورماند حلو", families: ["غورماند حلو"], prices: { "10": 5000, "30": 25000, "50": 38000, "100": 65000 }, imageUrl: "" },
-        { id: "rasha-08", name: "رَشّة 08 — عنبر ذهبي", house: "", family: "عنبري", families: ["عنبري"], prices: { "10": 5000, "30": 28000, "50": 43000, "100": 74000 }, imageUrl: "" },
-        { id: "rasha-09", name: "رَشّة 09 — كلاسيك فاخر", house: "", family: "شيبر", families: ["شيبر"], prices: { "10": 5000, "30": 26000, "50": 40000, "100": 69000 }, imageUrl: "" },
-        { id: "rasha-10", name: "رَشّة 10 — أروماتيك راقي", house: "", family: "أروماتيك", families: ["أروماتيك"], prices: { "10": 5000, "30": 27000, "50": 42000, "100": 72000 }, imageUrl: "" },
-        { id: "rasha-11", name: "رَشّة 11 — ورد وعنبر", house: "", family: "زهري عنبري", families: ["زهري عنبري"], prices: { "10": 5000, "30": 28000, "50": 43000, "100": 74000 }, imageUrl: "" },
-        { id: "rasha-12", name: "رَشّة 12 — مسك صافي", house: "", family: "مسكي", families: ["مسكي"], prices: { "10": 5000, "30": 27000, "50": 41000, "100": 71000 }, imageUrl: "" },
-        { id: "rasha-13", name: "رَشّة 13 — عود ملكي", house: "", family: "عودي", families: ["عودي"], prices: { "10": 5000, "30": 32000, "50": 49000, "100": 84000 }, imageUrl: "" },
-        { id: "rasha-14", name: "رَشّة 14 — جلد فاخر", house: "", family: "جلدي", families: ["جلدي"], prices: { "10": 5000, "30": 25000, "50": 38000, "100": 66000 }, imageUrl: "" }
+        { id: "rasha-01", name: "رَشّة 01 — انتعاش حمضي", house: "", family: "حمضي", families: ["حمضي"], prices: { "10": 6000, "30": 25000, "50": 38000, "100": 65000 }, imageUrl: "" },
+        { id: "rasha-02", name: "رَشّة 02 — نسمة خضراء", house: "", family: "أخضر", families: ["أخضر"], prices: { "10": 6000, "30": 28000, "50": 42000, "100": 72000 }, imageUrl: "" },
+        { id: "rasha-03", name: "رَشّة 03 — ورد ناعم", house: "", family: "زهري", families: ["زهري"], prices: { "10": 6000, "30": 27000, "50": 40000, "100": 70000 }, imageUrl: "" },
+        { id: "rasha-04", name: "رَشّة 04 — بهجة فاكهية", house: "", family: "فاكهي", families: ["فاكهي"], prices: { "10": 6000, "30": 26000, "50": 39000, "100": 68000 }, imageUrl: "" },
+        { id: "rasha-05", name: "رَشّة 05 — نسيم مائي", house: "", family: "مائي", families: ["مائي"], prices: { "10": 6000, "30": 30000, "50": 46000, "100": 78000 }, imageUrl: "" },
+        { id: "rasha-06", name: "رَشّة 06 — أخشاب رصينة", house: "", family: "خشبي", families: ["خشبي"], prices: { "10": 6000, "30": 27000, "50": 41000, "100": 70000 }, imageUrl: "" },
+        { id: "rasha-07", name: "رَشّة 07 — دفء فانيليا", house: "", family: "غورماند حلو", families: ["غورماند حلو"], prices: { "10": 6000, "30": 25000, "50": 38000, "100": 65000 }, imageUrl: "" },
+        { id: "rasha-08", name: "رَشّة 08 — عنبر ذهبي", house: "", family: "عنبري", families: ["عنبري"], prices: { "10": 6000, "30": 28000, "50": 43000, "100": 74000 }, imageUrl: "" },
+        { id: "rasha-09", name: "رَشّة 09 — كلاسيك فاخر", house: "", family: "شيبر", families: ["شيبر"], prices: { "10": 6000, "30": 26000, "50": 40000, "100": 69000 }, imageUrl: "" },
+        { id: "rasha-10", name: "رَشّة 10 — أروماتيك راقي", house: "", family: "أروماتيك", families: ["أروماتيك"], prices: { "10": 6000, "30": 27000, "50": 42000, "100": 72000 }, imageUrl: "" },
+        { id: "rasha-11", name: "رَشّة 11 — ورد وعنبر", house: "", family: "زهري عنبري", families: ["زهري عنبري"], prices: { "10": 6000, "30": 28000, "50": 43000, "100": 74000 }, imageUrl: "" },
+        { id: "rasha-12", name: "رَشّة 12 — مسك صافي", house: "", family: "مسكي", families: ["مسكي"], prices: { "10": 6000, "30": 27000, "50": 41000, "100": 71000 }, imageUrl: "" },
+        { id: "rasha-13", name: "رَشّة 13 — عود ملكي", house: "", family: "عودي", families: ["عودي"], prices: { "10": 6000, "30": 32000, "50": 49000, "100": 84000 }, imageUrl: "" },
+        { id: "rasha-14", name: "رَشّة 14 — جلد فاخر", house: "", family: "جلدي", families: ["جلدي"], prices: { "10": 6000, "30": 25000, "50": 38000, "100": 66000 }, imageUrl: "" }
     ];
 
     let storePerfumes = [...FALLBACK_PERFUMES];
@@ -2436,28 +2958,31 @@
     }
 
     function detectSizeKeyFromLabel(label) {
-        const s = String(label || '').trim();
+        const s = String(label || '').trim().replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
         if (/(?:^|[^\d])100(?:$|[^\d])/.test(s)) return '100';
-        if (/(?:^|[^\d])50(?:$|[^\d])/.test(s)) return '50';
-        if (/(?:^|[^\d])30(?:$|[^\d])/.test(s)) return '30';
+        if (/(?:^|[^\d])(?:60|50)(?:$|[^\d])/.test(s)) return '50';
+        if (/(?:^|[^\d])(?:35|30)(?:$|[^\d])/.test(s)) return '30';
         if (/(?:^|[^\d])10(?:$|[^\d])|تستر/i.test(s)) return '10';
         return s || '30';
     }
 
     function getSizeDisplayMeta(sizeKey, rawLabel) {
         const map = {
-            '10':  { chipLabel: '10 مل تستر', btnLabel: 'تستر 10 مل', waLabel: '10 مل تستر', pixelCat: 'Tester 10ml',  order: 1 },
-            '30':  { chipLabel: '30 مل',      btnLabel: '30 مل',      waLabel: '30 مل',      pixelCat: 'Perfume 30ml', order: 2 },
-            '50':  { chipLabel: '50 مل',      btnLabel: '50 مل',      waLabel: '50 مل',      pixelCat: 'Perfume 50ml', order: 3 },
-            '100': { chipLabel: '100 مل',     btnLabel: '100 مل',     waLabel: '100 مل',     pixelCat: 'Perfume 100ml', order: 4 }
+            '30':  { chipLabel: '35 مل',        btnLabel: '35 مل',      waLabel: '35 مل',      pixelCat: 'Perfume 35ml', order: 1 },
+            '50':  { chipLabel: '60 مل',        btnLabel: '60 مل',      waLabel: '60 مل',      pixelCat: 'Perfume 60ml', order: 2 },
+            '100': { chipLabel: '100 مل',       btnLabel: '100 مل',     waLabel: '100 مل',     pixelCat: 'Perfume 100ml', order: 3 },
+            '10':  { chipLabel: '10 مل (تستر)', btnLabel: 'تستر 10 مل', waLabel: '10 مل تستر', pixelCat: 'Tester 10ml',  order: 4 }
         };
         if (map[sizeKey]) {
+            const normLabel = rawLabel && rawLabel.trim()
+                ? rawLabel.trim().replace(/30\s*مل/g, '35 مل').replace(/50\s*مل/g, '60 مل')
+                : map[sizeKey].chipLabel;
             return {
                 ...map[sizeKey],
-                chipLabel: rawLabel && rawLabel.trim() ? rawLabel.trim() : map[sizeKey].chipLabel
+                chipLabel: normLabel
             };
         }
-        const lbl = (rawLabel && rawLabel.trim()) ? rawLabel.trim() : String(sizeKey || '30 مل');
+        const lbl = (rawLabel && rawLabel.trim()) ? rawLabel.trim().replace(/30\s*مل/g, '35 مل').replace(/50\s*مل/g, '60 مل') : String(sizeKey || '35 مل');
         return { chipLabel: lbl, btnLabel: lbl, waLabel: lbl, pixelCat: `Perfume ${lbl}`, order: 5 };
     }
 
@@ -2500,10 +3025,10 @@
     function getPerfumeSizeOptions(p) {
         if (!p) {
             return [
-                { sizeKey: '10',  ...getSizeDisplayMeta('10'),  price: 5000,  oldPrice: 0 },
-                { sizeKey: '30',  ...getSizeDisplayMeta('30'),  price: 25000, oldPrice: 0 },
-                { sizeKey: '50',  ...getSizeDisplayMeta('50'),  price: 38000, oldPrice: 0 },
-                { sizeKey: '100', ...getSizeDisplayMeta('100'), price: 65000, oldPrice: 0 }
+                { sizeKey: '10',  ...getSizeDisplayMeta('10'),  price: 6000,  oldPrice: 0 },
+                { sizeKey: '30',  ...getSizeDisplayMeta('30'),  price: 12000, oldPrice: 0 },
+                { sizeKey: '50',  ...getSizeDisplayMeta('50'),  price: 20000, oldPrice: 0 },
+                { sizeKey: '100', ...getSizeDisplayMeta('100'), price: 29000, oldPrice: 0 }
             ];
         }
 
@@ -2545,8 +3070,17 @@
         }
 
         if (options.length === 0 && p.prices && typeof p.prices === 'object') {
-            ['10', '30', '50', '100'].forEach(sk => {
-                const pr = Number(p.prices[sk] ?? p.prices[Number(sk)]) || 0;
+            [
+                { sk: '10', keys: ['10'] },
+                { sk: '30', keys: ['35', '30'] },
+                { sk: '50', keys: ['60', '50'] },
+                { sk: '100', keys: ['100'] }
+            ].forEach(({ sk, keys }) => {
+                let pr = 0;
+                for (const k of keys) {
+                    const v = Number(p.prices[k] ?? p.prices[Number(k)]) || 0;
+                    if (v > 0) { pr = v; break; }
+                }
                 if (pr > 0) {
                     const { price, oldPrice } = extractVariantPrices({ price: pr }, p, sk);
                     seenKeys.add(sk);
@@ -2562,7 +3096,7 @@
         }
 
         if (options.length === 0) {
-            options.push({ sizeKey: '30', ...getSizeDisplayMeta('30'), price: 25000, oldPrice: 0 });
+            options.push({ sizeKey: '30', ...getSizeDisplayMeta('30'), price: 12000, oldPrice: 0 });
         }
 
         options.sort((a, b) => a.order - b.order);
@@ -2573,7 +3107,7 @@
         const opts = getPerfumeSizeOptions(p);
         const exact = opts.find(o => o.sizeKey === String(sizeKey));
         if (exact) return exact.price;
-        if (String(sizeKey) === '10') return Number(p?.testerPrice) || 5000;
+        if (String(sizeKey) === '10') return Number(p?.testerPrice) || 6000;
         const v30 = opts.find(o => o.sizeKey === '30') || opts[0];
         const base30 = v30 ? v30.price : 25000;
         if (String(sizeKey) === '50') return Math.round((base30 * 1.55) / 1000) * 1000;
@@ -2596,7 +3130,7 @@
             if (rawC) {
                 const parsedC = JSON.parse(rawC);
                 if (parsedC && typeof parsedC === 'object') {
-                    storeConfig = { ...storeConfig, ...parsedC, deliveryFee: QUIZ_DELIVERY_FEE };
+                    storeConfig = { ...storeConfig, ...parsedC, deliveryFee: Number.isFinite(Number(parsedC.deliveryFee)) ? Number(parsedC.deliveryFee) : QUIZ_DELIVERY_FEE };
                     if (storeConfig.whatsapp) WHATSAPP_NUMBER = storeConfig.whatsapp;
                 }
             }
@@ -2631,8 +3165,9 @@
             const d = rawCfg;
             storeConfig = {
                 whatsapp: String(d.whatsapp || '9647760955828'),
-                deliveryFee: QUIZ_DELIVERY_FEE,
+                deliveryFee: Number.isFinite(Number(d.deliveryFee)) ? Math.max(0, Number(d.deliveryFee)) : QUIZ_DELIVERY_FEE,
                 freeDeliveryEnabled: Boolean(d.freeDeliveryEnabled),
+                freeDeliveryPromoCode: String(d.freeDeliveryPromoCode || 'FREERASHA').trim().toUpperCase(),
                 freeDeliveryThreshold: Number.isFinite(Number(d.freeDeliveryThreshold)) ? Math.max(0, Number(d.freeDeliveryThreshold)) : 0,
                 quizPicks: d.quizPicks && typeof d.quizPicks === 'object' ? d.quizPicks : {},
                 quizBundleSettings: {
@@ -2701,25 +3236,30 @@
         const picks = storeConfig.quizPicks && typeof storeConfig.quizPicks === 'object' ? storeConfig.quizPicks : {};
         const famPick = picks[familyStoreKey] || {};
         const primaryGender = gender === 'women' ? 'women' : 'men';
-        const altGender = primaryGender === 'women' ? 'men' : 'women';
+        const isSafeGender = (p) => isPerfumeGenderMatchForQuiz(p, primaryGender);
+        const isExactGender = (p) => detectPerfumeGenderForQuiz(p) === primaryGender;
 
-        // 1) اختيار المالك المحدد لهذا الجنس والعائلة
+        // 1) اختيار المالك المحدد لهذا الجنس والعائلة (بشرط عدم مخالفة الجنس)
         if (famPick[primaryGender]) {
             const exact = storePerfumes.find(p => p.id === famPick[primaryGender]);
-            if (exact) return exact;
+            if (exact && isSafeGender(exact)) return exact;
         }
-        // 2) بديل: اختيار المالك للجنس الآخر في نفس العائلة
-        if (famPick[altGender]) {
-            const alt = storePerfumes.find(p => p.id === famPick[altGender]);
-            if (alt) return alt;
-        }
-        // 3) بديل تلقائي: أول عطر متوفر (غير بوكس) في نفس العائلة من المتجر
-        const inFam = storePerfumes.find(p => !p.isBundle && p.inStock !== false && (
+        // 2) عطر متوفر من نفس العائلة ونفس الجنس تحديداً (رجالي للرجال / نسائي للنساء)
+        const sameFamExact = storePerfumes.find(p => !p.isBundle && p.inStock !== false && isExactGender(p) && (
             (Array.isArray(p.families) && p.families.includes(familyStoreKey)) || p.family === familyStoreKey
         ));
-        if (inFam) return inFam;
+        if (sameFamExact) return sameFamExact;
 
-        return storePerfumes.find(p => !p.isBundle) || FALLBACK_PERFUMES[0];
+        // 3) عطر متوفر من نفس العائلة (للجنسين) — بدون أي عطر من الجنس المعاكس أبداً
+        const sameFamSafe = storePerfumes.find(p => !p.isBundle && p.inStock !== false && isSafeGender(p) && (
+            (Array.isArray(p.families) && p.families.includes(familyStoreKey)) || p.family === familyStoreKey
+        ));
+        if (sameFamSafe) return sameFamSafe;
+
+        // 4) بديل آمن من نفس الجنس أو للجنسين (لا يرشح الجنس المعاكس أبداً)
+        return storePerfumes.find(p => !p.isBundle && p.inStock !== false && isExactGender(p))
+            || storePerfumes.find(p => !p.isBundle && p.inStock !== false && isSafeGender(p))
+            || FALLBACK_PERFUMES[0];
     }
 
     const DRIVE_ASSETS = {
@@ -2745,7 +3285,8 @@
     }
 
     function getStoreFamilyUrl(storeKey) {
-        return `${STORE_BASE_URL}?family=${encodeURIComponent(storeKey)}`;
+        const gParam = selectedGender === 'women' ? 'women' : 'men';
+        return `${STORE_BASE_URL}?family=${encodeURIComponent(storeKey)}&gender=${gParam}`;
     }
 
     // اختصار سري للمالك: 5 ضغطات سريعة على الشعار العلوي
@@ -2923,17 +3464,202 @@
     };
 
     /* ============================================================================
-       3. نظام الـ 5 أسئلة الاحترافي بلهجة عراقية صافية (دقة تطابق عالية لـ 14 عائلة)
+       3. نظام الـ 5 أسئلة بالتفريع الذكي (دقة تطابق عالية ومباشرة لـ 14 عائلة عطرية)
        ============================================================================ */
+    const Q2_BRANCHES = {
+        fresh: {
+            subtitle: '2 / 5 — تحديد نوع الانتعاش بدقة',
+            question: 'من الروائح الباردة والمنعشة.. يا وحدة الأقرب لذوقك؟',
+            hint: '✓ اختر الريحة اللي تفتح نفسك أكثر (تكدر تختار أكثر من وحدة)',
+            answers: [
+                {
+                    id: 'citrus_opt',
+                    icon: '🍋',
+                    title: 'ليمون وبرتقال طازج',
+                    sub: 'انتعاش حمضي بارد ينطي نشاط وحيوية من أول رشة',
+                    scores: { citrus: 8.5, chypre: 1.5 }
+                },
+                {
+                    id: 'aquatic_opt',
+                    icon: '🌊',
+                    title: 'هوى بحر ونظافة باردة',
+                    sub: 'مثل نسمة بحر صافية وريحة انتعاش نقي وما يخنك',
+                    scores: { aquatic: 8.5, musk: 1.5 }
+                },
+                {
+                    id: 'green_opt',
+                    icon: '🌿',
+                    title: 'نعناع وأوراق خضراء وطبيعة',
+                    sub: 'مثل حديقة الصبح بعد المطر وشاي أخضر بارد',
+                    scores: { green: 8.5, aromatic: 1.5 }
+                },
+                {
+                    id: 'musk_opt',
+                    icon: '☁️',
+                    title: 'نظافة مسك أبيض وقطن ناعم',
+                    sub: 'ريحة ملابس مغسولة ونظيفة وهادية جداً',
+                    scores: { musk: 8.5, aquatic: 1.5, floral: 1 }
+                }
+            ]
+        },
+        sweet_floral: {
+            subtitle: '2 / 5 — تحديد نوع الحلاوة أو الورد',
+            question: 'من الروائح الحلوة والوردية.. شنو أكثر شي يجذبك؟',
+            hint: '✓ اختر النغمة اللي تحبها أكثر (تكدر تختار أكثر من وحدة)',
+            answers: [
+                {
+                    id: 'gourmand_opt',
+                    icon: '🍫',
+                    title: 'فانيليا، كراميل، وقهوة دافية',
+                    sub: 'ريحة حلويات فخمة وحلاوة دافية تذوّب القلب',
+                    scores: { gourmand: 8.5, amber: 1.5 }
+                },
+                {
+                    id: 'fruity_opt',
+                    icon: '🍑',
+                    title: 'فواكه طازجة وحلوة',
+                    sub: 'خوخ، توت، أناناس، وفواكه منعشة ومبهجة',
+                    scores: { fruity: 8.5, floral: 1, chypre: 1 }
+                },
+                {
+                    id: 'floral_opt',
+                    icon: '🌸',
+                    title: 'ورد طبيعي وياسمين ناعم',
+                    sub: 'ريحة أزهار راقية وناعمة بدون ثقل أو حلاوة زايدة',
+                    scores: { floral: 8.5, musk: 1.5 }
+                },
+                {
+                    id: 'amber_floral_opt',
+                    icon: '🌺',
+                    title: 'ورد ويا عنبر دافي وفخم',
+                    sub: 'مزيج جذاب يجمع نعومة الورد ودفء العنبر الشرقي',
+                    scores: { amber_floral: 8.5, amber: 1.5, floral: 1.5 }
+                }
+            ]
+        },
+        woody_classy: {
+            subtitle: '2 / 5 — تحديد الستايل الخشبي والرسمي',
+            question: 'بالعطور الراقية والرسمية.. يا طابع يعجبك أكثر؟',
+            hint: '✓ اختر الطابع الأقرب لشخصيتك (تكدر تختار أكثر من وحدة)',
+            answers: [
+                {
+                    id: 'woody_opt',
+                    icon: '🌲',
+                    title: 'أخشاب طبيعية وخشب صندل',
+                    sub: 'دافي، رصين، وثابت يليق بالشغل واللبس المرتّب',
+                    scores: { woody: 8.5, chypre: 1.5 }
+                },
+                {
+                    id: 'aromatic_opt',
+                    icon: '🪻',
+                    title: 'أعشاب نظيفة وريحة حلاقة راقية',
+                    sub: 'خزامى وأعشاب مرتّبة تنطي هيبة عملية ونظافة',
+                    scores: { aromatic: 8.5, woody: 1.5, green: 1 }
+                },
+                {
+                    id: 'chypre_opt',
+                    icon: '🏛️',
+                    title: 'فخامة كلاسيكية متوازنة',
+                    sub: 'انتعاش راقي بالبداية وعمق فخم يفرّقك عن الكل',
+                    scores: { chypre: 8.5, woody: 1.5, citrus: 1 }
+                },
+                {
+                    id: 'musk_classy_opt',
+                    icon: '☁️',
+                    title: 'مسك أبيض نظيف وهادي',
+                    sub: 'حضور راقي وقريب، ريحة نظافة فخمة بدون إزعاج',
+                    scores: { musk: 8.5, woody: 1.5, aromatic: 1 }
+                }
+            ]
+        },
+        oriental_heavy: {
+            subtitle: '2 / 5 — تحديد الطابع الشرقي والفخم',
+            question: 'بالعطور الفخمة والثقيلة.. يا ريحة تشدّك أكثر؟',
+            hint: '✓ اختر الريحة اللي تبيّن فخامتك (تكدر تختار أكثر من وحدة)',
+            answers: [
+                {
+                    id: 'oud_opt',
+                    icon: '🪔',
+                    title: 'دهن عود أصيل وبخور مجالس',
+                    sub: 'هيبة شرقية قوية ويا زعفران وبخور يثبت لأيام',
+                    scores: { oud: 8.5, amber: 1.5 }
+                },
+                {
+                    id: 'amber_opt',
+                    icon: '✨',
+                    title: 'عنبر ذهبي دافي وعميق',
+                    sub: 'دفء شرقي فخم وجذاب بدون حدة العود القوية',
+                    scores: { amber: 8.5, gourmand: 1.5, amber_floral: 1.5 }
+                },
+                {
+                    id: 'leather_opt',
+                    icon: '🧥',
+                    title: 'جلد فاخر ولمسة دخان جريئة',
+                    sub: 'ستايل فخم ومستقل، مثل ريحة الجلد الفاخر',
+                    scores: { leather: 8.5, woody: 1.5, oud: 1 }
+                },
+                {
+                    id: 'amber_floral_oriental_opt',
+                    icon: '🌺',
+                    title: 'عنبر وورد شرقي فخم',
+                    sub: 'فخامة شرقية ناعمة تجمع دفء العنبر ويا الورد',
+                    scores: { amber_floral: 8.5, amber: 2, oud: 1 }
+                }
+            ]
+        }
+    };
+
     const QUIZ_QUESTIONS = [
         {
-            subtitle: '1 / 5 — وقت ومكان الاستخدام',
+            subtitle: '1 / 5 — الجو العام للريحة',
+            question: 'بصورة عامة.. يا جو عطر تحبه أكثر؟',
+            hint: '✓ اختر الجو الأقرب لذوقك (تكدر تختار أكثر من خيار)',
+            answers: [
+                {
+                    branchKey: 'fresh',
+                    icon: '❄️',
+                    title: 'بارد ومنعش ونظيف',
+                    sub: 'ما يخنك، يبرد القلب، مثل الليمون، البحر، النعناع، والنظافة',
+                    scores: { citrus: 2.5, aquatic: 2.5, green: 2.5, musk: 2, aromatic: 1.5 }
+                },
+                {
+                    branchKey: 'sweet_floral',
+                    icon: '🌸',
+                    title: 'حلو، فاكهي، أو وردي جذاب',
+                    sub: 'ريحة ناعمة أو لذيذة مثل الفانيليا، الفواكه، والورد',
+                    scores: { gourmand: 2.5, fruity: 2.5, floral: 2.5, amber_floral: 2.5 }
+                },
+                {
+                    branchKey: 'woody_classy',
+                    icon: '🪵',
+                    title: 'خشبي، رسمي، وراقي',
+                    sub: 'حضور مرتّب وواثق، فخم ومو حلو زايد، يليق بالشغل والطلعات',
+                    scores: { woody: 2.5, chypre: 2.5, aromatic: 2.5, musk: 1.5 }
+                },
+                {
+                    branchKey: 'oriental_heavy',
+                    icon: '🪔',
+                    title: 'شرقي، فخم، وثقيل',
+                    sub: 'عود، عنبر، بخور، أو جلد يدخل للمكان قبلك وثباته قوي',
+                    scores: { oud: 2.5, amber: 2.5, leather: 2.5, amber_floral: 2 }
+                }
+            ]
+        },
+        {
+            isDynamicBranchQ2: true,
+            subtitle: '2 / 5 — تحديد الريحة بالضبط',
+            question: 'يا نوع ريحة تفتح نفسك أكثر من أول رشة؟',
+            hint: '✓ اختر الريحة اللي تجذبك أكثر (تكدر تختار أكثر من وحدة)',
+            answers: Q2_BRANCHES.fresh.answers
+        },
+        {
+            subtitle: '3 / 5 — وقت ومكان الاستخدام',
             question: 'وين وبيا وقت أكثر شي راح تستخدم العطر؟',
             hint: '✓ تكدر تختار جواب واحد أو أكثر حسب أجواءك',
             answers: [
                 {
                     icon: '☀️',
-                    title: 'للصبح، الدوام، والجامعة',
+                    title: 'للصبح، الدوام، والجامعة والحر',
                     sub: 'أجواء نهارية وحر، أريد شي يبرد القلب وما يخنك',
                     scores: { citrus: 3, aquatic: 3, green: 3, aromatic: 2.5, musk: 2 }
                 },
@@ -2941,166 +3667,50 @@
                     icon: '☕',
                     title: 'للعصر، الكافيهات، وطلعات الأصدقاء',
                     sub: 'جو حلو ولطيف، أريد ريحة تنحب وتلفت الانتباه',
-                    scores: { fruity: 3, floral: 3, musk: 2.5, aromatic: 2, citrus: 1.5, amber_floral: 2 }
+                    scores: { fruity: 3, floral: 3, musk: 2, aromatic: 2, citrus: 1.5, amber_floral: 2 }
                 },
                 {
                     icon: '👔',
                     title: 'للشغل، الاجتماعات، واللبس الرسمي',
                     sub: 'أريد حضور مرتّب وواثق يبيّن ذوقي راقي',
-                    scores: { woody: 3, chypre: 3, aromatic: 3.5, leather: 2, green: 1 }
+                    scores: { woody: 3.5, chypre: 3.5, aromatic: 3.5, leather: 2, musk: 1.5 }
                 },
                 {
                     icon: '🌙',
-                    title: 'للمساء، العزايم، والأعراس والسهرات',
-                    sub: 'مناسبات مهمة، أريد عطر فخم ويبقى بالمكان',
-                    scores: { oud: 3, amber: 3, amber_floral: 3, leather: 3, gourmand: 2 }
-                },
-                {
-                    icon: '❄️',
-                    title: 'للشتاء والجو البارد والگعدات الدافية',
-                    sub: 'أحب الريحة الدافية اللي تفتح النفس وتثبت بالملابس',
-                    scores: { gourmand: 3, amber: 3, oud: 3, woody: 2, leather: 2, amber_floral: 2 }
-                }
-            ]
-        },
-        {
-            subtitle: '2 / 5 — الانطباع الأول للريحة',
-            question: 'أول ما ترش العطر.. يا نوع ريحة تفتح نفسك فوراً؟',
-            hint: '✓ اختر الريحة اللي تجذبك من أول رشة (تكدر تختار أكثر من وحدة)',
-            answers: [
-                {
-                    icon: '🍋',
-                    title: 'ليمون وبرتقال وانتعاش بارد',
-                    sub: 'ريحة حمضيات طازجة تنطي نشاط وحيوية',
-                    scores: { citrus: 7.5, chypre: 1.5 }
-                },
-                {
-                    icon: '🌊',
-                    title: 'هوى البحر والنظافة الباردة',
-                    sub: 'مثل نسمة بحر صافية وريحة نظافة منعشة',
-                    scores: { aquatic: 7.5, musk: 1.5 }
-                },
-                {
-                    icon: '🌿',
-                    title: 'نعناع وأوراق خضراء وريحة طبيعة',
-                    sub: 'مثل حديقة الصبح بعد المطر وشاي أخضر بارد',
-                    scores: { green: 7.5, aromatic: 1.5 }
-                },
-                {
-                    icon: '🪻',
-                    title: 'أعشاب نظافة وريحة حلاقة راقية',
-                    sub: 'خزامى وأعشاب مرتّبة تعطي إحساس نظيف وعملي',
-                    scores: { aromatic: 8, woody: 1, chypre: 1 }
-                },
-                {
-                    icon: '🌸',
-                    title: 'ورد طبيعي وياسمين ناعم',
-                    sub: 'ريحة أزهار راقية وناعمة بدون مبالغة',
-                    scores: { floral: 7.5, amber_floral: 4.5, musk: 1 }
-                },
-                {
-                    icon: '🍑',
-                    title: 'فواكه حلوة وطازجة',
-                    sub: 'خوخ، توت، أناناس، وفواكه منعشة ومبهجة',
-                    scores: { fruity: 7.5, chypre: 1.5, floral: 1 }
-                },
-                {
-                    icon: '🍫',
-                    title: 'فانيليا، قهوة، كراميل وحلاوة دافية',
-                    sub: 'ريحة حلويات فخمة وقهوة محمّصة تذوّب القلب',
-                    scores: { gourmand: 7.5, amber: 2 }
-                },
-                {
-                    icon: '🪵',
-                    title: 'روائح فخمة وعميقة (أخشاب، عنبر، عود، أو جلد)',
-                    sub: 'ما أميل للفواكه أو الحمضيات، أحب الفخامة والثبات',
-                    scores: { woody: 3.5, amber: 3.5, oud: 3.5, leather: 3.5, chypre: 3, amber_floral: 2.5 }
-                }
-            ]
-        },
-        {
-            subtitle: '3 / 5 — الأثر الثابت بالملابس',
-            question: 'من يبرد العطر ويبقى بالملابس لساعات.. شنو الأثر اللي تحب يظل وراك؟',
-            hint: '✓ هذا السؤال يحدد ثبات العطر وريحته الحقيقية بعد ما يهدا',
-            answers: [
-                {
-                    icon: '☁️',
-                    title: 'نظافة مسك أبيض وقطن ناعم',
-                    sub: 'ريحة ملابس نظيفة وباودر هادي مريح جداً',
-                    scores: { musk: 7.5, floral: 1.5, aquatic: 1.5 }
-                },
-                {
-                    icon: '❄️',
-                    title: 'خفيف وبارد للنهاية بدون أي ثقل',
-                    sub: 'يبقى منعش وصافي طول الوقت وما يخنك أبد',
-                    scores: { citrus: 4.5, aquatic: 4.5, green: 4.5, fruity: 3, aromatic: 3.5 }
-                },
-                {
-                    icon: '🌲',
-                    title: 'أخشاب دافية وهادية وراقية',
-                    sub: 'مثل خشب الصندل والخشب الطبيعي، رصين وثابت',
-                    scores: { woody: 7.5, aromatic: 2.5, green: 1 }
-                },
-                {
-                    icon: '🏛️',
-                    title: 'فخامة كلاسيكية راقية (ستايل العطور الكلاسيكية الفاخرة)',
-                    sub: 'توازن فخم بين الانتعاش والعمق يفرّقك عن الكل',
-                    scores: { chypre: 7.5, woody: 1.5, fruity: 1.5, aromatic: 1 }
-                },
-                {
-                    icon: '✨',
-                    title: 'عنبر ذهبي دافي (أو عنبر ويا ورد وحلاوة)',
-                    sub: 'دفء شرقي ساحر وفخامة ناعمة تجذب الكل',
-                    scores: { amber: 7.5, amber_floral: 6.5, gourmand: 2.5 }
-                },
-                {
-                    icon: '🪔',
-                    title: 'دهن عود أصيل وبخور مجالس',
-                    sub: 'هيبة شرقية قوية ويا زعفران وبخور يثبت لأيام',
-                    scores: { oud: 7.5, amber: 2 }
-                },
-                {
-                    icon: '🧥',
-                    title: 'جلد فاخر ولمسة دخان خفيفة وجريئة',
-                    sub: 'مثل ريحة الجلد الفخم، شخصية مستقلة ومميزة',
-                    scores: { leather: 7.5, woody: 1.5, oud: 1 }
+                    title: 'للمساء، المناسبات، والجو البارد',
+                    sub: 'عزايم، سهرات، أو شتاء — أريد عطر دافي وفخم ويبقى بالمكان',
+                    scores: { oud: 3.5, amber: 3.5, amber_floral: 3, leather: 3, gourmand: 3, woody: 1.5 }
                 }
             ]
         },
         {
             subtitle: '4 / 5 — درجة الحلاوة وقوة الفوحان',
-            question: 'درجة الحلاوة وقوة الفوحان.. شلون تحب عطرك يكون؟',
+            question: 'قوة الفوحان ودرجة الحلاوة.. شلون تحب عطرك يكون؟',
             hint: '✓ اختر مستوى القوة والحلاوة اللي ترتاح إله أكثر',
             answers: [
                 {
                     icon: '💨',
                     title: 'بارد ومنعش، مو حلو أبد، وخفيف',
-                    sub: 'مريح للدوام والحر، يخلّي جوك صافي',
-                    scores: { citrus: 3.5, aquatic: 3.5, green: 3.5, aromatic: 3, musk: 1.5, gourmand: -2.5, oud: -2.5, leather: -2 }
+                    sub: 'مريح للدوام والحر، يخلّي جوك صافي وما يزعج أحد',
+                    scores: { citrus: 3.5, aquatic: 3.5, green: 3.5, aromatic: 3, musk: 2, gourmand: -2.5, oud: -2.5, leather: -2 }
                 },
                 {
                     icon: '🕊️',
-                    title: 'ناعم وهادي وقريب عليك',
-                    sub: 'ريحة نظيفة ولطيفة يحس بيها اللي يمّك بس',
+                    title: 'ناعم وهادي — نظيف وقريب عليك',
+                    sub: 'ريحة راقية ولطيفة يحس بيها اللي يمّك بس',
                     scores: { musk: 4, floral: 3.5, green: 2, fruity: 2, oud: -2.5, leather: -2.5 }
                 },
                 {
                     icon: '⚖️',
-                    title: 'متوازن ومرتّب — فخم ومو حلو زايد',
-                    sub: 'فوحان أنيق وواضح يليق بالشغل والطلعات',
+                    title: 'متوازن ومرتّب — فوحان واضح ومو سكري',
+                    sub: 'أنيق ورصين، يليق بالشغل والطلعات اليومية',
                     scores: { woody: 3.5, chypre: 3.5, aromatic: 4, leather: 2, floral: 1.5, gourmand: -2 }
                 },
                 {
-                    icon: '🍯',
-                    title: 'حلو، دافي، وجذاب يجيبلك مديح',
-                    sub: 'نغمة حلوة ولذيذة تلفت الانتباه من أول لحظة',
-                    scores: { gourmand: 4.5, amber_floral: 4, amber: 3.5, fruity: 3.5, green: -1.5, aquatic: -1.5 }
-                },
-                {
                     icon: '👑',
-                    title: 'قوي وثكيل وفوّاح يملي المكان',
-                    sub: 'يفوت للمكان قبلك وثباته يدوم ليومين',
-                    scores: { oud: 4.5, leather: 4.5, amber: 4, amber_floral: 3, gourmand: 2.5, citrus: -2, aquatic: -2, green: -2 }
+                    title: 'قوي وفوّاح — حلو أو فخم يملي المكان',
+                    sub: 'يفوت للمكان قبلك وثباته يدوم لساعات طويلة',
+                    scores: { oud: 4, leather: 4, amber: 4, amber_floral: 3.5, gourmand: 4, fruity: 2, citrus: -2, aquatic: -2, green: -2 }
                 }
             ]
         },
@@ -3113,25 +3723,25 @@
                     icon: '🍬',
                     title: 'ما أحب العطور الحلوة والسكريّة الزايدة',
                     sub: 'أفضل عطور فخمة أو منعشة بدون حلاوة قوية',
-                    scores: { gourmand: -8, fruity: -3.5, amber_floral: -3, woody: 1.5, aromatic: 2, citrus: 1.5, chypre: 1.5, leather: 1.5 }
+                    scores: { gourmand: -8.5, fruity: -3.5, amber_floral: -3, woody: 1.5, aromatic: 2, citrus: 1.5, chypre: 1.5, leather: 1.5 }
                 },
                 {
                     icon: '🪔',
                     title: 'ما أحب العود والبخور والجلد الثقيل',
                     sub: 'أحسها قوية حيل أو تخنكني',
-                    scores: { oud: -9, leather: -8, amber: -2, citrus: 1.5, aquatic: 1.5, musk: 1.5, floral: 1.5, fruity: 1.5 }
+                    scores: { oud: -9.5, leather: -8.5, amber: -2, citrus: 1.5, aquatic: 1.5, musk: 1.5, floral: 1.5, fruity: 1.5 }
                 },
                 {
                     icon: '🍋',
                     title: 'ما أحب العطور الخفيفة والليمون اللي يطير بسرعة',
                     sub: 'أريد عطر واضح وثابت وبيه هيبة',
-                    scores: { citrus: -8, aquatic: -7, green: -6, amber: 1.5, oud: 1.5, woody: 1.5, leather: 1.5, gourmand: 1.5, amber_floral: 1.5 }
+                    scores: { citrus: -8.5, aquatic: -7.5, green: -6.5, amber: 1.5, oud: 1.5, woody: 1.5, leather: 1.5, gourmand: 1.5, amber_floral: 1.5 }
                 },
                 {
                     icon: '🌸',
                     title: 'ما أحب ريحة الورد والباودر الناعم',
                     sub: 'أفضل شي خشبي، فريش، أو جريء',
-                    scores: { floral: -8, musk: -4, amber_floral: -4, woody: 1.5, aquatic: 1.5, citrus: 1.5, leather: 1.5, aromatic: 1.5 }
+                    scores: { floral: -8.5, musk: -4, amber_floral: -4, woody: 1.5, aquatic: 1.5, citrus: 1.5, leather: 1.5, aromatic: 1.5 }
                 },
                 {
                     icon: '✨',
@@ -3144,12 +3754,51 @@
         }
     ];
 
+    function getActiveQuestion(qIdx) {
+        const baseQ = QUIZ_QUESTIONS[qIdx];
+        if (!baseQ || !baseQ.isDynamicBranchQ2) return baseQ;
+
+        const q1Picked = Array.isArray(selectedAnswersHistory[0]) ? selectedAnswersHistory[0] : [];
+        const branchKeys = q1Picked
+            .map(i => QUIZ_QUESTIONS[0].answers[i]?.branchKey)
+            .filter(Boolean);
+
+        if (branchKeys.length === 1 && Q2_BRANCHES[branchKeys[0]]) {
+            return Q2_BRANCHES[branchKeys[0]];
+        }
+
+        if (branchKeys.length > 1) {
+            const combined = [];
+            const seenCore = new Set();
+            branchKeys.forEach(bk => {
+                const br = Q2_BRANCHES[bk];
+                if (!br) return;
+                br.answers.forEach(opt => {
+                    // منع تكرار المسك أو الورد والعنبر عند اختيار أكثر من فرع
+                    const coreKey = opt.id.replace('_classy', '').replace('_oriental', '');
+                    if (!seenCore.has(coreKey)) {
+                        seenCore.add(coreKey);
+                        combined.push(opt);
+                    }
+                });
+            });
+            return {
+                subtitle: '2 / 5 — تحديد الريحة بدقة حسب اختياراتك',
+                question: 'من الأجواء اللي اخترتها.. يا ريحة تفتح نفسك أكثر؟',
+                hint: '✓ اختر الريحة الأقرب لذوقك (تكدر تختار أكثر من وحدة)',
+                answers: combined
+            };
+        }
+
+        return Q2_BRANCHES.fresh;
+    }
+
     const MOOD_MESSAGES = [
-        'الخطوة الأولى: نعرف وقت ومكان عطرك ✨',
-        'الخطوة الثانية: نحدد الريحة اللي تفتح نفسك 🌿',
-        'وصلنا النص! هسه نحدد الأثر الثابت بالملابس 💎',
-        'باقي سؤال واحد! نحدد الحلاوة والفوحان 🔥',
-        'السؤال الأخير! نستبعد اللي ما تحبه وتطلع نتيجتك 🎯'
+        'الخطوة الأولى: نحدد الجو العام لعطرك ✨',
+        'الخطوة الثانية: نحدد الريحة بالضبط حسب ذوقك 🎯',
+        'وصلنا النص! هسه نعرف وقت ومكان الاستخدام ☀️🌙',
+        'باقي سؤال واحد! نحدد الحلاوة وقوة الفوحان 🔥',
+        'السؤال الأخير! نستبعد اللي ما تحبه وتطلع نتيجتك 💎'
     ];
 
     /* ============================================================================
@@ -3159,6 +3808,8 @@
     let selectedGender = 'men'; // 'men' | 'women'
     let selectedQuizBundleSize = '30'; // '10' | '30' | '50' | '100'
     let selectedCardSizes = {}; // { 0: '30', 1: '30', 2: '30' }
+    let swappedPerfumeOverrides = {}; // { 0: perfumeObj, 1: perfumeObj, 2: perfumeObj }
+    let swappedPerfumeHistory = { 0: [], 1: [], 2: [] };
     let selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
     let latestTopThreeResults = [];
     let focusedRankIdx = 0;
@@ -3193,7 +3844,7 @@
         return String(num);
     }
 
-    const QUIZ_RESULT_STORAGE_KEY = 'rasha_saved_quiz_result_v2';
+    const QUIZ_RESULT_STORAGE_KEY = 'rasha_saved_quiz_result_v3';
 
     function saveQuizResultState() {
         try {
@@ -3273,6 +3924,8 @@
         currentQuestionIndex = 0;
         hasTrackedQuizRegistration = false;
         selectedCardSizes = {};
+        swappedPerfumeOverrides = {};
+        swappedPerfumeHistory = { 0: [], 1: [], 2: [] };
         selectedQuizBundleSize = '30';
         selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
         showScreen('genderScreen');
@@ -3284,6 +3937,8 @@
         currentQuestionIndex = 0;
         hasTrackedQuizRegistration = false;
         selectedCardSizes = {};
+        swappedPerfumeOverrides = {};
+        swappedPerfumeHistory = { 0: [], 1: [], 2: [] };
         selectedQuizBundleSize = '30';
         selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
         renderCurrentQuestion();
@@ -3310,6 +3965,8 @@
         currentQuestionIndex = 0;
         hasTrackedQuizRegistration = false;
         selectedCardSizes = {};
+        swappedPerfumeOverrides = {};
+        swappedPerfumeHistory = { 0: [], 1: [], 2: [] };
         selectedQuizBundleSize = '30';
         selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
         showScreen('welcomeScreen');
@@ -3362,7 +4019,7 @@
     }
 
     function renderCurrentQuestion() {
-        const qObj = QUIZ_QUESTIONS[currentQuestionIndex];
+        const qObj = getActiveQuestion(currentQuestionIndex);
         const total = QUIZ_QUESTIONS.length;
 
         document.getElementById('questionCounterText').textContent =
@@ -3418,7 +4075,7 @@
     }
 
     function toggleAnswerOption(answerIndex) {
-        const qObj = QUIZ_QUESTIONS[currentQuestionIndex];
+        const qObj = getActiveQuestion(currentQuestionIndex);
         const list = selectedAnswersHistory[currentQuestionIndex];
         const clickedAns = qObj.answers[answerIndex];
         const pos = list.indexOf(answerIndex);
@@ -3440,6 +4097,11 @@
             }
         }
 
+        // عند تعديل السؤال الأول (الفرع الرئيسي)، نُصفّر اختيارات السؤال الثاني المتفرّع لتجنب أي تطابق قديم
+        if (currentQuestionIndex === 0 && Array.isArray(selectedAnswersHistory[1])) {
+            selectedAnswersHistory[1] = [];
+        }
+
         // مزامنة الحالة البصرية لجميع أزرار السؤال الحالي
         const container = document.getElementById('answersContainer');
         if (container) {
@@ -3452,12 +4114,55 @@
         updateQuizFooterState();
     }
 
+    let analysisStepTimers = [];
     function triggerLuxuryAnalysisAndResult() {
         showScreen('analysisScreen');
         if (analysisTimer) clearTimeout(analysisTimer);
+        analysisStepTimers.forEach(t => clearTimeout(t));
+        analysisStepTimers = [];
+
+        const s1 = document.getElementById('analysisStep1');
+        const s2 = document.getElementById('analysisStep2');
+        const s3 = document.getElementById('analysisStep3');
+        const bar = document.getElementById('analysisProgressBar');
+
+        const setStepState = (el, state, num) => {
+            if (!el) return;
+            el.classList.remove('is-active', 'is-done');
+            const dot = el.querySelector('.analysis-step-dot');
+            if (state === 'done') {
+                el.classList.add('is-done');
+                if (dot) dot.textContent = '✓';
+            } else if (state === 'active') {
+                el.classList.add('is-active');
+                if (dot) dot.textContent = String(num);
+            } else {
+                if (dot) dot.textContent = String(num);
+            }
+        };
+
+        setStepState(s1, 'active', 1);
+        setStepState(s2, 'idle', 2);
+        setStepState(s3, 'idle', 3);
+        if (bar) bar.style.width = '22%';
+
+        analysisStepTimers.push(setTimeout(() => {
+            setStepState(s1, 'done', 1);
+            setStepState(s2, 'active', 2);
+            if (bar) bar.style.width = '58%';
+        }, 550));
+
+        analysisStepTimers.push(setTimeout(() => {
+            setStepState(s2, 'done', 2);
+            setStepState(s3, 'active', 3);
+            if (bar) bar.style.width = '92%';
+        }, 1150));
+
         analysisTimer = setTimeout(() => {
-            calculateAndDisplayTopThree();
-        }, 950);
+            setStepState(s3, 'done', 3);
+            if (bar) bar.style.width = '100%';
+            setTimeout(() => calculateAndDisplayTopThree(), 180);
+        }, 1700);
     }
 
     // حساب النقاط بدقة عالية مع دعم النقاط الموجبة والسالبة (الاستبعاد الذكي) بدون انحياز
@@ -3470,7 +4175,7 @@
         });
 
         selectedAnswersHistory.forEach((pickedIndices, qIdx) => {
-            const q = QUIZ_QUESTIONS[qIdx];
+            const q = getActiveQuestion(qIdx);
             if (!q || !Array.isArray(pickedIndices) || pickedIndices.length === 0) return;
 
             const posByFam = {};
@@ -3515,36 +4220,23 @@
         const top3Ids = sortedIds.slice(0, 3);
         const topScore = Math.max(1, totals[top3Ids[0]] || 1);
 
-        // حساب نسب تطابق واقعية ودقيقة (العائلة الأولى بين 82% و 97% حسب قوة التوافق)
+        // حساب نسب تطابق واقعية ومتوازنة نفسياً (الأول 89%–96%، الثاني 81%–88%، الثالث 74%–80%)
         const idealStrongScore = 19;
-        const firstPct = Math.min(97, Math.max(82, Math.round(78 + (Math.min(topScore, idealStrongScore) / idealStrongScore) * 19)));
+        const firstPct = Math.min(96, Math.max(89, Math.round(85 + (Math.min(topScore, idealStrongScore) / idealStrongScore) * 11)));
+        const score2 = Math.max(0, totals[top3Ids[1]] || 0);
+        const score3 = Math.max(0, totals[top3Ids[2]] || 0);
+        const ratio2 = Math.min(1, score2 / topScore);
+        const ratio3 = Math.min(1, score3 / topScore);
+        const secondPct = Math.min(firstPct - 4, Math.max(81, Math.round(80 + ratio2 * 8)));
+        const thirdPct = Math.min(secondPct - 4, Math.max(74, Math.round(73 + ratio3 * 7)));
+        const pctArr = [firstPct, secondPct, thirdPct];
 
-        latestTopThreeResults = top3Ids.map((famId, idx) => {
-            let pct;
-            if (idx === 0) {
-                pct = firstPct;
-            } else {
-                const safeScore = Math.max(0, totals[famId] || 0);
-                const ratio = safeScore / topScore;
-                pct = Math.round(firstPct * ratio);
-                const prevSafe = Math.max(0, totals[top3Ids[idx - 1]] || 0);
-                const prevPct = idx === 1 ? firstPct : Math.min(firstPct, Math.max(48, Math.round(firstPct * (prevSafe / topScore))));
-                pct = Math.min(prevPct, Math.max(48, pct));
-            }
-            return {
-                rank: idx + 1,
-                family: PERFUME_FAMILIES[famId],
-                score: totals[famId] || 0,
-                percent: pct
-            };
-        });
-
-        if (latestTopThreeResults[1] && latestTopThreeResults[1].percent > latestTopThreeResults[0].percent) {
-            latestTopThreeResults[1].percent = latestTopThreeResults[0].percent;
-        }
-        if (latestTopThreeResults[2] && latestTopThreeResults[2].percent > latestTopThreeResults[1].percent) {
-            latestTopThreeResults[2].percent = latestTopThreeResults[1].percent;
-        }
+        latestTopThreeResults = top3Ids.map((famId, idx) => ({
+            rank: idx + 1,
+            family: PERFUME_FAMILIES[famId],
+            score: totals[famId] || 0,
+            percent: pctArr[idx] || 76
+        }));
 
         focusedRankIdx = 0;
         saveQuizResultState();
@@ -3685,10 +4377,11 @@
 
     function buildCombinedTopNotesList(topThree) {
         if (!topThree || !topThree.length) return [];
-        const quotas = [3, 2, 1];
+        const quotas = [4, 1, 0];
         const picked = [];
         const seen = new Set();
         topThree.forEach((item, idx) => {
+            if (!quotas[idx]) return;
             const raw = (item.family && item.family.notes) ? item.family.notes : '';
             const tokens = raw
                 .replace(/،\s*و/g, '، ')
@@ -3702,50 +4395,537 @@
                     seen.add(norm);
                     picked.push(t);
                     taken++;
-                    if (taken >= (quotas[idx] || 1)) break;
+                    if (taken >= quotas[idx]) break;
                 }
             }
         });
         return picked;
     }
 
-    // بناء سطر شخصي دقيق يشرح لماذا نرشّح العطر الأول بناءً على إجابات الزبون الفعلية
-    function buildPersonalizedPickReason(topFamily) {
-        const q1Labels = [
-            'الصبح والدوام',
+    const FAMILY_TRUE_CHARACTER = {
+        citrus: 'منعش وبارد بلمسة حمضيات صافية تفتح النفس',
+        green: 'نقي وطبيعي بنفحة أوراق خضراء ونعناع مريح',
+        floral: 'ناعم وراقي بريحة أزهار طبيعية هادية',
+        fruity: 'مبهج وجذاب بنغمة فواكه طازجة تلفت الانتباه',
+        aquatic: 'صافي وبارد كأنه نسمة بحر نظيفة بدون ثقل',
+        woody: 'رصين ومتوازن بدفء الأخشاب الراقية وثبات أنيق',
+        gourmand: 'حلو ودافي بنفحة فانيليا وكراميل تشدّ الانتباه',
+        amber: 'دافي وفخم بطابع عنبري شرقي عميق وثابت',
+        chypre: 'كلاسيكي فخم يجمع بين الانتعاش والعمق الراقي',
+        aromatic: 'مرتّب ونظيف بلمسة أعشاب عطرية وخزامى عملية',
+        amber_floral: 'ساحر يجمع نعومة الورد ودفء العنبر بفوحان جذاب',
+        musk: 'نظيف وهادي بريحة المسك الأبيض الناعم المريح',
+        oud: 'فخم وثقيل بهيبة العود والبخور وثبات يدوم لساعات طويلة',
+        leather: 'جريء ومميز بلمسة جلد فاخر وحضور واثق'
+    };
+
+    // بناء سطر شخصي دقيق ومتّسق مع طبيعة العطر الفائز فعلياً بدون تناقض
+    function getPerfumeOccasionBadge(fam, idx, usedKeys) {
+        const famId = fam ? fam.id : '';
+        const poolsByFam = {
+            citrus:       [{ key: 'day', label: '☀️ للدوام والصباح والانتعاش' }, { key: 'daily', label: '🌿 للطلعات اليومية الخفيفة' }],
+            aquatic:      [{ key: 'day', label: '☀️ للدوام والجو الحار' }, { key: 'daily', label: '🌊 للانتعاش اليومي والنظافة' }],
+            green:        [{ key: 'daily', label: '🌿 للطلعات اليومية والهدوء' }, { key: 'day', label: '☀️ للدوام والصباح' }],
+            aromatic:     [{ key: 'work', label: '💼 للشغل والاجتماعات اليومية' }, { key: 'day', label: '☀️ للدوام والانتعاش' }],
+            musk:         [{ key: 'clean', label: '🤍 للنظافة والراحة اليومية' }, { key: 'daily', label: '🌿 للطلعات الهادئة' }],
+            floral:       [{ key: 'events', label: '✨ للمناسبات والحضور الأنيق' }, { key: 'cafe', label: '☕ للكافيهات والطلعات الخاصة' }],
+            fruity:       [{ key: 'cafe', label: '☕ للكافيهات وطلعات الأصدقاء' }, { key: 'events', label: '✨ للحضور الجذاب والمبهج' }],
+            gourmand:     [{ key: 'night', label: '🌙 للسهرات والطلعات المسائية' }, { key: 'events', label: '✨ للمناسبات والانطباع اللافت' }],
+            amber_floral: [{ key: 'events', label: '✨ للمناسبات والسهرات الفخمة' }, { key: 'night', label: '🌙 للطلعات المسائية' }],
+            woody:        [{ key: 'work', label: '👔 للشغل واللبس الرسمي' }, { key: 'night', label: '🌙 للسهرات الهادئة' }],
+            amber:        [{ key: 'night', label: '🌙 للمساء والجو البارد' }, { key: 'events', label: '✨ للمناسبات الفاخرة' }],
+            spicy:        [{ key: 'night', label: '🔥 للسهرات والحضور القوي' }, { key: 'events', label: '✨ للمناسبات المميزة' }],
+            oud:          [{ key: 'formal', label: '👑 للمناسبات الرسمية والفخامة' }, { key: 'night', label: '🌙 للسهرات والجو البارد' }],
+            leather:      [{ key: 'formal', label: '🖤 للطلعات الرسمية والثقة العالية' }, { key: 'night', label: '🌙 للسهرات المسائية' }]
+        };
+        const fallbacks = [
+            { key: 'sig', label: '🌟 عطر التوقيع الأساسي إلك' },
+            { key: 'work', label: '💼 مثالي للدوام واليوم' },
+            { key: 'night', label: '🌙 للسهرات والمناسبات' },
+            { key: 'change', label: '💎 للتغيير وكسر الروتين' }
+        ];
+        const candidates = [...(poolsByFam[famId] || []), ...fallbacks];
+        const chosen = candidates.find(c => !usedKeys.has(c.key)) || candidates[idx % candidates.length];
+        usedKeys.add(chosen.key);
+        return chosen;
+    }
+
+    function buildPersonalizedPickReason(topFamily, idx = 0) {
+        const q3TimeLabels = [
+            'الصبح والدوام والحر',
             'الكافيهات وطلعات الأصدقاء',
             'الشغل واللبس الرسمي',
-            'المساء والمناسبات',
-            'الشتاء والجو البارد'
+            'المساء والمناسبات والجو البارد'
         ];
-        const q4Labels = [
-            'بارد وخفيف وما يخنك',
-            'ناعم وهادي ومرتّب',
-            'متوازن وفخم ومو حلو زايد',
-            'حلو ودافي وجذاب',
-            'قوي وفوّاح بثبات عالي'
+        const q4StyleLabels = [
+            'هادئ وناعم وقريب من الجلد',
+            'متوازن وواضح بذوق راقٍ',
+            'فوّاح وثابت يترك أثر بالمكان',
+            'دافئ وعميق بشخصية لافتة'
         ];
-        const q5Labels = [
-            'بعيد عن الحلاوة الزايدة',
-            'بدون عود أو جلد ثقيل',
-            'واضح وثابت وما يطير بسرعة',
-            'بدون ورد أو باودر ناعم'
+        const famId = topFamily ? topFamily.id : '';
+        const sweetFams = new Set(['gourmand', 'amber_floral', 'fruity']);
+        const heavyFams = new Set(['oud', 'leather']);
+        const lightFams = new Set(['citrus', 'aquatic', 'green']);
+        const floralFams = new Set(['floral', 'musk', 'amber_floral']);
+
+        const q5Compat = [
+            { text: 'بعيد عن الحلاوة الزايدة', skip: sweetFams.has(famId) },
+            { text: 'بدون عود أو جلد ثقيل', skip: heavyFams.has(famId) },
+            { text: 'واضح وثابت وما يطير بسرعة', skip: lightFams.has(famId) },
+            { text: 'بدون ورد أو باودر ناعم', skip: floralFams.has(famId) }
         ];
 
-        const p1 = (selectedAnswersHistory[0] || []).slice(0, 2).map(i => q1Labels[i]).filter(Boolean);
-        const p4 = (selectedAnswersHistory[3] || []).slice(0, 1).map(i => q4Labels[i]).filter(Boolean);
-        const p5 = (selectedAnswersHistory[4] || []).filter(i => i < q5Labels.length).slice(0, 1).map(i => q5Labels[i]).filter(Boolean);
+        const p1 = (selectedAnswersHistory[2] || []).slice(0, 2).map(i => q3TimeLabels[i]).filter(Boolean);
+        const q4Picked = (selectedAnswersHistory[3] || []).map(i => q4StyleLabels[i]).filter(Boolean)[0];
+        const famTrait = FAMILY_TRUE_CHARACTER[famId] || 'متوازن وثابت ويليق بشخصيتك';
+        const p5Picked = (selectedAnswersHistory[4] || [])
+            .map(i => q5Compat[i])
+            .find(item => item && !item.skip);
 
-        const parts = [];
-        if (p1.length) parts.push(`يناسب أجواء ${p1.join(' و')}`);
-        if (p4.length) parts.push(p4[0]);
-        if (p5.length) parts.push(p5[0]);
-
-        if (parts.length > 0) {
+        if (idx === 0) {
+            const parts = [];
+            if (p1.length) parts.push(`لأنك اخترت أجواء ${p1.join(' و')}`);
+            parts.push(famTrait);
+            if (p5Picked) parts.push(p5Picked.text);
             return parts.join('، ') + '.';
         }
-        const famName = topFamily ? getFamilyPerfumeLabel(topFamily) : 'ذوقك الخاص';
-        return `أقرب اختيار يعبّر عن طابع ${famName} بأعلى نسبة تطابق لشخصيتك.`;
+        if (idx === 1) {
+            const parts = [`بديل مكمل يوازن ذوقك بطابع ${famTrait}`];
+            if (q4Picked) parts.push(`ويعطيك إحساس ${q4Picked}`);
+            else if (p5Picked) parts.push(p5Picked.text);
+            return parts.join('، ') + '.';
+        }
+        const parts = [`خيار ثالث للتنويع يجمع بين ${famTrait}`];
+        if (p1.length) parts.push(`ويكمّل خزانتك العطرية لأوقات ${p1[0]}`);
+        else if (p5Picked) parts.push(p5Picked.text);
+        return parts.join('، ') + '.';
+    }
+
+    function detectPerfumeGenderForQuiz(p) {
+        if (!p) return 'unisex';
+        const g = String(p.gender || p.targetGender || '').trim().toLowerCase();
+        if (g === 'women' || g === 'female' || g.includes('نسائ')) return 'women';
+        if (g === 'men' || g === 'male' || g.includes('رجال')) return 'men';
+        if (g === 'unisex' || g.includes('جنسين')) return 'unisex';
+
+        // Smart fallback from name/description/tags if gender field wasn't explicitly saved
+        const blob = `${p.name || ''} ${p.description || ''} ${p.category || ''} ${Array.isArray(p.tags) ? p.tags.join(' ') : ''}`.toLowerCase();
+        if (/للجنسين|جنسين|unisex/.test(blob)) return 'unisex';
+        if (/للرجال|رجالي|الرجولة|pour homme|homme|for men|for him/.test(blob)) return 'men';
+        if (/للنساء|نسائي|الأنوثة|النسائية|pour femme|femme|for women|for her/.test(blob)) return 'women';
+        return 'unisex';
+    }
+
+    function isPerfumeGenderMatchForQuiz(p, gender) {
+        if (!p) return false;
+        const target = gender === 'women' ? 'women' : 'men';
+        const detected = detectPerfumeGenderForQuiz(p);
+        // Inclusive: women gets women + unisex ONLY (NEVER men); men gets men + unisex ONLY (NEVER women)
+        return detected === target || detected === 'unisex';
+    }
+
+    function swapRecommendedPerfume(idx, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        if (!Array.isArray(latestTopThreeResults) || !latestTopThreeResults[idx]) return;
+        const currentResolved = window.__rashaResolvedTop3 || [];
+        const currentItem = currentResolved[idx];
+        const currentId = currentItem && currentItem.perfume ? currentItem.perfume.id : null;
+        const otherDisplayedIds = new Set(
+            currentResolved
+                .filter((_, i) => i !== idx)
+                .map(it => it && it.perfume ? it.perfume.id : null)
+                .filter(Boolean)
+        );
+        if (!Array.isArray(swappedPerfumeHistory[idx])) swappedPerfumeHistory[idx] = [];
+        if (currentId && !swappedPerfumeHistory[idx].includes(currentId)) {
+            swappedPerfumeHistory[idx].push(currentId);
+        }
+
+        const primaryGender = selectedGender === 'women' ? 'women' : 'men';
+        const famKey = latestTopThreeResults[idx].family.storeKey;
+        const allSafeSingles = storePerfumes.filter(p =>
+            p && !p.isBundle && p.inStock !== false &&
+            isPerfumeGenderMatchForQuiz(p, primaryGender) &&
+            !otherDisplayedIds.has(p.id)
+        );
+
+        // Priority 1: Same family + EXACT same gender first, then same family + unisex
+        const sameFamSafe = allSafeSingles
+            .filter(p => (Array.isArray(p.families) && p.families.includes(famKey)) || p.family === famKey)
+            .sort((a, b) => (detectPerfumeGenderForQuiz(a) === primaryGender ? 0 : 1) - (detectPerfumeGenderForQuiz(b) === primaryGender ? 0 : 1));
+
+        // Priority 2: Other perfumes of EXACT same gender first, then unisex (NEVER opposite gender!)
+        const allGenderSorted = [...allSafeSingles]
+            .sort((a, b) => (detectPerfumeGenderForQuiz(a) === primaryGender ? 0 : 1) - (detectPerfumeGenderForQuiz(b) === primaryGender ? 0 : 1));
+
+        const pool = sameFamSafe.some(p => p.id !== currentId) ? sameFamSafe : allGenderSorted;
+        if (!pool.length) {
+            showQuickQuizToast('لا توجد خيارات بديلة أخرى من نفس الجنس حالياً');
+            return;
+        }
+
+        let nextPick = pool.find(p => p.id !== currentId && !swappedPerfumeHistory[idx].includes(p.id));
+        if (!nextPick) {
+            swappedPerfumeHistory[idx] = currentId ? [currentId] : [];
+            nextPick = pool.find(p => p.id !== currentId) || pool[0];
+        }
+        if (!nextPick) return;
+
+        swappedPerfumeOverrides[idx] = nextPick;
+        swappedPerfumeHistory[idx].push(nextPick.id);
+        renderResultScreen();
+        const cardEl = document.getElementById(`perfumePickCard${idx}`);
+        if (cardEl) {
+            cardEl.classList.remove('rasha-pulse-focus');
+            void cardEl.offsetWidth;
+            cardEl.classList.add('rasha-pulse-focus');
+        }
+        showQuickQuizToast(`🔄 تم تبديل العطر إلى: ${nextPick.name}`);
+    }
+
+    function showQuickQuizToast(msg) {
+        let el = document.getElementById('rashaQuizFloatingToast');
+        if (!el) {
+            el = document.createElement('div');
+            el.id = 'rashaQuizFloatingToast';
+            el.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;background:#16323A;color:#FFFFFF;padding:11px 18px;border-radius:14px;font-family:Alexandria,sans-serif;font-size:0.8rem;font-weight:800;box-shadow:0 12px 28px rgba(22,50,58,0.28);max-width:92vw;text-align:center;transition:opacity 0.25s ease;';
+            document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.style.opacity = '1';
+        clearTimeout(window.__rashaQuizToastTimer);
+        window.__rashaQuizToastTimer = setTimeout(() => { el.style.opacity = '0'; }, 3400);
+    }
+
+    function wrapCanvasArabicText(ctx, text, maxWidth) {
+        const words = String(text || '').split(/\s+/);
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+            const test = line ? `${line} ${w}` : w;
+            if (ctx.measureText(test).width > maxWidth && line) {
+                lines.push(line);
+                line = w;
+            } else {
+                line = test;
+            }
+        }
+        if (line) lines.push(line);
+        return lines;
+    }
+
+    function loadCanvasImageCorsSafe(url) {
+        return new Promise((resolve) => {
+            if (!url || typeof url !== 'string') return resolve(null);
+            const cleanUrl = url.trim();
+            const tryLoad = (src, onFail) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                const timer = setTimeout(() => { img.onload = img.onerror = null; onFail(); }, 6500);
+                img.onload = () => { clearTimeout(timer); resolve(img); };
+                img.onerror = () => { clearTimeout(timer); onFail(); };
+                img.src = src;
+            };
+            // Try direct CORS first; if blocked by third-party host, fallback via wsrv.nl CORS-safe CDN proxy
+            tryLoad(cleanUrl, () => {
+                if (/^https?:\/\//i.test(cleanUrl)) {
+                    const proxied = `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&w=520&output=png`;
+                    tryLoad(proxied, () => resolve(null));
+                } else {
+                    resolve(null);
+                }
+            });
+        });
+    }
+
+    function drawContainedImage(ctx, img, boxX, boxY, boxW, boxH) {
+        if (!img || !img.naturalWidth || !img.naturalHeight) return false;
+        const scale = Math.min(boxW / img.naturalWidth, boxH / img.naturalHeight);
+        const w = img.naturalWidth * scale;
+        const h = img.naturalHeight * scale;
+        const x = boxX + (boxW - w) / 2;
+        const y = boxY + (boxH - h) / 2;
+        ctx.drawImage(img, x, y, w, h);
+        return true;
+    }
+
+    async function shareResultAsStoryCard(event) {
+        if (event) event.preventDefault();
+        const resolved = (window.__rashaResolvedTop3 || []).slice(0, 3);
+        if (!resolved.length) return;
+        const top = resolved[0];
+        const famName = getFamilyPerfumeLabel(top.family);
+        const famDesc = top.family.description || '';
+        const famNotes = Array.isArray(top.family.notes) ? top.family.notes.slice(0, 3) : [];
+        const matchPct = top.percent || 96;
+
+        const btn = document.getElementById('shareStoryCardBtn');
+        const oldHtml = btn ? btn.innerHTML : '';
+        if (btn) btn.innerHTML = '<span>✨ جاري تصميم بطاقة الستوري بصور العطور...</span>';
+
+        try {
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+            // Preload all 3 original perfume bottle photos in parallel (CORS-safe)
+            const loadedImgs = await Promise.all(
+                resolved.map(it => loadCanvasImageCorsSafe(it?.perfume?.imageUrl || ''))
+            );
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 1920;
+            const ctx = canvas.getContext('2d');
+            ctx.direction = 'rtl';
+
+            const roundRect = (x, y, w, h, r) => {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            };
+
+            // 1. Soft Luxury Editorial Backdrop (Warm Alabaster -> Sand -> Pastel Mist)
+            const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1920);
+            bgGrad.addColorStop(0, '#FDFBF7');
+            bgGrad.addColorStop(0.48, '#F5ECE0');
+            bgGrad.addColorStop(1, '#E6F4F5');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 1080, 1920);
+
+            // Soft dreamy bokeh glow orbs
+            const drawGlow = (cx, cy, r, color) => {
+                const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, r);
+                g.addColorStop(0, color);
+                g.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = g;
+                ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+            };
+            drawGlow(180, 260, 420, 'rgba(229, 169, 26, 0.14)');
+            drawGlow(920, 420, 460, 'rgba(6, 182, 196, 0.13)');
+            drawGlow(540, 1180, 520, 'rgba(255, 255, 255, 0.72)');
+            drawGlow(880, 1680, 420, 'rgba(212, 150, 10, 0.13)');
+
+            // Delicate champagne-gold magazine border frame
+            roundRect(38, 38, 1004, 1844, 46);
+            ctx.strokeStyle = 'rgba(212, 150, 10, 0.28)';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // 2. Aesthetic Editorial Header (Clean, friendly, not salesy)
+            ctx.save();
+            ctx.direction = 'ltr';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#B07D0E';
+            ctx.font = '700 22px Alexandria, sans-serif';
+            ctx.fillText('M Y   S C E N T   I D E N T I T Y', 540, 148);
+            ctx.restore();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#007684';
+            ctx.font = '800 36px Alexandria, sans-serif';
+            ctx.fillText('شخصيتي العطرية ✨', 540, 212);
+
+            // 3. Hero Personality Title + Match Badge
+            roundRect(395, 255, 290, 56, 28);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(212, 150, 10, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = '#9A6700';
+            ctx.font = '900 27px Alexandria, sans-serif';
+            ctx.fillText(`تطابق ${matchPct}%`, 540, 293);
+
+            ctx.fillStyle = '#16323A';
+            ctx.font = '900 78px Alexandria, sans-serif';
+            ctx.fillText(famName, 540, 412);
+
+            // Decorative subtle gold rule
+            roundRect(470, 444, 140, 6, 3);
+            ctx.fillStyle = '#D4960A';
+            ctx.fill();
+
+            // Poetic 2-3 line vibe quote
+            ctx.fillStyle = '#435C65';
+            ctx.font = '600 30px Alexandria, sans-serif';
+            const descLines = wrapCanvasArabicText(ctx, famDesc, 840).slice(0, 3);
+            let dy = 508;
+            descLines.forEach(ln => {
+                ctx.fillText(ln, 540, dy);
+                dy += 46;
+            });
+
+            // 3 Chic Scent Note Pills
+            if (famNotes.length > 0) {
+                const pillY = Math.max(635, dy + 16);
+                ctx.font = '700 25px Alexandria, sans-serif';
+                const gap = 16;
+                const widths = famNotes.map(n => Math.min(270, ctx.measureText(n).width + 44));
+                const totalW = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
+                let px = 540 - totalW / 2;
+                famNotes.forEach((note, i) => {
+                    const pw = widths[i];
+                    roundRect(px, pillY, pw, 50, 25);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(0, 155, 166, 0.28)';
+                    ctx.lineWidth = 1.8;
+                    ctx.stroke();
+                    ctx.fillStyle = '#00707D';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(note, px + pw / 2, pillY + 34);
+                    px += pw + gap;
+                });
+            }
+
+            // 4. Editorial 3-Bottle Gallery Showcase (Real Original Perfume Bottles!)
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#16323A';
+            ctx.font = '800 32px Alexandria, sans-serif';
+            ctx.fillText('عطور تشبه شخصيتي', 540, 775);
+
+            // Podium layout: Center (#0) elevated & hero-sized, Left (#1) and Right (#2) symmetrical
+            const slots = [
+                { idx: 1, x: 76,  y: 910, w: 286, h: 520, imgH: 310, rank: '#2', isHero: false },
+                { idx: 2, x: 718, y: 910, w: 286, h: 520, imgH: 310, rank: '#3', isHero: false },
+                { idx: 0, x: 356, y: 825, w: 368, h: 635, imgH: 405, rank: '★ الأنسب لي', isHero: true }
+            ];
+
+            slots.forEach(s => {
+                const it = resolved[s.idx];
+                if (!it || !it.perfume) return;
+                const img = loadedImgs[s.idx];
+
+                // Frosted Glass Card
+                ctx.save();
+                roundRect(s.x, s.y, s.w, s.h, 34);
+                ctx.fillStyle = s.isHero ? '#FFFFFF' : 'rgba(255, 255, 255, 0.92)';
+                ctx.shadowColor = s.isHero ? 'rgba(0, 118, 132, 0.16)' : 'rgba(22, 50, 58, 0.08)';
+                ctx.shadowBlur = s.isHero ? 44 : 26;
+                ctx.shadowOffsetY = s.isHero ? 18 : 12;
+                ctx.fill();
+                ctx.restore();
+
+                roundRect(s.x, s.y, s.w, s.h, 34);
+                ctx.strokeStyle = s.isHero ? 'rgba(212, 150, 10, 0.55)' : 'rgba(0, 155, 166, 0.20)';
+                ctx.lineWidth = s.isHero ? 3 : 2;
+                ctx.stroke();
+
+                // Soft inner pedestal backdrop behind bottle
+                roundRect(s.x + 18, s.y + 18, s.w - 36, s.imgH, 24);
+                const pedGrad = ctx.createLinearGradient(s.x, s.y + 18, s.x, s.y + 18 + s.imgH);
+                pedGrad.addColorStop(0, s.isHero ? '#FAF7F1' : '#F8F9FA');
+                pedGrad.addColorStop(1, '#FFFFFF');
+                ctx.fillStyle = pedGrad;
+                ctx.fill();
+
+                // Top rank pill
+                const pillW = s.isHero ? 168 : 74;
+                const pillX = s.x + (s.w - pillW) / 2;
+                roundRect(pillX, s.y + 30, pillW, 38, 19);
+                ctx.fillStyle = s.isHero ? '#FFF4D4' : '#EAF7F8';
+                ctx.fill();
+                ctx.fillStyle = s.isHero ? '#9A6700' : '#00707D';
+                ctx.font = s.isHero ? '900 22px Alexandria, sans-serif' : '800 21px Alexandria, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(s.rank, pillX + pillW / 2, s.y + 57);
+
+                // Draw real perfume bottle image (or elegant fallback silhouette)
+                const drew = drawContainedImage(ctx, img, s.x + 28, s.y + 78, s.w - 56, s.imgH - 72);
+                if (!drew) {
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(0, 155, 166, 0.14)';
+                    const cx = s.x + s.w / 2;
+                    const cy = s.y + 78 + (s.imgH - 72) / 2;
+                    roundRect(cx - 22, cy - 88, 44, 28, 6); ctx.fill();
+                    roundRect(cx - 56, cy - 52, 112, 138, 22); ctx.fill();
+                    ctx.restore();
+                }
+
+                // Perfume Name (wrapped up to 2 clean lines)
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#16323A';
+                ctx.font = s.isHero ? '900 30px Alexandria, sans-serif' : '800 24px Alexandria, sans-serif';
+                const nameLines = wrapCanvasArabicText(ctx, it.perfume.name, s.w - 34).slice(0, 2);
+                let ny = s.y + s.imgH + (s.isHero ? 62 : 54);
+                nameLines.forEach(nl => {
+                    ctx.fillText(nl, s.x + s.w / 2, ny);
+                    ny += s.isHero ? 38 : 32;
+                });
+
+                // Perfume House or Family subtle label
+                const subText = (it.perfume.house && it.perfume.house.trim())
+                    ? it.perfume.house.trim()
+                    : getFamilyPerfumeLabel(it.family);
+                ctx.fillStyle = '#007684';
+                ctx.font = s.isHero ? '700 23px Alexandria, sans-serif' : '700 20px Alexandria, sans-serif';
+                ctx.fillText(subText.slice(0, 26), s.x + s.w / 2, s.y + s.h - 32);
+            });
+
+            // 5. Friendly, Classy Editorial Footer (No salesy coupon text on the Story itself!)
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#4B646D';
+            ctx.font = '700 28px Alexandria, sans-serif';
+            ctx.fillText('اكتشف شخصيتك العطرية في 30 ثانية ✨', 540, 1575);
+
+            roundRect(230, 1618, 620, 96, 48);
+            const pillGrad = ctx.createLinearGradient(230, 1618, 850, 1714);
+            pillGrad.addColorStop(0, '#007684');
+            pillGrad.addColorStop(1, '#009BA6');
+            ctx.fillStyle = pillGrad;
+            ctx.shadowColor = 'rgba(0, 118, 132, 0.22)';
+            ctx.shadowBlur = 24;
+            ctx.shadowOffsetY = 10;
+            ctx.fill();
+            ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+            ctx.save();
+            ctx.direction = 'ltr';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 34px Alexandria, sans-serif';
+            ctx.fillText('RASHA 14   •   @rashaaco', 540, 1678);
+
+            ctx.fillStyle = '#6A828B';
+            ctx.font = '700 25px Alexandria, sans-serif';
+            ctx.fillText('rashaa-quz.netlify.app', 540, 1770);
+            ctx.restore();
+
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+            const file = new File([blob], 'rasha14-my-scent-story.png', { type: 'image/png' });
+
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                    files: [file],
+                    title: 'شخصيتي العطرية من رَشّة 14',
+                    text: `شخصيتي العطرية: ${famName} ✨ @rashaaco`
+                });
+                showQuickQuizToast('🔥 لا تنسى تسوّيلنا تاغ @rashaaco بالستوري حتى يوصلك كوبون 5,000 د.ع!');
+            } else {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'rasha14-my-scent-story.png';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                showQuickQuizToast('📸 تم حفظ بطاقة الستوري! شاركها مع تاغ @rashaaco لاستلام كوبون 5,000 د.ع 🎁');
+            }
+        } catch (err) {
+            if (err && err.name !== 'AbortError') {
+                showQuickQuizToast('تعذّر إنشاء الصورة حالياً، جرّب أخذ لقطة شاشة وسوّيلنا تاغ @rashaaco 🎁');
+            }
+        } finally {
+            if (btn) btn.innerHTML = oldHtml;
+        }
     }
 
     // الانتقال السلس إلى بطاقة العطر أو عرض التسترات مع وميض إبراز واضح
@@ -3767,6 +4947,164 @@
             const bundleEl = document.getElementById('quizAllThreeBundleCard');
             pulseAndScrollToElement(bundleEl);
         });
+    }
+
+
+    /* ============================================================================
+       دعم كود التوصيل المجاني (FREERASHA) + نافذة التفاصيل السريعة + قائمة خيارات اطلب الآن
+       ============================================================================ */
+    const PROMO_STORAGE_KEY = 'rasha_quiz_active_promo_v1';
+    let activeQuizPromoCode = '';
+
+    function getExpectedFreeDeliveryPromoCode() {
+        return String(storeConfig.freeDeliveryPromoCode || 'FREERASHA').trim().toUpperCase() || 'FREERASHA';
+    }
+
+    function isPromoFreeDeliveryActive() {
+        return false;
+    }
+
+    function initPromoCodeFromUrlOrStorage() {
+        activeQuizPromoCode = '';
+    }
+
+    function syncPromoBannerUI() {
+        const banner = document.getElementById('promoActiveBanner');
+        if (!banner) return;
+        if (isPromoFreeDeliveryActive()) {
+            banner.classList.remove('hidden');
+        } else {
+            banner.classList.add('hidden');
+        }
+    }
+
+    function isSizeEligibleForFreeDelivery(sizeKey) {
+        return String(sizeKey) === '50' || String(sizeKey) === '100';
+    }
+
+    function toggleCardOrderChoices(cardIdx, evt) {
+        if (evt) evt.stopPropagation();
+        const panel = document.getElementById(`cardOrderChoices${cardIdx}`);
+        if (!panel) return;
+        const willOpen = !panel.classList.contains('is-open');
+        document.querySelectorAll('.order-choice-panel.is-open').forEach(el => el.classList.remove('is-open'));
+        if (willOpen) {
+            panel.classList.add('is-open');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    function toggleBundleOrderChoices(evt) {
+        if (evt) evt.stopPropagation();
+        const panel = document.getElementById('bundleOrderChoices');
+        if (!panel) return;
+        const willOpen = !panel.classList.contains('is-open');
+        document.querySelectorAll('.order-choice-panel.is-open').forEach(el => el.classList.remove('is-open'));
+        if (willOpen) {
+            panel.classList.add('is-open');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    function toggleQvOrderChoices(evt) {
+        if (evt) evt.stopPropagation();
+        const panel = document.getElementById('qvOrderChoices');
+        if (panel) panel.classList.toggle('is-open');
+    }
+
+    function extractPerfumeNotesForQuickView(p, fam) {
+        const list = [];
+        const addRaw = (val) => {
+            if (!val) return;
+            if (Array.isArray(val)) {
+                val.forEach(v => addRaw(v));
+            } else if (typeof val === 'string') {
+                val.replace(/،\s*و/g, '، ').split(/[،,•|+]/).forEach(part => {
+                    const clean = part.trim().replace(/^و(?=[اأإآل])/, '').trim();
+                    if (clean && !list.includes(clean)) list.push(clean);
+                });
+            }
+        };
+        if (p) {
+            addRaw(p.topNotes);
+            addRaw(p.heartNotes);
+            addRaw(p.baseNotes);
+            addRaw(p.notes);
+        }
+        if (list.length < 3 && fam && fam.notes) {
+            addRaw(fam.notes);
+        }
+        return list.slice(0, 6);
+    }
+
+    function openPerfumeQuickView(cardIdx, evt) {
+        if (evt) evt.preventDefault();
+        if (evt) evt.stopPropagation();
+        const orderInfo = window.__rashaCurrentCardOrders && window.__rashaCurrentCardOrders[cardIdx];
+        const cardData = window.__rashaQuickViewCards && window.__rashaQuickViewCards[cardIdx];
+        if (!orderInfo || !cardData) return;
+
+        const { perfume: p, family: fam, famFriendly, percent, chosenOpt, imgHTML, directWaUrl, safeLeadCode } = cardData;
+
+        document.getElementById('qvFamilyBadge').textContent = famFriendly;
+        document.getElementById('qvPerfumeTitle').textContent = p.name;
+        document.getElementById('qvMatchBadge').textContent = `تطابق ${percent}%`;
+        document.getElementById('qvImageWrap').innerHTML = imgHTML;
+        document.getElementById('qvDescription').textContent = (p.description && String(p.description).trim())
+            ? String(p.description).trim()
+            : (fam.description || buildPersonalizedPickReason(fam));
+
+        const notes = extractPerfumeNotesForQuickView(p, fam);
+        document.getElementById('qvNotesChips').innerHTML = notes.map(n =>
+            `<span class="scent-note-chip"><span class="scent-note-dot" aria-hidden="true"></span><span>${escapeHtml(n)}</span></span>`
+        ).join('');
+
+        const heavyIds = new Set(['oud', 'amber', 'leather', 'gourmand', 'amber_floral']);
+        const lightIds = new Set(['citrus', 'aquatic', 'green']);
+        const lonPct = p.longevity ? Math.min(100, Math.max(60, Number(p.longevity) * 20)) : (heavyIds.has(fam.id) ? 94 : lightIds.has(fam.id) ? 80 : 88);
+        const projPct = p.projection ? Math.min(100, Math.max(60, Number(p.projection) * 20)) : (heavyIds.has(fam.id) ? 92 : lightIds.has(fam.id) ? 78 : 85);
+        document.getElementById('qvLongevityBar').style.width = `${lonPct}%`;
+        document.getElementById('qvProjectionBar').style.width = `${projPct}%`;
+        document.getElementById('qvLongevityLabel').textContent = lonPct >= 90 ? 'قوي جداً' : lonPct >= 84 ? 'عالٍ' : 'ممتاز';
+        document.getElementById('qvProjectionLabel').textContent = projPct >= 90 ? 'فوّاح جداً' : projPct >= 84 ? 'واضح' : 'متوازن';
+
+        document.getElementById('qvSizeLabel').textContent = chosenOpt.chipLabel;
+        document.getElementById('qvPriceLabel').textContent = formatIQD(chosenOpt.price);
+
+        const choicesEl = document.getElementById('qvOrderChoices');
+        if (choicesEl) choicesEl.classList.remove('is-open');
+
+        const directBtn = document.getElementById('qvDirectOrderBtn');
+        if (directBtn) {
+            directBtn.onclick = () => {
+                closePerfumeQuickView();
+                openSinglePerfumeOrderModal(cardIdx);
+            };
+        }
+        const waBtn = document.getElementById('qvWaOrderBtn');
+        if (waBtn) {
+            waBtn.href = directWaUrl;
+            waBtn.onclick = () => trackWhatsAppOrderLead(safeLeadCode, chosenOpt.price, chosenOpt.pixelCat, 1);
+        }
+
+        const modal = document.getElementById('perfumeQuickViewModal');
+        if (modal) {
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closePerfumeQuickView() {
+        const modal = document.getElementById('perfumeQuickViewModal');
+        if (modal) modal.classList.remove('open');
+        const directOpen = document.getElementById('directOrderModal')?.classList.contains('open');
+        if (!directOpen) document.body.style.overflow = '';
+    }
+
+    function handleQuickViewBackdropClick(evt) {
+        if (evt.target && evt.target.id === 'perfumeQuickViewModal') {
+            closePerfumeQuickView();
+        }
     }
 
     function renderResultScreen() {
@@ -3804,9 +5142,11 @@
             ).join('');
         }
 
-        const deliveryFee = storeConfig.freeDeliveryEnabled ? 0 : QUIZ_DELIVERY_FEE;
-        const resolvedTop3 = latestTopThreeResults.map(item => {
-            const pickedPerfume = resolveSignaturePerfumeForFamily(item.family.storeKey, selectedGender);
+        syncPromoBannerUI();
+        const baseDeliveryFee = Number.isFinite(Number(storeConfig.deliveryFee)) ? Number(storeConfig.deliveryFee) : QUIZ_DELIVERY_FEE;
+        const deliveryFee = (storeConfig.freeDeliveryEnabled || isPromoFreeDeliveryActive()) ? 0 : baseDeliveryFee;
+        const resolvedTop3 = latestTopThreeResults.map((item, idx) => {
+            const pickedPerfume = swappedPerfumeOverrides[idx] || resolveSignaturePerfumeForFamily(item.family.storeKey, selectedGender);
             const price30 = getPerfume30mlPrice(pickedPerfume);
             return { ...item, perfume: pickedPerfume, price30 };
         });
@@ -3828,6 +5168,17 @@
             similarBottomEl.href = getStoreFamilyUrl(topFamily.storeKey);
             similarBottomEl.innerHTML = `<span>تصفح المزيد من عطور «${escapeHtml(getFamilyPerfumeLabel(topFamily))}» المشابهة لذوقك ←</span>`;
         }
+        const bridgeCardEl = document.getElementById('resultFamilyBridgeCard');
+        const bridgeBtnEl = document.getElementById('resultFamilyBridgeBtn');
+        const bridgeSubEl = document.getElementById('resultFamilyBridgeSub');
+        if (bridgeCardEl && bridgeBtnEl && topFamily) {
+            const famLbl = getFamilyPerfumeLabel(topFamily);
+            const gLbl = selectedGender === 'women' ? 'النسائية والجنسين' : 'الرجالية والجنسين';
+            bridgeBtnEl.href = getStoreFamilyUrl(topFamily.storeKey);
+            bridgeBtnEl.innerHTML = `<span>عطور «${escapeHtml(famLbl)}» بالمتجر ↗</span>`;
+            if (bridgeSubEl) bridgeSubEl.textContent = `كل العطور ${gLbl} من عائلتك الأولى مفلترة وجاهزة إلك`;
+            bridgeCardEl.classList.remove('hidden');
+        }
 
         // رابط مشاركة النتيجة مع صديق
         const shareFriendBtn = document.getElementById('resultShareFriendBtn');
@@ -3847,20 +5198,26 @@ https://rashaa-quz.netlify.app/`;
 
         // بناء بطاقات العطور الثلاثة: الأول فوق شريط الضمانات مباشرة، والثاني والثالث تحته
         window.__rashaCurrentCardOrders = {};
+        window.__rashaQuickViewCards = {};
+        window.__rashaResolvedTop3 = resolvedTop3;
+        const qSetPreview = storeConfig.quizBundleSettings || {};
+        const testerSumPreview = resolvedTop3.reduce((s, it) => s + getPerfumePriceForSize(it.perfume, '10'), 0);
+        const testerBundleDisplayPrice = Number(qSetPreview.testerBundlePrice) > 0 ? Number(qSetPreview.testerBundlePrice) : testerSumPreview;
         let heroCardHTML = '';
         let otherTwoHTML = '';
+        const usedOccasionKeys = new Set();
 
         resolvedTop3.forEach((item, idx) => {
             const fam = item.family;
             const famFriendly = getFamilyPerfumeLabel(fam);
             const p = item.perfume;
             const sizeOptions = getPerfumeSizeOptions(p);
-            const defaultOpt = sizeOptions.find(o => o.sizeKey === '30') || sizeOptions[0];
+            const defaultOpt = sizeOptions.find(o => o.sizeKey === '30') || sizeOptions.find(o => o.sizeKey === '50') || sizeOptions[0];
             const pickedKey = selectedCardSizes[idx];
             const chosenOpt = sizeOptions.find(o => o.sizeKey === pickedKey) || defaultOpt;
             const chosenPrice = chosenOpt.price;
-            const thresholdFreeDel = Number(storeConfig.freeDeliveryThreshold) > 0 && chosenPrice >= Number(storeConfig.freeDeliveryThreshold);
-            const itemDeliveryFee = thresholdFreeDel ? 0 : deliveryFee;
+            // التوصيل المجاني محصور بعرض الـ 3 عطور (50 مل و100 مل) فقط — لا يوجد توصيل مجاني لعطر فردي
+            const itemDeliveryFee = deliveryFee;
             const grandTotal = chosenPrice + itemDeliveryFee;
 
             const rankClass = idx === 0 ? 'is-rank-1' : idx === 1 ? 'is-rank-2' : 'is-rank-3';
@@ -3885,6 +5242,10 @@ https://rashaa-quz.netlify.app/`;
             const safeLeadCode = `Rasha_${fam.id}_${chosenOpt.sizeKey}ml`;
             window.__rashaCurrentCardOrders[idx] = {
                 orderType: 'عطر فردي',
+                cardIdx: idx,
+                sizeKey: chosenOpt.sizeKey,
+                perfume: p,
+                sizeOptions: sizeOptions,
                 title: p.name,
                 meta: famFriendly,
                 sizeBadge: chosenOpt.chipLabel,
@@ -3913,6 +5274,9 @@ https://rashaa-quz.netlify.app/`;
                                 <span class="size-variant-label">${escapeHtml(opt.chipLabel)}</span>
                                 <span class="size-variant-price">${formatIQD(opt.price)}</span>
                                 ${opt.oldPrice > opt.price ? `<span class="size-variant-old">${formatIQD(opt.oldPrice)}</span>` : ''}
+                                ${opt.sizeKey === '50' ? `<span class="size-micro-badge is-popular">الأكثر طلباً</span>` : ''}
+                                ${opt.sizeKey === '100' ? `<span class="size-micro-badge is-free">وفّر 40%</span>` : ''}
+                                ${opt.sizeKey === '10' ? `<span class="size-micro-badge is-trial">تجربة</span>` : ''}
                             </button>
                         `;
                     }).join('')}
@@ -3928,10 +5292,21 @@ https://rashaa-quz.netlify.app/`;
                         <span class="mt-1.5 text-[10px] font-black tracking-widest uppercase opacity-65">RASHA</span>
                    </div>`;
 
-            const deliveryLabel = itemDeliveryFee === 0 ? 'توصيل مجاني ✓' : `التوصيل: ${formatIQD(itemDeliveryFee)}`;
+            window.__rashaQuickViewCards[idx] = {
+                perfume: p,
+                family: fam,
+                famFriendly,
+                percent: item.percent,
+                chosenOpt,
+                imgHTML,
+                directWaUrl,
+                safeLeadCode
+            };
+            const deliveryLabel = itemDeliveryFee === 0 ? '🚚 توصيل مجاني ✓' : `التوصيل: ${formatIQD(itemDeliveryFee)}`;
 
+            const personalizedReason = buildPersonalizedPickReason(fam, idx);
+            const occasionBadge = getPerfumeOccasionBadge(fam, idx, usedOccasionKeys);
             if (idx === 0) {
-                const personalizedReason = buildPersonalizedPickReason(fam);
                 heroCardHTML = `
                     <article id="perfumePickCard${idx}" class="perfume-pick-card ${rankClass}">
                         <div class="rank-ribbon">
@@ -3942,7 +5317,7 @@ https://rashaa-quz.netlify.app/`;
                         </div>
 
                         <div class="hero-card-body">
-                            <a href="${landingUrl}" target="_blank" rel="noopener noreferrer" onclick="trackStoreBrowseView('Hero_Perfume_Detail')" class="group block">
+                            <a href="#details" onclick="openPerfumeQuickView(${idx}, event)" class="group block">
                                 <div class="relative w-full h-44 sm:h-52 rounded-2xl overflow-hidden bg-[#FAF9F6] border border-[#16323A]/8 flex items-center justify-center">
                                     ${imgHTML}
                                     <span class="absolute bottom-2 left-2 text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/92 text-[#16323A] border border-[#16323A]/12 shadow-xs">
@@ -3952,14 +5327,22 @@ https://rashaa-quz.netlify.app/`;
                             </a>
 
                             <div class="flex flex-col justify-between gap-2.5">
-                                <a href="${landingUrl}" target="_blank" rel="noopener noreferrer" onclick="trackStoreBrowseView('Hero_Perfume_Title')" class="group block no-underline">
-                                    <span class="inline-flex items-center text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#F0FAFB] text-[#00707D] border border-[#06B6C4]/28">
-                                        ${escapeHtml(famFriendly)}
-                                    </span>
-                                    <h4 class="text-xl sm:text-2xl font-black text-[#16323A] group-hover:text-[#007684] transition-colors leading-snug mt-1.5 mb-0">
-                                        ${escapeHtml(p.name)}
-                                    </h4>
-                                </a>
+                                <div class="flex items-start justify-between gap-2">
+                                    <a href="#details" onclick="openPerfumeQuickView(${idx}, event)" class="group block no-underline min-w-0 flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="inline-flex items-center text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#F0FAFB] text-[#00707D] border border-[#06B6C4]/28">
+                                                ${escapeHtml(famFriendly)}
+                                            </span>
+                                            <span class="occasion-role-pill">${escapeHtml(occasionBadge.label)}</span>
+                                        </div>
+                                        <h4 class="text-xl sm:text-2xl font-black text-[#16323A] group-hover:text-[#007684] transition-colors leading-snug mt-1.5 mb-0">
+                                            ${escapeHtml(p.name)}
+                                        </h4>
+                                    </a>
+                                    <button type="button" onclick="swapRecommendedPerfume(${idx}, event)" class="swap-perfume-btn shrink-0" title="بدّل هذا العطر بخيار آخر من نفس العائلة">
+                                        <span>🔄 بدّل العطر</span>
+                                    </button>
+                                </div>
 
                                 <div class="pick-reason-box">
                                     <span class="pick-reason-label">ليش رشّحناه إلك؟</span>
@@ -3974,16 +5357,22 @@ https://rashaa-quz.netlify.app/`;
                                 </div>
 
                                 <div class="grid grid-cols-1 gap-2">
-                                    <button type="button" onclick="openSinglePerfumeOrderModal(${idx}, event)" class="btn-direct-order-primary">
-                                        <span>طلب مباشر سريع — العنوان والرقم (${escapeHtml(chosenOpt.btnLabel)})</span>
+                                    <button type="button" onclick="toggleCardOrderChoices(${idx}, event)" class="btn-direct-order-primary">
+                                        <span>اطلب الآن (${escapeHtml(chosenOpt.btnLabel)}) — ${formatIQD(grandTotal)}</span>
                                     </button>
-                                    <a href="${directWaUrl}" target="_blank" rel="noopener noreferrer"
-                                       onclick="trackWhatsAppOrderLead(${escapeHtml(JSON.stringify(safeLeadCode))}, ${chosenPrice}, ${escapeHtml(JSON.stringify(chosenOpt.pixelCat))}, 1)"
-                                       class="btn-wa-order-secondary">
-                                        <span>شراء مباشر واتساب (${escapeHtml(chosenOpt.btnLabel)})</span>
-                                    </a>
+                                    <div id="cardOrderChoices${idx}" class="order-choice-panel">
+                                        <div class="order-choice-hint">اختر طريقة الطلب الأسهل إلك:</div>
+                                        <button type="button" onclick="openSinglePerfumeOrderModal(${idx}, event)" class="btn-direct-order-primary">
+                                            <span>طلب مباشر سريع — العنوان والرقم (${escapeHtml(chosenOpt.btnLabel)})</span>
+                                        </button>
+                                        <a href="${directWaUrl}" target="_blank" rel="noopener noreferrer"
+                                           onclick="trackWhatsAppOrderLead(${escapeHtml(JSON.stringify(safeLeadCode))}, ${chosenPrice}, ${escapeHtml(JSON.stringify(chosenOpt.pixelCat))}, 1)"
+                                           class="btn-wa-order-secondary">
+                                            <span>طلب عن طريق الواتساب (${escapeHtml(chosenOpt.btnLabel)})</span>
+                                        </a>
+                                    </div>
                                     <button type="button" onclick="jumpToTesterBundle(event)" class="tester-nudge-btn">
-                                        <span>🧪 تريد تجرب الـ 3 عطور بحجم 10 مل قبل ما تختار؟ شوف عرض التسترات ↓</span>
+                                        <span>🧪 متردد؟ جرّب الـ 3 عطور (3×10 مل) بـ ${formatIQD(testerBundleDisplayPrice)} فقط قبل ما تختار ↓</span>
                                     </button>
                                 </div>
                             </div>
@@ -4001,7 +5390,7 @@ https://rashaa-quz.netlify.app/`;
                                 </span>
                             </div>
 
-                            <a href="${landingUrl}" target="_blank" rel="noopener noreferrer" onclick="trackStoreBrowseView('Secondary_Perfume_Detail')" class="group block px-3.5 pt-3 no-underline">
+                            <a href="#details" onclick="openPerfumeQuickView(${idx}, event)" class="group block px-3.5 pt-3 no-underline">
                                 <div class="relative w-full h-36 sm:h-40 rounded-xl overflow-hidden bg-[#FAF9F6] border border-[#16323A]/8 flex items-center justify-center">
                                     ${imgHTML}
                                     <span class="absolute bottom-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/92 text-[#16323A] border border-[#16323A]/12">
@@ -4009,12 +5398,26 @@ https://rashaa-quz.netlify.app/`;
                                     </span>
                                 </div>
                                 <div class="pt-2.5 pb-1.5">
-                                    <span class="text-[11px] font-extrabold text-[#007684]">${escapeHtml(famFriendly)}</span>
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                        <span class="text-[11px] font-extrabold text-[#007684]">${escapeHtml(famFriendly)}</span>
+                                        <span class="occasion-role-pill">${escapeHtml(occasionBadge.label)}</span>
+                                    </div>
                                     <h4 class="text-base sm:text-lg font-black text-[#16323A] group-hover:text-[#007684] transition-colors leading-snug mt-0.5 mb-0">
                                         ${escapeHtml(p.name)}
                                     </h4>
                                 </div>
                             </a>
+                            <div class="px-3.5 pb-2 flex justify-end">
+                                <button type="button" onclick="swapRecommendedPerfume(${idx}, event)" class="swap-perfume-btn" title="بدّل هذا العطر بخيار آخر من نفس العائلة">
+                                    <span>🔄 بدّل العطر</span>
+                                </button>
+                            </div>
+                            <div class="px-3.5 pb-2.5">
+                                <div class="pick-reason-box" style="font-size: 0.72rem; padding: 7px 9px;">
+                                    <span class="pick-reason-label">ليش رشّحناه إلك؟</span>
+                                    <span>${escapeHtml(personalizedReason)}</span>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="px-3.5 pb-3.5 pt-2 border-t border-[#16323A]/7 space-y-2">
@@ -4026,14 +5429,20 @@ https://rashaa-quz.netlify.app/`;
                             </div>
 
                             <div class="grid grid-cols-1 gap-1.5">
-                                <button type="button" onclick="openSinglePerfumeOrderModal(${idx}, event)" class="btn-direct-order-primary" style="min-height: 44px; font-size: 0.8rem;">
-                                    <span>طلب مباشر — العنوان والرقم (${escapeHtml(chosenOpt.btnLabel)})</span>
+                                <button type="button" onclick="toggleCardOrderChoices(${idx}, event)" class="btn-direct-order-primary" style="min-height: 44px; font-size: 0.82rem;">
+                                    <span>اطلب الآن (${escapeHtml(chosenOpt.btnLabel)}) — ${formatIQD(grandTotal)}</span>
                                 </button>
-                                <a href="${directWaUrl}" target="_blank" rel="noopener noreferrer"
-                                   onclick="trackWhatsAppOrderLead(${escapeHtml(JSON.stringify(safeLeadCode))}, ${chosenPrice}, ${escapeHtml(JSON.stringify(chosenOpt.pixelCat))}, 1)"
-                                   class="btn-wa-order-secondary" style="min-height: 40px; font-size: 0.77rem;">
-                                    <span>شراء مباشر واتساب (${escapeHtml(chosenOpt.btnLabel)})</span>
-                                </a>
+                                <div id="cardOrderChoices${idx}" class="order-choice-panel">
+                                    <div class="order-choice-hint">اختر طريقة الطلب:</div>
+                                    <button type="button" onclick="openSinglePerfumeOrderModal(${idx}, event)" class="btn-direct-order-primary" style="min-height: 42px; font-size: 0.79rem;">
+                                        <span>طلب مباشر — العنوان والرقم (${escapeHtml(chosenOpt.btnLabel)})</span>
+                                    </button>
+                                    <a href="${directWaUrl}" target="_blank" rel="noopener noreferrer"
+                                       onclick="trackWhatsAppOrderLead(${escapeHtml(JSON.stringify(safeLeadCode))}, ${chosenPrice}, ${escapeHtml(JSON.stringify(chosenOpt.pixelCat))}, 1)"
+                                       class="btn-wa-order-secondary" style="min-height: 38px; font-size: 0.77rem;">
+                                        <span>طلب عن طريق الواتساب (${escapeHtml(chosenOpt.btnLabel)})</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -4082,10 +5491,10 @@ https://rashaa-quz.netlify.app/`;
             const origTotal = rawSumForSize;
             const finalTotal = isTester10
                 ? (cfgTesterPrice > 0 ? cfgTesterPrice : rawSumForSize)
-                : (discPct > 0 ? Math.round((rawSumForSize * (100 - discPct) / 100) / 500) * 500 : rawSumForSize);
+                : (discPct > 0 ? Math.round((rawSumForSize * (100 - discPct) / 100) / 1000) * 1000 : rawSumForSize);
             const saved = origTotal > finalTotal ? (origTotal - finalTotal) : 0;
-            const thresholdFreeDel = Number(storeConfig.freeDeliveryThreshold) > 0 && finalTotal >= Number(storeConfig.freeDeliveryThreshold);
-            const freeDel = (!isTester10 && Boolean(qSet.freeDeliveryFor30ml)) || deliveryFee === 0 || thresholdFreeDel;
+            const isBundle50or100 = isSizeEligibleForFreeDelivery(activeSize);
+            const freeDel = isBundle50or100 || deliveryFee === 0;
             const bundleDeliveryCost = freeDel ? 0 : deliveryFee;
 
             document.getElementById('quizBundleNamesLine').textContent =
@@ -4118,8 +5527,8 @@ https://rashaa-quz.netlify.app/`;
 
             const bundleSizeWaLabelMap = {
                 '10':  'تسترات 10 مل لكل عطر',
-                '30':  '30 مل لكل عطر',
-                '50':  '50 مل لكل عطر',
+                '30':  '35 مل لكل عطر',
+                '50':  '60 مل لكل عطر',
                 '100': '100 مل لكل عطر'
             };
             const bundleSizePixelMap = {
@@ -4132,7 +5541,7 @@ https://rashaa-quz.netlify.app/`;
             // قالب رسالة عرض الـ 3 عطور عبر واتساب الأصلي الأول حرفياً
             const bundleWaMsg =
 `مرحباً رَشّة 14، أرغب بطلب عرض الـ ${uniquePerfumes.length} عطور معاً من نتيجة الاختبار:
-• الحجم المختار: ${bundleSizeWaLabelMap[activeSize] || '30 مل لكل عطر'}
+• الحجم المختار: ${bundleSizeWaLabelMap[activeSize] || '35 مل لكل عطر'}
 • العطور:
 ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.storeKey})`).join('\n')}
 • سعر العرض: ${formatIQD(finalTotal)}${saved > 0 ? ` (بدلاً من ${formatIQD(origTotal)})` : ''}
@@ -4147,7 +5556,7 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
                 orderType: 'عرض الـ 3 عطور',
                 title: `عرض الـ ${uniquePerfumes.length} عطور معاً`,
                 meta: uniquePerfumes.map(it => it.perfume.name).join(' + '),
-                sizeBadge: bundleSizeWaLabelMap[activeSize] || '30 مل لكل عطر',
+                sizeBadge: bundleSizeWaLabelMap[activeSize] || '35 مل لكل عطر',
                 sizeRaw: bundleSizeWaLabelMap[activeSize] || (activeSize + 'ml'),
                 subtotal: finalTotal,
                 delivery: bundleDeliveryCost,
@@ -4159,6 +5568,12 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
                 fallbackWaUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(bundleWaMsg)}`
             };
 
+            const bundleMainLabel = document.getElementById('quizBundleMainOrderLabel');
+            if (bundleMainLabel) {
+                bundleMainLabel.textContent = `اطلب الـ ${uniquePerfumes.length} عطور الآن — ${formatIQD(finalTotal + bundleDeliveryCost)}`;
+            }
+            const bundleChoicesEl = document.getElementById('bundleOrderChoices');
+            if (bundleChoicesEl) bundleChoicesEl.classList.remove('is-open');
             const bundleOrderBtnEl = document.getElementById('quizBundleOrderBtn');
             if (bundleOrderBtnEl) {
                 bundleOrderBtnEl.onclick = (evt) => openBundleOrderModal(evt);
@@ -4186,6 +5601,8 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
     // معاينة عائلة واحدة مباشرة من النافذة السرية
     function previewSingleFamily(familyId) {
         selectedCardSizes = {};
+        swappedPerfumeOverrides = {};
+        swappedPerfumeHistory = { 0: [], 1: [], 2: [] };
         selectedQuizBundleSize = '30';
         const allFams = Object.values(PERFUME_FAMILIES);
         const primary = PERFUME_FAMILIES[familyId] || PERFUME_FAMILIES.citrus;
@@ -4253,7 +5670,181 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
           + تنبيه فوري للموبايل (ntfy) + حدث Purchase حقيقي مشفّر بالهاتف لـ Meta CAPI
        ============================================================================ */
     let activeDirectOrderPayload = null;
+    let baseDirectOrderPayload = null;
+    let activeOrderBumpConfig = null;
+    let isOrderBumpChecked = false;
     let isSubmittingDirectOrder = false;
+
+    function buildSmartOrderBump(payload) {
+        if (!payload || payload.orderType !== 'عطر فردي') return null;
+        const sk = String(payload.sizeKey || '');
+        const resolved = Array.isArray(window.__rashaResolvedTop3) ? window.__rashaResolvedTop3 : [];
+
+        // الحالة 1: الزبون يطلب تستر 10 مل واحد -> رشّح له عرض الـ 3 تسترات بتوفير مباشر
+        if (sk === '10' && window.__rashaCurrentBundleOrder && resolved.length >= 2) {
+            const qSet = storeConfig.quizBundleSettings || {};
+            const sum3 = resolved.reduce((s, it) => s + getPerfumePriceForSize(it.perfume, '10'), 0);
+            const bundlePrice = Number(qSet.testerBundlePrice) > 0 ? Number(qSet.testerBundlePrice) : Math.max(payload.subtotal + 4000, sum3 - 3000);
+            const diff = Math.max(0, bundlePrice - payload.subtotal);
+            const saved = Math.max(0, sum3 - bundlePrice);
+            if (bundlePrice > payload.subtotal) {
+                const names = resolved.map(it => it.perfume?.name).filter(Boolean).join(' + ');
+                return {
+                    badge: saved > 0 ? `وفّرت ${formatIQD(saved)}` : 'عرض التسترات',
+                    title: `أضف التسترين الباقيين واحصل على الـ 3 تسترات بـ ${formatIQD(bundlePrice)} فقط`,
+                    sub: `بدل عطر واحد بـ ${formatIQD(payload.subtotal)}، خذ الـ 3 عطور (3×10 مل) بزيادة ${formatIQD(diff)} فقط: ${names}`,
+                    apply: (base) => {
+                        const baseDel = (storeConfig.freeDeliveryEnabled || isPromoFreeDeliveryActive())
+                            ? 0
+                            : (Number.isFinite(Number(storeConfig.deliveryFee)) ? Number(storeConfig.deliveryFee) : QUIZ_DELIVERY_FEE);
+                        return {
+                            ...base,
+                            orderType: 'عرض الـ 3 عطور',
+                            title: `عرض الـ ${resolved.length} تسترات (3×10 مل)`,
+                            meta: names,
+                            sizeBadge: '3 تسترات × 10 مل',
+                            sizeRaw: 'تسترات 10 مل لكل عطر',
+                            subtotal: bundlePrice,
+                            delivery: baseDel,
+                            total: bundlePrice + baseDel,
+                            numItems: resolved.length,
+                            pixelCode: `Rasha_Bundle_${resolved.length}x10ml_Bump`,
+                            pixelCat: '3 Testers 10ml'
+                        };
+                    }
+                };
+            }
+        }
+
+        // الحالة 2: الزبون يطلب 30 مل -> رشّح له الترقية إلى 50 مل (بدون توصيل مجاني للعطر الفردي)
+        if (sk === '30' && Array.isArray(payload.sizeOptions)) {
+            const opt50 = payload.sizeOptions.find(o => o.sizeKey === '50');
+            if (opt50 && opt50.price > payload.subtotal) {
+                const priceDiff = Math.max(0, opt50.price - payload.subtotal);
+                return {
+                    badge: 'قيمة أفضل للمل',
+                    title: `رقّي الحجم إلى 60 مل بزيادة ${formatIQD(priceDiff)} فقط`,
+                    sub: `عبوة أكبر بـ 70% تدوم وياك مدة أطول بنفس كلفة التوصيل`,
+                    apply: (base) => ({
+                        ...base,
+                        sizeKey: '50',
+                        sizeBadge: opt50.chipLabel,
+                        sizeRaw: opt50.waLabel,
+                        subtotal: opt50.price,
+                        delivery: base.delivery,
+                        total: opt50.price + base.delivery,
+                        pixelCode: `${base.pixelCode}_Up50ml`,
+                        pixelCat: 'Perfume 50ml'
+                    })
+                };
+            }
+        }
+
+        // الحالة 3: الزبون يطلب 50 مل أو 100 مل -> رشّح له إضافة تستر 10 مل من الخيار الثاني بـ 6,000 د.ع
+        if ((sk === '50' || sk === '100') && resolved.length >= 2) {
+            const altIdx = payload.cardIdx === 0 ? 1 : 0;
+            const altPerfume = resolved[altIdx]?.perfume;
+            if (altPerfume && altPerfume.name !== payload.title) {
+                const regularTesterPrice = getPerfumePriceForSize(altPerfume, '10');
+                const bumpPrice = 6000;
+                return {
+                    badge: regularTesterPrice > bumpPrice ? `خصم خاص (بدل ${formatIQD(regularTesterPrice)})` : 'إضافة مميزة',
+                    title: `أضف تستر 10 مل من «${altPerfume.name}» بـ ${formatIQD(bumpPrice)} فقط`,
+                    sub: `جرّب خيارك الثاني ويا نفس الطلب بدون أي أجور توصيل إضافية`,
+                    apply: (base) => ({
+                        ...base,
+                        orderType: 'عطر فردي + تستر إضافي',
+                        title: `${base.title} + تستر ${altPerfume.name}`,
+                        meta: `${base.meta} + تستر 10 مل (${altPerfume.name})`,
+                        sizeBadge: `${base.sizeBadge} + 10 مل`,
+                        subtotal: base.subtotal + bumpPrice,
+                        delivery: base.delivery,
+                        total: base.subtotal + bumpPrice + base.delivery,
+                        numItems: (base.numItems || 1) + 1,
+                        pixelCode: `${base.pixelCode}_PlusTester`
+                    })
+                };
+            }
+        }
+        return null;
+    }
+
+    function refreshDirectOrderSummaryUI() {
+        if (!baseDirectOrderPayload) return;
+        let current = isOrderBumpChecked && activeOrderBumpConfig
+            ? activeOrderBumpConfig.apply(baseDirectOrderPayload)
+            : { ...baseDirectOrderPayload };
+
+        // تطبيق كود التوصيل المجاني إذا كان مفعّلاً
+        if (isPromoFreeDeliveryActive() || storeConfig.freeDeliveryEnabled) {
+            current.delivery = 0;
+            current.total = current.subtotal;
+        } else {
+            current.total = current.subtotal + current.delivery;
+        }
+
+        activeDirectOrderPayload = current;
+
+        document.getElementById('orderSummaryTitle').textContent = current.title;
+        document.getElementById('orderSummaryMeta').textContent = current.meta;
+        document.getElementById('orderSummaryBadge').textContent = current.sizeBadge;
+        document.getElementById('orderSummarySubtotal').textContent = formatIQD(current.subtotal);
+        document.getElementById('orderSummaryDelivery').textContent = current.delivery === 0 ? 'مجاني ✓' : formatIQD(current.delivery);
+        document.getElementById('orderSummaryTotal').textContent = formatIQD(current.total);
+
+        const promoInputRow = document.getElementById('modalPromoInputRow');
+        const promoAppliedRow = document.getElementById('modalPromoAppliedRow');
+        const promoErr = document.getElementById('modalPromoError');
+        if (promoErr) promoErr.classList.add('hidden');
+        if (isPromoFreeDeliveryActive()) {
+            promoInputRow?.classList.add('hidden');
+            promoAppliedRow?.classList.remove('hidden');
+        } else {
+            promoInputRow?.classList.remove('hidden');
+            promoAppliedRow?.classList.add('hidden');
+        }
+    }
+
+    function toggleOrderBump() {
+        if (!activeOrderBumpConfig) return;
+        isOrderBumpChecked = !isOrderBumpChecked;
+        const box = document.getElementById('orderBumpBox');
+        const cb = document.getElementById('orderBumpCheckbox');
+        if (cb) cb.checked = isOrderBumpChecked;
+        if (box) {
+            box.classList.toggle('is-checked', isOrderBumpChecked);
+            box.setAttribute('aria-checked', isOrderBumpChecked ? 'true' : 'false');
+        }
+        refreshDirectOrderSummaryUI();
+    }
+
+    function applyModalPromoCode() {
+        const input = document.getElementById('modalPromoInput');
+        const err = document.getElementById('modalPromoError');
+        const val = String(input?.value || '').trim().toUpperCase();
+        const expected = getExpectedFreeDeliveryPromoCode();
+        if (!val) return;
+        if (val === expected) {
+            activeQuizPromoCode = val;
+            try { sessionStorage.setItem(PROMO_STORAGE_KEY, val); } catch {}
+            if (input) input.value = '';
+            if (err) err.classList.add('hidden');
+            refreshDirectOrderSummaryUI();
+            syncPromoBannerUI();
+            renderResultScreen();
+        } else if (err) {
+            err.textContent = 'الكود غير صحيح أو منتهي الصلاحية.';
+            err.classList.remove('hidden');
+        }
+    }
+
+    function removeModalPromoCode() {
+        activeQuizPromoCode = '';
+        try { sessionStorage.removeItem(PROMO_STORAGE_KEY); } catch {}
+        refreshDirectOrderSummaryUI();
+        syncPromoBannerUI();
+        renderResultScreen();
+    }
 
     function normalizeDigitsToWestern(str) {
         return String(str || '')
@@ -4312,15 +5903,26 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
 
     function openDirectOrderModalWithPayload(payload) {
         if (!payload) return;
-        activeDirectOrderPayload = payload;
+        baseDirectOrderPayload = { ...payload };
+        activeDirectOrderPayload = { ...payload };
+        isOrderBumpChecked = false;
+        activeOrderBumpConfig = buildSmartOrderBump(baseDirectOrderPayload);
         isSubmittingDirectOrder = false;
 
-        document.getElementById('orderSummaryTitle').textContent = payload.title;
-        document.getElementById('orderSummaryMeta').textContent = payload.meta;
-        document.getElementById('orderSummaryBadge').textContent = payload.sizeBadge;
-        document.getElementById('orderSummarySubtotal').textContent = formatIQD(payload.subtotal);
-        document.getElementById('orderSummaryDelivery').textContent = payload.delivery === 0 ? 'مجاني ✓' : formatIQD(payload.delivery);
-        document.getElementById('orderSummaryTotal').textContent = formatIQD(payload.total);
+        const bumpBox = document.getElementById('orderBumpBox');
+        const bumpCb = document.getElementById('orderBumpCheckbox');
+        if (bumpBox && activeOrderBumpConfig) {
+            document.getElementById('orderBumpBadge').textContent = activeOrderBumpConfig.badge;
+            document.getElementById('orderBumpTitle').textContent = activeOrderBumpConfig.title;
+            document.getElementById('orderBumpSub').textContent = activeOrderBumpConfig.sub;
+            if (bumpCb) bumpCb.checked = false;
+            bumpBox.classList.remove('hidden', 'is-checked');
+            bumpBox.setAttribute('aria-checked', 'false');
+        } else if (bumpBox) {
+            bumpBox.classList.add('hidden');
+        }
+
+        refreshDirectOrderSummaryUI();
 
         document.getElementById('directOrderFormView').classList.remove('hidden');
         document.getElementById('directOrderSuccessView').classList.add('hidden');
@@ -4382,6 +5984,8 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
         if (evt.key === 'Escape') {
             const modal = document.getElementById('directOrderModal');
             if (modal && modal.classList.contains('open')) closeDirectOrderModal();
+            const qv = document.getElementById('perfumeQuickViewModal');
+            if (qv && qv.classList.contains('open')) closePerfumeQuickView();
         }
     });
 
@@ -4392,6 +5996,40 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
     }
 
     function sendInstantPushNotification(orderRecord) {
+        try {
+            if (storeConfig.sheetsBackupUrl) {
+                fetch(storeConfig.sheetsBackupUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(orderRecord),
+                    keepalive: true
+                }).catch(() => {});
+            }
+            const _ntfyTopic = String(storeConfig.ntfyTopic || '').trim().replace(/^https?:\/\/ntfy\.sh\//i, '').replace(/^ntfy\.sh\//i, '').replace(/^\/+|\/+$/g, '').split(/[?#]/)[0].replace(/[^a-zA-Z0-9_-]/g, '');
+            if (_ntfyTopic) {
+                const _qs = new URLSearchParams({
+                    title: `New RASHA Quiz ${orderRecord.orderId || ''}`,
+                    priority: 'high',
+                    tags: 'shopping_bags,bell'
+                });
+                const _body = [
+                    `المصدر: اختبار رَشّة`,
+                    `الطلب: ${orderRecord.title}${orderRecord.size ? ' (' + orderRecord.size + ')' : ''}`,
+                    orderRecord.meta ? `التفاصيل: ${orderRecord.meta}` : '',
+                    `المجموع: ${formatIQD(orderRecord.totalIQD)}`,
+                    `العنوان: ${orderRecord.address}`,
+                    `الهاتف: ${orderRecord.phone}`
+                ].filter(Boolean).join('\n');
+                fetch(`https://ntfy.sh/${encodeURIComponent(_ntfyTopic)}?${_qs.toString()}`, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                    body: _body,
+                    keepalive: true
+                }).catch(() => {});
+            }
+        } catch {}
         try {
             fetch('/.netlify/functions/notify-order', {
                 method: 'POST',
@@ -4474,7 +6112,8 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
             top3Families: top3Text,
             sourceUrl: window.location.href,
             createdAtMs: nowMs,
-            createdAtBaghdad: baghdadTime
+            ntfySent: Boolean(String(storeConfig.ntfyTopic || '').trim()),
+                createdAtBaghdad: baghdadTime
         };
 
         try {
@@ -4530,6 +6169,7 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
 
     window.addEventListener('DOMContentLoaded', () => {
         hydrateQuizStoreCache();
+        initPromoCodeFromUrlOrStorage();
         restoreQuizResultStateIfAvailable();
         loadStoreDataFromFirebase();
         setTimeout(sendInitialServerPageView, 650);
