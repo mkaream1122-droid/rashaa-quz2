@@ -1,6 +1,6 @@
-// Netlify Function: Instant Mobile Push Alert for New RASHA Quiz Orders
+// Netlify Function: Instant Mobile Push Alert for New RASHA Store & Quiz Orders
 // Uses ntfy.sh (free, works in Iraq without VPN, Android & iOS app available)
-// Optional Netlify Environment Variable: NTFY_TOPIC (e.g. rasha-orders-secret-2026)
+// Netlify Environment Variable: NTFY_TOPIC (e.g. rasha2-ka)
 
 exports.handler = async function (event) {
     const corsHeaders = {
@@ -33,28 +33,48 @@ exports.handler = async function (event) {
         return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ ok: false, error: 'Invalid JSON' }) };
     }
 
-    const orderId = String(body.orderId || 'RS-NEW').slice(0, 30);
-    const title = String(body.title || 'طلب جديد').slice(0, 120);
-    const size = String(body.size || '').slice(0, 50);
-    const total = Number(body.total) || 0;
-    const phone = String(body.phone || '').slice(0, 30);
-    const address = String(body.address || '').slice(0, 220);
+    const rawId = String(body.orderId || 'RS-NEW').slice(0, 40);
+    const safeAsciiId = rawId.replace(/[^\x20-\x7E]/g, '').trim() || 'RASHA-14';
+    const customMessage = String(body.customMessage || '').trim();
 
-    const msgLines = [
-        `الطلب: ${title}${size ? ` (${size})` : ''}`,
-        `المجموع مع التوصيل: ${total.toLocaleString('en-US')} د.ع`,
-        `الهاتف: ${phone}`,
-        `العنوان: ${address}`
-    ].join('\n');
+    let msgLines = '';
+    if (customMessage) {
+        msgLines = customMessage.slice(0, 2000);
+    } else {
+        const source = String(body.source || '').trim();
+        const title = String(body.title || 'طلب جديد').slice(0, 140);
+        const meta = String(body.meta || '').trim().slice(0, 1200);
+        const size = String(body.size || '').replace(/30\s*مل/g, '35 مل').replace(/50\s*مل/g, '60 مل').slice(0, 60);
+        const numItems = Number(body.numItems) || 0;
+        const subtotal = Number(body.subtotal) || 0;
+        const delivery = Number.isFinite(Number(body.delivery)) && body.delivery !== undefined && body.delivery !== '' ? Number(body.delivery) : null;
+        const total = Number(body.total) || 0;
+        const phone = String(body.phone || '').slice(0, 40);
+        const address = String(body.address || '').slice(0, 300);
+
+        const lines = [];
+        if (source) lines.push(`المصدر: ${source}${numItems > 0 ? ` | عدد القطع: ${numItems}` : ''}`);
+        lines.push(`الطلب: ${title}${size ? ` (${size})` : ''}`);
+        if (meta) {
+            lines.push(`التفاصيل والقطع:`);
+            lines.push(meta);
+        }
+        if (subtotal > 0) lines.push(`سعر المنتجات: ${subtotal.toLocaleString('en-US')} د.ع`);
+        if (delivery !== null) lines.push(`التوصيل: ${delivery === 0 ? 'مجاني' : `${delivery.toLocaleString('en-US')} د.ع`}`);
+        if (total > 0) lines.push(`المجموع النهائي: ${total.toLocaleString('en-US')} د.ع`);
+        if (phone) lines.push(`الهاتف: ${phone}`);
+        if (address) lines.push(`المنطقة والعنوان: ${address}`);
+        msgLines = lines.join('\n');
+    }
 
     try {
         const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
             method: 'POST',
             headers: {
-                'Title': `New RASHA Order ${orderId}`,
+                'Title': `RASHA Order ${safeAsciiId}`,
                 'Priority': 'high',
                 'Tags': 'shopping_bags,bell',
-                'Click': 'https://rashaa-quz.netlify.app/orders.html',
+                'Click': 'https://rashaa-orders.m-kaream1122.workers.dev/',
                 'Content-Type': 'text/plain; charset=utf-8'
             },
             body: msgLines
@@ -63,7 +83,7 @@ exports.handler = async function (event) {
         return {
             statusCode: 200,
             headers: corsHeaders,
-            body: JSON.stringify({ ok: res.ok })
+            body: JSON.stringify({ ok: res.ok, status: res.status })
         };
     } catch (err) {
         return {
