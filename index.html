@@ -6053,8 +6053,13 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     orderId: orderRecord.orderId,
+                    source: 'اختبار رَشّة',
                     title: orderRecord.title,
+                    meta: orderRecord.meta || '',
                     size: orderRecord.size,
+                    numItems: orderRecord.numItems || 1,
+                    subtotal: orderRecord.subtotalIQD || 0,
+                    delivery: orderRecord.deliveryIQD ?? 3000,
                     total: orderRecord.totalIQD,
                     phone: orderRecord.phone,
                     address: orderRecord.address
