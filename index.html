@@ -22,9 +22,13 @@
     <meta name="twitter:title" content="رَشّة 14 — اكتشف عطرك المثالي بـ 5 أسئلة">
     <meta name="twitter:description" content="جاوب على 5 أسئلة سريعة واكتشف أفضل 3 عطور تلوك لذوقك وشخصيتك من رَشّة 14.">
     <meta name="twitter:image" content="https://rashaa-quz.netlify.app/og-cover.jpg">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://drive.google.com">
+    <link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
+    <link rel="dns-prefetch" href="https://firestore.googleapis.com">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <style>
@@ -888,12 +892,47 @@
             color: #5C727A;
             margin-top: 1px;
         }
-        .calm-authenticity-line {
+        .calm-longevity-strip {
             margin-top: 10px;
-            padding-top: 10px;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #FFFDF7 0%, #F2FBFC 100%);
+            border: 1px solid rgba(229, 169, 26, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            text-align: center;
+        }
+        .calm-longevity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #FEF8E8;
+            border: 1px solid rgba(229, 169, 26, 0.45);
+            color: #9A6700;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.1px;
+        }
+        .calm-longevity-text {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #16323A;
+            line-height: 1.6;
+        }
+        .calm-longevity-text strong {
+            color: #007684;
+            font-weight: 900;
+        }
+        .calm-authenticity-line {
+            margin-top: 9px;
+            padding-top: 9px;
             border-top: 1px solid rgba(22, 50, 58, 0.07);
             text-align: center;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 700;
             color: #3C5660;
             line-height: 1.55;
@@ -2210,8 +2249,45 @@
             </div>
 
             <!-- 2. العطر الأول (بطاقة البطل تظهر مباشرة بدون تشتيت) -->
-            <div id="topOneHeroContainer" class="w-full"></div><!-- 4. العطر الثاني والثالث -->
+            <div id="topOneHeroContainer" class="w-full"></div><!-- 3. العطر الثاني والثالث -->
             <div id="topOtherTwoContainer" class="top3-grid"></div>
+
+            <!-- 4. شريط الضمانات والثبات والتركيز (تحت الخيار الثاني والثالث وفوق عرض الـ 3 عطور) -->
+            <div class="calm-trust-card" role="region" aria-label="ضمانات وجودة وثبات عطور رَشّة">
+                <div class="calm-trust-pillars">
+                    <div class="calm-trust-item">
+                        <span class="calm-trust-icon" aria-hidden="true">💵</span>
+                        <div>
+                            <div class="calm-trust-title">الدفع عند الاستلام</div>
+                            <div class="calm-trust-sub">توصيل 3,000 د.ع للعراق</div>
+                        </div>
+                    </div>
+                    <div class="calm-trust-item">
+                        <span class="calm-trust-icon" aria-hidden="true">🔍</span>
+                        <div>
+                            <div class="calm-trust-title">فحص أمام المندوب</div>
+                            <div class="calm-trust-sub">تأكد قبل الدفع</div>
+                        </div>
+                    </div>
+                    <div class="calm-trust-item">
+                        <span class="calm-trust-icon" aria-hidden="true">🛡️</span>
+                        <div>
+                            <div class="calm-trust-title">ضمان 48 ساعة</div>
+                            <div class="calm-trust-sub">استبدال واسترجاع</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="calm-longevity-strip">
+                    <span class="calm-longevity-badge">✨ تركيز عالي Extrait de Parfum — ثبات وفوحان قوي</span>
+                    <div class="calm-longevity-text">
+                        عطورنا مختارة بعناية بتركيز <strong>إكستريت دي بارفام (Extrait de Parfum)</strong> تمنحك <strong>ثباتاً يدوم طويلاً، فوحاناً واضحاً، وهالة وذيل عطري</strong> يلفت الأنظار من أول رَشّة.
+                    </div>
+                </div>
+                <div class="calm-authenticity-line">
+                    💎 عطور <strong>«رَشّة»</strong> بدائل مستوحاة من العطور العالمية بنقاوة ومطابقة تصل إلى <strong>90%</strong> وبسعر مناسب للجميع.
+                </div>
+            </div>
+
             <!-- 5. بطاقة عرض الـ 3 عطور معاً -->
             <div id="quizAllThreeBundleCard" class="hidden quiz-bundle-calm-card p-4 sm:p-5 space-y-3.5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#06B6C4]/20 pb-3">
@@ -2260,9 +2336,9 @@
                         </div>
                     </div>
                 </div>
+            </div>
 
-
-            <!-- 4.5 بطاقة مشاركة النتيجة ستوري + كوبون 5,000 د.ع بدون شروط -->
+            <!-- 5.5 بطاقة مشاركة النتيجة ستوري + كوبون 5,000 د.ع بدون شروط -->
             <div id="resultStoryShareCard" class="story-share-reward-card space-y-3" role="region" aria-label="شارك نتيجتك ستوري واربح كوبون">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="space-y-1">
@@ -2287,37 +2363,6 @@
                             افتح حسابنا <span dir="ltr">@rashaaco</span> للتاغ ↗
                         </a>
                     </div>
-                </div>
-            </div>
-
-
-            <!-- 3. شريط الضمانات والشفافية الهادئ (بطاقة واحدة نظيفة بدون أسود) -->
-            <div class="calm-trust-card" role="region" aria-label="ضمانات رَشّة">
-                <div class="calm-trust-pillars">
-                    <div class="calm-trust-item">
-                        <span class="calm-trust-icon" aria-hidden="true">💵</span>
-                        <div>
-                            <div class="calm-trust-title">الدفع عند الاستلام</div>
-                            <div class="calm-trust-sub">توصيل 3,000 د.ع للعراق</div>
-                        </div>
-                    </div>
-                    <div class="calm-trust-item">
-                        <span class="calm-trust-icon" aria-hidden="true">🔍</span>
-                        <div>
-                            <div class="calm-trust-title">فحص أمام المندوب</div>
-                            <div class="calm-trust-sub">تأكد قبل الدفع</div>
-                        </div>
-                    </div>
-                    <div class="calm-trust-item">
-                        <span class="calm-trust-icon" aria-hidden="true">🛡️</span>
-                        <div>
-                            <div class="calm-trust-title">ضمان 48 ساعة</div>
-                            <div class="calm-trust-sub">استبدال واسترجاع</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="calm-authenticity-line">
-                    💎 عطور <strong>«رَشّة»</strong> بدائل مستوحاة من العطور العالمية بنقاوة ومطابقة تصل إلى <strong>90%</strong> وبسعر مناسب للجميع.
                 </div>
             </div>
 
@@ -2413,9 +2458,6 @@
                    style="display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:12px; background:#009BA6; color:#FFFFFF; font-size:0.76rem; font-weight:900; text-decoration:none; white-space:nowrap; box-shadow:0 4px 12px rgba(0,155,166,0.22);">
                     <span>باقي عطور عائلتك ↗</span>
                 </a>
-            </div>
-
-
             </div>
 
             <!-- 7. الروابط الثانوية الهادئة (المتجر + استشارة خبير رشة + إنستغرام + مشاركة) -->
@@ -2937,8 +2979,8 @@
         freeDeliveryEnabled: false,
         quizPicks: {},
         quizBundleSettings: {
-            discountPercent: 10,
-            testerBundlePrice: 12000,
+            discountPercent: 15,
+            testerBundlePrice: 19000,
             freeDeliveryFor30ml: false
         }
     };
@@ -3154,9 +3196,25 @@
         return firebaseRuntime;
     }
 
-    const CATALOG_CLIENT_CACHE_TTL_MS = 2 * 60 * 60 * 1000; // ساعتان على جهاز الزائر
+    const CATALOG_CLIENT_CACHE_TTL_MS = 2 * 60 * 60 * 1000; // ساعتان للبيانات الحية على جهاز الزائر
+    const CATALOG_FALLBACK_RECHECK_MS = 10 * 60 * 1000;     // إعادة فحص التحديثات الحية بعد 10 دقائق إذا كانت النسخة احتياطية
 
-    function applyLoadedCatalogData(loadedPerfumes, rawCfg) {
+    async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+        try {
+            const res = await fetch(url, { method: 'GET', signal: controller ? controller.signal : undefined });
+            if (!res.ok) return null;
+            return await res.json();
+        } catch (_) {
+            return null;
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+    }
+
+    function applyLoadedCatalogData(loadedPerfumes, rawCfg, options = {}) {
+        const isFallback = Boolean(options.isFallback);
         if (Array.isArray(loadedPerfumes) && loadedPerfumes.length > 0) {
             storePerfumes = loadedPerfumes;
             try { localStorage.setItem('rasha_chk_perfumes_v1', JSON.stringify(storePerfumes)); } catch {}
@@ -3169,83 +3227,82 @@
                 freeDeliveryEnabled: Boolean(d.freeDeliveryEnabled),
                 freeDeliveryPromoCode: String(d.freeDeliveryPromoCode || 'FREERASHA').trim().toUpperCase(),
                 freeDeliveryThreshold: Number.isFinite(Number(d.freeDeliveryThreshold)) ? Math.max(0, Number(d.freeDeliveryThreshold)) : 0,
-                quizPicks: d.quizPicks && typeof d.quizPicks === 'object' ? d.quizPicks : {},
                 ntfyTopic: String(d.ntfyTopic || storeConfig.ntfyTopic || '').trim(),
                 sheetsBackupUrl: String(d.sheetsBackupUrl || storeConfig.sheetsBackupUrl || '').trim(),
+                quizPicks: d.quizPicks && typeof d.quizPicks === 'object' ? d.quizPicks : {},
                 quizBundleSettings: {
-                    discountPercent: Number.isFinite(Number(d.quizBundleSettings?.discountPercent)) ? Number(d.quizBundleSettings.discountPercent) : 10,
-                    testerBundlePrice: Number.isFinite(Number(d.quizBundleSettings?.testerBundlePrice)) ? Number(d.quizBundleSettings.testerBundlePrice) : 12000,
+                    discountPercent: Number.isFinite(Number(d.quizBundleSettings?.discountPercent)) ? Number(d.quizBundleSettings.discountPercent) : 15,
+                    testerBundlePrice: Number.isFinite(Number(d.quizBundleSettings?.testerBundlePrice)) ? Number(d.quizBundleSettings.testerBundlePrice) : 19000,
                     freeDeliveryFor30ml: Boolean(d.quizBundleSettings?.freeDeliveryFor30ml)
                 }
             };
             WHATSAPP_NUMBER = storeConfig.whatsapp;
             try { localStorage.setItem('rasha_chk_config_v1', JSON.stringify(storeConfig)); } catch {}
         }
-        try { localStorage.setItem('rasha_chk_catalog_ts_v1', String(Date.now())); } catch {}
+        try {
+            const stamp = isFallback ? (Date.now() - CATALOG_CLIENT_CACHE_TTL_MS + CATALOG_FALLBACK_RECHECK_MS) : Date.now();
+            localStorage.setItem('rasha_chk_catalog_ts_v1', String(stamp));
+        } catch {}
         if (document.getElementById('resultScreen')?.classList.contains('active')) {
             renderResultScreen();
         }
     }
 
     async function loadStoreDataFromFirebase() {
-        // 1. إذا كان كاش المتصفح حديثاً (أقل من ساعتين) نستخدمه فوراً بـ 0 استعلامات
+        let hasLocalRealCatalog = false;
         try {
             const lastTs = Number(localStorage.getItem('rasha_chk_catalog_ts_v1') || '0');
             const cachedP = localStorage.getItem('rasha_chk_perfumes_v1');
-            if (cachedP && lastTs > 0 && (Date.now() - lastTs) < CATALOG_CLIENT_CACHE_TTL_MS) {
-                return;
-            }
-        } catch {}
-
-        // 2. القراءة من دالة Netlify المخزّنة على CDN (تخفّض قراءات Firebase بنسبة ~99%)
-        try {
-            const res = await fetch('/.netlify/functions/store-catalog', { method: 'GET' });
-            if (res.ok) {
-                const payload = await res.json();
-                if (payload && payload.ok && Array.isArray(payload.perfumes) && payload.perfumes.length > 0) {
-                    applyLoadedCatalogData(payload.perfumes, payload.config);
+            if (cachedP && cachedP.length > 2000) {
+                hasLocalRealCatalog = true;
+                if (lastTs > 0 && (Date.now() - lastTs) < CATALOG_CLIENT_CACHE_TTL_MS) {
                     return;
                 }
             }
-        } catch (cdnErr) {
-            console.warn('CDN catalog proxy skipped, checking fallback:', cdnErr);
-        }
-
-        // 3. لا نضغط على Firestore مباشرة إذا كان لدينا كاش محلي سابق صالح للعرض
-        try {
-            const hasLocal = localStorage.getItem('rasha_chk_perfumes_v1');
-            if (hasLocal) return;
         } catch {}
 
-        // 4. احتياطي مباشر من Firebase Firestore على الموقع الحي والمحلي (إذا تعطلت دالة Netlify أو لم تُرفع بعد)
-        try {
-            const { db, fsMod } = await ensureFirebaseRuntime();
-            const [perfSnap, cfgSnap] = await Promise.all([
-                fsMod.getDocs(fsMod.collection(db, 'perfumes')),
-                fsMod.getDoc(fsMod.doc(db, 'store_settings', 'config'))
-            ]);
-            const loadedPerfumes = [];
-            perfSnap.forEach(docSnap => loadedPerfumes.push({ id: docSnap.id, ...docSnap.data() }));
-            if (loadedPerfumes.length > 0) {
-                applyLoadedCatalogData(loadedPerfumes, cfgSnap.exists() ? cfgSnap.data() : null);
-                return;
-            }
-        } catch (err) {
-            console.warn('Direct Firestore fallback failed, trying static catalog.json:', err);
+        // 1. إذا لم يكن لدى الزائر كاش محلي بعد، نجهّز النسخة الاحتياطية الحقيقية (catalog-fallback.json) فوراً وبالتوازي لضمان عرض فوري على الشبكات الضعيفة
+        let fallbackLoaded = false;
+        if (!hasLocalRealCatalog && window.location.protocol !== 'file:') {
+            fetchJsonWithTimeout('/catalog-fallback.json', 3500).then(fb => {
+                if (!fallbackLoaded && fb && Array.isArray(fb.perfumes) && fb.perfumes.length > 0 && storePerfumes.length <= FALLBACK_PERFUMES.length) {
+                    fallbackLoaded = true;
+                    applyLoadedCatalogData(fb.perfumes, fb.config, { isFallback: true });
+                }
+            });
         }
 
-        // 5. خط أمان أخير 100% (ملف catalog.json الثابت من المتجر — 0 قراءات Firebase ولا يتعطل أبداً)
-        try {
-            const staticRes = await fetch('https://shop-rashaa.netlify.app/catalog.json', { method: 'GET' });
-            if (staticRes.ok) {
-                const staticData = await staticRes.json();
-                const list = Array.isArray(staticData) ? staticData : (Array.isArray(staticData?.perfumes) ? staticData.perfumes : []);
-                if (list.length > 0) {
-                    applyLoadedCatalogData(list, staticData?.config || null);
-                }
+        // 2. القراءة الحية من دالة Netlify المخزّنة على CDN (تحديث تلقائي مع المتجر + مهلة 4.5 ثانية للشبكات الضعيفة)
+        const payload = await fetchJsonWithTimeout('/.netlify/functions/store-catalog', 4500);
+        if (payload && payload.ok && Array.isArray(payload.perfumes) && payload.perfumes.length > 0) {
+            fallbackLoaded = true;
+            applyLoadedCatalogData(payload.perfumes, payload.config, { isFallback: Boolean(payload.fallback) });
+            return;
+        }
+
+        // 3. احتياطي فوري من ملف catalog-fallback.json الثابت على CDN إذا تعذر الوصول للدالة (مثلاً على شبكة ضعيفة جداً)
+        if (!hasLocalRealCatalog && !fallbackLoaded && window.location.protocol !== 'file:') {
+            const fb = await fetchJsonWithTimeout('/catalog-fallback.json', 4000);
+            if (fb && Array.isArray(fb.perfumes) && fb.perfumes.length > 0) {
+                applyLoadedCatalogData(fb.perfumes, fb.config, { isFallback: true });
+                return;
             }
-        } catch (staticErr) {
-            console.warn('Static catalog fallback skipped:', staticErr);
+        }
+
+        // 4. احتياطي فقط في حال فتح الملف محلياً بدون خادم Netlify
+        if (window.location.protocol === 'file:' || window.location.hostname === 'localhost') {
+            try {
+                const { db, fsMod } = await ensureFirebaseRuntime();
+                const [perfSnap, cfgSnap] = await Promise.all([
+                    fsMod.getDocs(fsMod.collection(db, 'perfumes')),
+                    fsMod.getDoc(fsMod.doc(db, 'store_settings', 'config'))
+                ]);
+                const loadedPerfumes = [];
+                perfSnap.forEach(docSnap => loadedPerfumes.push({ id: docSnap.id, ...docSnap.data() }));
+                applyLoadedCatalogData(loadedPerfumes, cfgSnap.exists() ? cfgSnap.data() : null, { isFallback: false });
+            } catch (err) {
+                console.warn('Local Firestore fallback skipped:', err);
+            }
         }
     }
 
@@ -6007,8 +6064,16 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
     });
 
     async function saveOrderLiveToFirestore(orderRecord) {
-        const { db, fsMod } = await ensureFirebaseRuntime();
-        await fsMod.addDoc(fsMod.collection(db, 'quiz_orders'), orderRecord);
+        const timeoutPromise = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('Firestore order timeout')), 12000)
+        );
+        await Promise.race([
+            (async () => {
+                const { db, fsMod } = await ensureFirebaseRuntime();
+                await fsMod.addDoc(fsMod.collection(db, 'quiz_orders'), orderRecord);
+            })(),
+            timeoutPromise
+        ]);
         return true;
     }
 
@@ -6053,13 +6118,8 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     orderId: orderRecord.orderId,
-                    source: 'اختبار رَشّة',
                     title: orderRecord.title,
-                    meta: orderRecord.meta || '',
                     size: orderRecord.size,
-                    numItems: orderRecord.numItems || 1,
-                    subtotal: orderRecord.subtotalIQD || 0,
-                    delivery: orderRecord.deliveryIQD ?? 3000,
                     total: orderRecord.totalIQD,
                     phone: orderRecord.phone,
                     address: orderRecord.address
