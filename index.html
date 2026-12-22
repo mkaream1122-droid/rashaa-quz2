@@ -1253,6 +1253,14 @@
             transition: all 0.16s ease;
             white-space: nowrap;
         }
+        .bundle-size-btn.is-custom-featured {
+            grid-column: 1 / -1;
+            padding: 9px 12px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            white-space: normal;
+            line-height: 1.35;
+        }
         .bundle-size-btn:active { transform: scale(0.97); }
 
         /* زر تصفح المزيد من العطور المشابهة لذوقك (مكان واحد نظيف أسفل الصفحة) */
@@ -2300,6 +2308,7 @@
                     </div>
 
                     <div class="bundle-size-toggle shrink-0">
+                        <button type="button" id="bundleSizeCustomBtn" onclick="selectQuizBundleSize('custom')" class="bundle-size-btn is-custom-featured">✨ باقتك المخصّصة — الأوفر إلك (خصم 20%)</button>
                         <button type="button" id="bundleSize10Btn" onclick="selectQuizBundleSize('10')" class="bundle-size-btn">3 تسترات × 10 مل</button>
                         <button type="button" id="bundleSize30Btn" onclick="selectQuizBundleSize('30')" class="bundle-size-btn">3 عطور × 35 مل</button>
                         <button type="button" id="bundleSize50Btn" onclick="selectQuizBundleSize('50')" class="bundle-size-btn">3 عطور × 60 مل</button>
@@ -3880,8 +3889,8 @@
        ============================================================================ */
     let currentQuestionIndex = 0;
     let selectedGender = 'men'; // 'men' | 'women'
-    let selectedQuizBundleSize = '30'; // '10' | '30' | '50' | '100'
-    let selectedCardSizes = {}; // { 0: '30', 1: '30', 2: '30' }
+    let selectedQuizBundleSize = 'custom'; // 'custom' | '10' | '30' | '50' | '100'
+    let selectedCardSizes = {}; // { 0: '30', 1: '10', 2: '10' }
     let swappedPerfumeOverrides = {}; // { 0: perfumeObj, 1: perfumeObj, 2: perfumeObj }
     let swappedPerfumeHistory = { 0: [], 1: [], 2: [] };
     let selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
@@ -3980,7 +3989,7 @@
                 selectedAnswersHistory = data.selectedAnswersHistory;
             }
             selectedCardSizes = (data.selectedCardSizes && typeof data.selectedCardSizes === 'object') ? data.selectedCardSizes : {};
-            selectedQuizBundleSize = ['10', '30', '50', '100'].includes(String(data.selectedQuizBundleSize)) ? String(data.selectedQuizBundleSize) : '30';
+            selectedQuizBundleSize = ['custom', '10', '30', '50', '100'].includes(String(data.selectedQuizBundleSize)) ? String(data.selectedQuizBundleSize) : 'custom';
             focusedRankIdx = Number.isInteger(data.focusedRankIdx) ? data.focusedRankIdx : 0;
             latestTopThreeResults = rebuilt;
             hasTrackedQuizRegistration = true;
@@ -4000,7 +4009,7 @@
         selectedCardSizes = {};
         swappedPerfumeOverrides = {};
         swappedPerfumeHistory = { 0: [], 1: [], 2: [] };
-        selectedQuizBundleSize = '30';
+        selectedQuizBundleSize = 'custom';
         selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
         showScreen('genderScreen');
     }
@@ -4013,15 +4022,15 @@
         selectedCardSizes = {};
         swappedPerfumeOverrides = {};
         swappedPerfumeHistory = { 0: [], 1: [], 2: [] };
-        selectedQuizBundleSize = '30';
+        selectedQuizBundleSize = 'custom';
         selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
         renderCurrentQuestion();
         showScreen('quizScreen');
     }
 
     function selectQuizBundleSize(sizeStr) {
-        const valid = ['10', '30', '50', '100'];
-        selectedQuizBundleSize = valid.includes(String(sizeStr)) ? String(sizeStr) : '30';
+        const valid = ['custom', '10', '30', '50', '100'];
+        selectedQuizBundleSize = valid.includes(String(sizeStr)) ? String(sizeStr) : 'custom';
         saveQuizResultState();
         renderResultScreen();
     }
@@ -4041,7 +4050,7 @@
         selectedCardSizes = {};
         swappedPerfumeOverrides = {};
         swappedPerfumeHistory = { 0: [], 1: [], 2: [] };
-        selectedQuizBundleSize = '30';
+        selectedQuizBundleSize = 'custom';
         selectedAnswersHistory = QUIZ_QUESTIONS.map(() => []);
         showScreen('welcomeScreen');
     }
@@ -5286,7 +5295,10 @@ https://rashaa-quz.netlify.app/`;
             const famFriendly = getFamilyPerfumeLabel(fam);
             const p = item.perfume;
             const sizeOptions = getPerfumeSizeOptions(p);
-            const defaultOpt = sizeOptions.find(o => o.sizeKey === '30') || sizeOptions.find(o => o.sizeKey === '50') || sizeOptions[0];
+            // الافتراضي: العطر الأول 35 مل، والعطر الثاني والثالث تستر 10 مل لتكوين باقة التجربة الذكية
+            const defaultOpt = idx === 0
+                ? (sizeOptions.find(o => o.sizeKey === '30') || sizeOptions.find(o => o.sizeKey === '50') || sizeOptions[0])
+                : (sizeOptions.find(o => o.sizeKey === '10') || sizeOptions.find(o => o.sizeKey === '30') || sizeOptions[0]);
             const pickedKey = selectedCardSizes[idx];
             const chosenOpt = sizeOptions.find(o => o.sizeKey === pickedKey) || defaultOpt;
             const chosenPrice = chosenOpt.price;
@@ -5542,37 +5554,92 @@ https://rashaa-quz.netlify.app/`;
 
         if (bundleCard && uniquePerfumes.length > 0) {
             bundleCard.classList.remove('hidden');
-            const activeSize = ['10', '30', '50', '100'].includes(selectedQuizBundleSize) ? selectedQuizBundleSize : '30';
+            const activeSize = ['custom', '10', '30', '50', '100'].includes(selectedQuizBundleSize) ? selectedQuizBundleSize : 'custom';
+            const isCustomBundle = activeSize === 'custom';
             const isTester10 = activeSize === '10';
             const qSet = storeConfig.quizBundleSettings || {};
-
-            const sizeButtonsMap = [
-                { key: '10',  id: 'bundleSize10Btn',  activeStyle: 'bg-[#FFF5D6] text-[#8F6404] border-[#E5A91A] shadow-xs' },
-                { key: '30',  id: 'bundleSize30Btn',  activeStyle: 'bg-[#007684] text-white border-[#007684] shadow-xs' },
-                { key: '50',  id: 'bundleSize50Btn',  activeStyle: 'bg-[#007684] text-white border-[#007684] shadow-xs' },
-                { key: '100', id: 'bundleSize100Btn', activeStyle: 'bg-[#007684] text-white border-[#007684] shadow-xs' }
-            ];
-            sizeButtonsMap.forEach(({ key, id, activeStyle }) => {
-                const btn = document.getElementById(id);
-                if (!btn) return;
-                btn.className = `bundle-size-btn ${activeSize === key ? activeStyle : 'text-[#486069] hover:text-[#16323A] hover:bg-[#F4F8F9]'}`;
-            });
-
-            const rawSumForSize = uniquePerfumes.reduce((s, it) => s + getPerfumePriceForSize(it.perfume, activeSize), 0);
-            const discPct = Math.min(60, Math.max(0, Number(qSet.discountPercent) || 0));
+            const baseDiscPct = Math.min(60, Math.max(0, Number(qSet.discountPercent) || 15));
             const cfgTesterPrice = Number(qSet.testerBundlePrice) || 0;
 
-            const origTotal = rawSumForSize;
-            const finalTotal = isTester10
-                ? (cfgTesterPrice > 0 ? cfgTesterPrice : rawSumForSize)
-                : (discPct > 0 ? Math.round((rawSumForSize * (100 - discPct) / 100) / 1000) * 1000 : rawSumForSize);
+            // حساب تفاصيل الباقة المخصّصة من الأحجام المختارة حالياً فوق في البطاقات الثلاثة
+            const customItemsDetail = uniquePerfumes.map((it, idx) => {
+                const opts = getPerfumeSizeOptions(it.perfume);
+                const defOpt = idx === 0
+                    ? (opts.find(o => o.sizeKey === '30') || opts.find(o => o.sizeKey === '50') || opts[0])
+                    : (opts.find(o => o.sizeKey === '10') || opts.find(o => o.sizeKey === '30') || opts[0]);
+                const pickedKey = selectedCardSizes[idx];
+                const chosen = opts.find(o => o.sizeKey === pickedKey) || defOpt;
+                return {
+                    item: it,
+                    sizeKey: chosen.sizeKey,
+                    shortLabel: chosen.btnLabel || chosen.chipLabel || '35 مل',
+                    waLabel: chosen.waLabel || chosen.chipLabel || '35 مل',
+                    price: chosen.price
+                };
+            });
+
+            const customTesterCount = customItemsDetail.filter(c => c.sizeKey === '10').length;
+            const customFullCount = customItemsDetail.filter(c => c.sizeKey !== '10').length;
+            const isCustomAllTesters = customItemsDetail.length === 3 && customTesterCount === 3;
+            const isCustomHeroPlus2Testers = customItemsDetail.length === 3 && customFullCount === 1 && customTesterCount === 2;
+            const customDiscPct = isCustomHeroPlus2Testers ? 20 : baseDiscPct;
+            const customShortSummary = customItemsDetail.map(c => c.shortLabel.replace('تستر ', '')).join(' + ');
+
+            // تحديث عنوان الزر الخامس المميز بشكل حي حسب اختيار المستخدم فوق
+            const customBtnEl = document.getElementById('bundleSizeCustomBtn');
+            if (customBtnEl) {
+                if (isCustomAllTesters) {
+                    customBtnEl.textContent = `✨ باقتك المخصّصة (${customShortSummary}) — سعر التسترات الخاص`;
+                } else if (isCustomHeroPlus2Testers) {
+                    customBtnEl.textContent = `✨ باقتك المخصّصة — الأوفر والأذكى (${customShortSummary}) • خصم 20%`;
+                } else {
+                    customBtnEl.textContent = `✨ باقتك المخصّصة حسب اختيارك (${customShortSummary}) • خصم ${customDiscPct}%`;
+                }
+            }
+
+            const sizeButtonsMap = [
+                { key: 'custom', id: 'bundleSizeCustomBtn', baseClass: 'bundle-size-btn is-custom-featured', activeStyle: 'bg-[#007684] text-white border-[#007684] shadow-sm', inactiveStyle: 'bg-[#FFFDF6] text-[#16323A] border-[#E5A91A]/55 hover:bg-[#FFF7E0]' },
+                { key: '10',     id: 'bundleSize10Btn',     baseClass: 'bundle-size-btn', activeStyle: 'bg-[#FFF5D6] text-[#8F6404] border-[#E5A91A] shadow-xs', inactiveStyle: 'text-[#486069] hover:text-[#16323A] hover:bg-[#F4F8F9]' },
+                { key: '30',     id: 'bundleSize30Btn',     baseClass: 'bundle-size-btn', activeStyle: 'bg-[#007684] text-white border-[#007684] shadow-xs', inactiveStyle: 'text-[#486069] hover:text-[#16323A] hover:bg-[#F4F8F9]' },
+                { key: '50',     id: 'bundleSize50Btn',     baseClass: 'bundle-size-btn', activeStyle: 'bg-[#007684] text-white border-[#007684] shadow-xs', inactiveStyle: 'text-[#486069] hover:text-[#16323A] hover:bg-[#F4F8F9]' },
+                { key: '100',    id: 'bundleSize100Btn',    baseClass: 'bundle-size-btn', activeStyle: 'bg-[#007684] text-white border-[#007684] shadow-xs', inactiveStyle: 'text-[#486069] hover:text-[#16323A] hover:bg-[#F4F8F9]' }
+            ];
+            sizeButtonsMap.forEach(({ key, id, baseClass, activeStyle, inactiveStyle }) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                btn.className = `${baseClass} ${activeSize === key ? activeStyle : inactiveStyle}`;
+            });
+
+            let origTotal = 0;
+            let finalTotal = 0;
+            let isBundleFreeDelEligible = false;
+
+            if (isCustomBundle) {
+                origTotal = customItemsDetail.reduce((s, c) => s + c.price, 0);
+                if (isCustomAllTesters) {
+                    finalTotal = cfgTesterPrice > 0 ? cfgTesterPrice : origTotal;
+                } else {
+                    finalTotal = customDiscPct > 0
+                        ? Math.round((origTotal * (100 - customDiscPct) / 100) / 1000) * 1000
+                        : origTotal;
+                }
+                isBundleFreeDelEligible = customItemsDetail.every(c => isSizeEligibleForFreeDelivery(c.sizeKey));
+            } else {
+                const rawSumForSize = uniquePerfumes.reduce((s, it) => s + getPerfumePriceForSize(it.perfume, activeSize), 0);
+                origTotal = rawSumForSize;
+                finalTotal = isTester10
+                    ? (cfgTesterPrice > 0 ? cfgTesterPrice : rawSumForSize)
+                    : (baseDiscPct > 0 ? Math.round((rawSumForSize * (100 - baseDiscPct) / 100) / 1000) * 1000 : rawSumForSize);
+                isBundleFreeDelEligible = isSizeEligibleForFreeDelivery(activeSize);
+            }
+
             const saved = origTotal > finalTotal ? (origTotal - finalTotal) : 0;
-            const isBundle50or100 = isSizeEligibleForFreeDelivery(activeSize);
-            const freeDel = isBundle50or100 || deliveryFee === 0;
+            const freeDel = isBundleFreeDelEligible || deliveryFee === 0;
             const bundleDeliveryCost = freeDel ? 0 : deliveryFee;
 
-            document.getElementById('quizBundleNamesLine').textContent =
-                uniquePerfumes.map(it => it.perfume.name).join('  +  ');
+            document.getElementById('quizBundleNamesLine').textContent = isCustomBundle
+                ? customItemsDetail.map(c => `${c.item.perfume.name} (${c.shortLabel.replace('تستر ', '')})`).join('  +  ')
+                : uniquePerfumes.map(it => it.perfume.name).join('  +  ');
 
             const delLineEl = document.getElementById('quizBundleDeliveryLine');
             if (delLineEl) {
@@ -5587,7 +5654,8 @@ https://rashaa-quz.netlify.app/`;
             if (saved > 0) {
                 oldEl.textContent = formatIQD(origTotal);
                 oldEl.classList.remove('hidden');
-                saveEl.textContent = `وفّرت ${formatIQD(saved)}${freeDel ? ' + توصيل مجاني' : ''}`;
+                const pctTag = isCustomBundle && !isCustomAllTesters ? ` (خصم ${customDiscPct}%)` : '';
+                saveEl.textContent = `وفّرت ${formatIQD(saved)}${pctTag}${freeDel ? ' + توصيل مجاني' : ''}`;
                 saveEl.classList.remove('hidden');
             } else {
                 oldEl.classList.add('hidden');
@@ -5606,18 +5674,31 @@ https://rashaa-quz.netlify.app/`;
                 '100': '100 مل لكل عطر'
             };
             const bundleSizePixelMap = {
+                'custom': '3 Perfumes Custom Mix',
                 '10':  '3 Testers 10ml',
                 '30':  '3 Perfumes 30ml',
                 '50':  '3 Perfumes 50ml',
                 '100': '3 Perfumes 100ml'
             };
 
-            // قالب رسالة عرض الـ 3 عطور عبر واتساب الأصلي الأول حرفياً
+            const bundleSizeDisplayLabel = isCustomBundle
+                ? `تشكيلة مخصّصة (${customShortSummary})`
+                : (bundleSizeWaLabelMap[activeSize] || '35 مل لكل عطر');
+
+            const bundlePerfumesWaLines = isCustomBundle
+                ? customItemsDetail.map((c, i) => `${i + 1}. ${c.item.perfume.name} — ${c.waLabel} (${c.item.family.storeKey})`).join('\n')
+                : uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.storeKey})`).join('\n');
+
+            const bundleMetaLine = isCustomBundle
+                ? customItemsDetail.map(c => `${c.item.perfume.name} (${c.shortLabel.replace('تستر ', '')})`).join(' + ')
+                : uniquePerfumes.map(it => it.perfume.name).join(' + ');
+
+            // قالب رسالة عرض الـ 3 عطور عبر واتساب
             const bundleWaMsg =
 `مرحباً رَشّة 14، أرغب بطلب عرض الـ ${uniquePerfumes.length} عطور معاً من نتيجة الاختبار:
-• الحجم المختار: ${bundleSizeWaLabelMap[activeSize] || '35 مل لكل عطر'}
+• الحجم المختار: ${bundleSizeDisplayLabel}
 • العطور:
-${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.storeKey})`).join('\n')}
+${bundlePerfumesWaLines}
 • سعر العرض: ${formatIQD(finalTotal)}${saved > 0 ? ` (بدلاً من ${formatIQD(origTotal)})` : ''}
 • التوصيل: ${bundleDeliveryCost === 0 ? 'مجاني' : formatIQD(bundleDeliveryCost)}
 • المجموع النهائي: ${formatIQD(finalTotal + bundleDeliveryCost)}
@@ -5625,13 +5706,15 @@ ${uniquePerfumes.map((it, i) => `${i + 1}. ${it.perfume.name} (${it.family.store
 رقم الهاتف:
 العنوان الكامل:`;
 
-            const safeBundleCodeForPixel = `Rasha_Bundle_${uniquePerfumes.length}x${activeSize}ml`;
+            const safeBundleCodeForPixel = isCustomBundle
+                ? `Rasha_Bundle_Custom_${customItemsDetail.map(c => c.sizeKey).join('_')}`
+                : `Rasha_Bundle_${uniquePerfumes.length}x${activeSize}ml`;
             window.__rashaCurrentBundleOrder = {
                 orderType: 'عرض الـ 3 عطور',
-                title: `عرض الـ ${uniquePerfumes.length} عطور معاً`,
-                meta: uniquePerfumes.map(it => it.perfume.name).join(' + '),
-                sizeBadge: bundleSizeWaLabelMap[activeSize] || '35 مل لكل عطر',
-                sizeRaw: bundleSizeWaLabelMap[activeSize] || (activeSize + 'ml'),
+                title: isCustomBundle ? `باقتك المخصّصة (${uniquePerfumes.length} عطور)` : `عرض الـ ${uniquePerfumes.length} عطور معاً`,
+                meta: bundleMetaLine,
+                sizeBadge: bundleSizeDisplayLabel,
+                sizeRaw: bundleSizeDisplayLabel,
                 subtotal: finalTotal,
                 delivery: bundleDeliveryCost,
                 total: finalTotal + bundleDeliveryCost,
